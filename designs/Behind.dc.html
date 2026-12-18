@@ -53,14 +53,19 @@ input::placeholder{color:#8E8E95}
           <span style="font-size: 13px; font-weight: 600">tomorrow</span>
           <span style="font-size: 30px; font-weight: 300; line-height: 1.1; letter-spacing: -1px">09:30</span>
           <span style="font-size: 17px; font-weight: 600">standup</span>
+          <span style="font-size: 13px; color: #E3E9FC">room 4 · 15 min</span>
         </span>
         <span style="font-size: 12px">calendar</span>
       </button>
       <div style="grid-column: span 2; grid-row: span 2; border-radius: 4px; position: relative; overflow: hidden; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform-origin: {{tor}}; transform: {{f2}}; opacity: {{o2}}; transition: {{r2}}">
         <img src="assets/light-snow.png" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block">
         <span style="position: absolute; inset: 0; background: rgba(10, 60, 90, 0.55)"></span>
-        <span style="position: relative; font-size: 56px; font-weight: 200; line-height: 1; letter-spacing: -3px">−3°</span>
-        <span style="position: relative; font-size: 15px; font-weight: 600">light snow</span>
+        <span style="position: relative; display: flex; flex-direction: column">
+          <span style="font-size: 56px; font-weight: 200; line-height: 1; letter-spacing: -3px">−3°</span>
+          <span style="font-size: 15px; font-weight: 600; margin-top: 6px">light snow</span>
+          <span style="font-size: 13px">h 0° · l −6°</span>
+        </span>
+        <span style="position: relative; font-size: 12px">weather</span>
       </div>
       <div style="background: {{c3}}; border-radius: 4px; display: flex; align-items: center; justify-content: center; transform-origin: {{tor}}; transform: {{f3}}; opacity: {{o3}}; transition: {{r3}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></div>
       <div style="background: {{c4}}; border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center; transform-origin: {{tor}}; transform: {{f4}}; opacity: {{o4}}; transition: {{r4}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"></path></svg><span style="position: absolute; right: 8px; bottom: 6px; font-size: 15px; font-weight: 600">3</span></div>
@@ -76,11 +81,12 @@ input::placeholder{color:#8E8E95}
             <span style="font-size: 20px; font-weight: 600; margin-top: 2px; line-height: 1.15">raise your weapon</span>
             <span style="font-size: 14px; margin-top: 2px">deadmau5</span>
           </div>
+          <div style="height: 3px; background: rgba(255, 255, 255, 0.35)"><div style="width: 38%; height: 3px; background: #fff"></div></div>
           <div style="display: flex; gap: 6px">
             <button aria-label="Previous song" style="width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14l-10-7zM6 5h2.5v14H6z"></path></svg>
             </button>
-            <button aria-label="{{playLabel}}" onClick="{{togglePlay}}" style="width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0B0B0C; display: flex; align-items: center; justify-content: center">
+            <button aria-label="{{playLabel}}" onClick="{{togglePlay}}" style="width: 44px; height: 44px; border-radius: 50%; background: #fff; color: {{accent}}; display: flex; align-items: center; justify-content: center">
               <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg></sc-if>
               <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></sc-if>
             </button>
@@ -92,12 +98,14 @@ input::placeholder{color:#8E8E95}
       </section>
       <button aria-label="Photos, double tap to stage" onDoubleClick="{{stagePhoto}}" style="grid-column: span 2; grid-row: span 2; border-radius: 4px; overflow: hidden; position: relative; transform-origin: {{tor}}; transform: {{f8}}; opacity: {{o8}}; transition: {{r8}}">
         <img src="assets/hike.jpg" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block">
+        <span style="position: absolute; left: 10px; bottom: 10px; background: rgba(11, 11, 12, 0.72); padding: 4px 8px; font-size: 12px">photos</span>
       </button>
-      <div style="grid-column: span 2; grid-row: span 2; border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; transform-origin: {{tor}}; transform: {{f9}}; opacity: {{o9}}; transition: {{r9}}">
+      <div style="grid-column: span 2; grid-row: span 2; border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; position: relative; transform-origin: {{tor}}; transform: {{f9}}; opacity: {{o9}}; transition: {{r9}}">
         <img src="assets/ana-avatar.jpg" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block">
         <img src="assets/face-2.jpg" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block">
         <img src="assets/face-3.jpg" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block">
         <img src="assets/face-4.jpg" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block">
+        <span style="position: absolute; left: 10px; bottom: 10px; background: rgba(11, 11, 12, 0.72); padding: 4px 8px; font-size: 12px">people</span>
       </div>
     </div>
   </div>
@@ -139,7 +147,7 @@ input::placeholder{color:#8E8E95}
     <div style="position: absolute; inset: 0; transform: translateY({{y2}}px); opacity: {{op2}}; transition: {{pt2}}">
       <div style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.28); padding: 120px 16px 0; box-sizing: border-box; display: flex; flex-direction: column">
         <span style="font-size: 20px; font-weight: 600">tomorrow</span>
-        <span style="margin-left: -6px; font-size: 150px; font-weight: 200; letter-spacing: -9px; line-height: 1">09:30</span>
+        <span style="margin-left: -5px; font-size: 128px; font-weight: 200; letter-spacing: -7px; line-height: 1">09:30</span>
         <span style="font-size: 48px; font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; margin-top: 8px">standup</span>
         <span style="font-size: 17px; color: #E3E9FC; margin-top: 10px">room 4 · 15 min · 6 people</span>
         <div style="margin-top: 40px; display: flex; gap: 20px">

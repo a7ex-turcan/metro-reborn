@@ -30,6 +30,18 @@ The files are design components made in Claude's design canvas. They need the ca
 
 Sizes: small 1 × 1 (84 px), medium 2 × 2, wide 4 × 2, on a 4-column grid with 8 px gaps. Type is Inter, often at weights 200 to 300 for large headings. The default accent is `#E3007D`, with cobalt `#1F4FE0`, violet `#6A2BD9` and emerald `#0A7A4F` as alternatives.
 
+## Tile decisions
+
+Decided in #10. Where the earlier screens (`Main`, `Live`, `Search`) differ, the tile kit and the latest prototypes (`Stage`, `Wallpaper`, `Behind`) are final.
+
+- **Music tile.** Wide: cover, "now playing", title, artist, a 3 px progress bar and three circles (previous, play/pause, next). The play circle is white with its icon in the tile colour. Medium: the cover fills the tile, with one play/pause circle in the bottom-right corner. Small: the app icon.
+- **Toggle tile.** A 36 px outlined circle with the icon inside, never filled. The tile colour shows the state: the accent when on, `#26262A` when off. The label reads "torch · on".
+- **Calendar tile.** "tomorrow", the time, the title, and a detail line (place · duration) when the event has one. The word "calendar" sits bottom left, with no icon.
+- **Weather tile.** Medium: temperature, condition, and high and low. Small: temperature and condition. The word "weather" sits bottom left, with no icon.
+- **Photos and people tiles.** The app name sits on a dark label in the bottom-left corner, because the photos change and the label is what identifies the tile. People shows a 2 × 2 grid of faces; a contact without a photo gets their initials on a colour square.
+- **Date on Start.** `#EDEDF0` with a soft shadow (`0 1px 2px` at 55% black, plus a 14 px glow at 40%), on every background.
+- **Calendar stage.** The time is 128 px, weight 200, so it fits the screen width.
+
 ## Gestures and motion
 
 The first direction your finger moves decides the gesture.
