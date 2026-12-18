@@ -136,8 +136,8 @@ input::placeholder{color:#8E8E95}
     <div style="position: absolute; inset: 0; transform: translateY({{y1}}px); opacity: {{op1}}; transition: {{pt1}}">
       <img src="assets/hike-tall.jpg" alt="Family hiking on a mountain trail" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
       <div style="position: absolute; left: 16px; bottom: 96px; transform: translateY({{tp1}}px); transition: {{tt}}; background: rgba(11, 11, 12, 0.72); padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
-        <span style="font-size: 22px; font-weight: 300">trail day</span>
-        <span style="font-size: 13px; color: #D6D6DA">photos · 1 of 24</span>
+        <span style="font-size: 22px; font-weight: 300">18 jul</span>
+        <span style="font-size: 13px; color: #D6D6DA">camera · 1 of 24</span>
       </div>
     </div>
 
@@ -149,7 +149,7 @@ input::placeholder{color:#8E8E95}
         <span style="font-size: 17px; color: #E3E9FC; margin-top: 10px">room 4 · 15 min · 6 people</span>
         <div style="margin-top: 40px; display: flex; gap: 20px">
           <button style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px"><span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #0B0B0C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4"></path></svg></span>join</button>
-          <button style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px"><span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 9v4l3 2"></path></svg></span>snooze</button>
+          <button style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px"><span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"></path></svg></span>directions</button>
         </div>
       </div>
     </div>
@@ -296,11 +296,11 @@ class Component extends DCLogic {
     const has = (t) => t.toLowerCase().indexOf(q) >= 0;
     const tog = (key) => () => { const o = {}; o[key] = !this.state[key]; this.setState(o); };
     const allActions = [
-      { label: 'call ana', words: 'call ana phone', d: this.ic.phone, run: () => {}, state: '' },
-      { label: 'play deadmau5', words: 'play music deadmau5 raise your weapon', d: this.ic.play, run: () => {}, state: '' },
       { label: 'torch', words: 'torch flashlight light', d: this.ic.torch, run: tog('torch'), on: s.torch },
       { label: 'silent mode', words: 'silent mode sound mute', d: this.ic.silent, run: tog('silent'), on: s.silent },
-      { label: 'wi-fi', words: 'wi-fi wifi internet network settings', d: this.ic.wifi, run: tog('wifi'), on: s.wifi },
+      { label: 'wi-fi', words: 'wi-fi wifi internet network settings', d: this.ic.wifi, run: () => {}, state: (s.wifi ? 'on' : 'off') + ' ↗' },
+      { label: 'call ana', words: 'call ana phone', d: this.ic.phone, run: () => {}, state: '' },
+      { label: 'play deadmau5', words: 'play music deadmau5 raise your weapon', d: this.ic.play, run: () => {}, state: '' },
       { label: 'brightness', words: 'brightness display screen settings', d: this.ic.sun, run: () => {}, state: '70%' }
     ].map((a) => ({
       label: a.label, words: a.words, d: a.d, run: a.run,
@@ -310,7 +310,7 @@ class Component extends DCLogic {
     }));
     const apps = q ? this.appsData.filter((a) => has(a[0])).slice(0, 4).map((a) => ({ name: a[0], color: a[1] === 'accent' ? accent : a[1], d: this.ic[a[2]] })) : [];
     const people = q ? this.people.filter((p) => has(p.name)) : [];
-    const actions = q ? allActions.filter((a) => has(a.words)) : allActions.slice(0, 4);
+    const actions = q ? allActions.filter((a) => has(a.words)) : allActions.slice(0, 5);
     const go = (i) => () => this.setState({ on: true, stage: i });
     return {
       accent: this.props.accent ?? '#E3007D',

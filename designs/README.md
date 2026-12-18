@@ -18,6 +18,7 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/Stage.png" width="120" alt="Stage mode"> | `Stage.dc.html` | Stage mode | The full prototype: stage, tiles, all apps and search |
 | <img src="screenshots/Wallpaper.png" width="120" alt="Wallpaper through tiles"> | `Wallpaper.dc.html` | Wallpaper through tiles | Same prototype with the wallpaper showing through the tiles |
 | <img src="screenshots/Behind.png" width="120" alt="Wallpaper behind tiles"> | `Behind.dc.html` | Wallpaper behind tiles | Same prototype with one panoramic wallpaper behind everything |
+| <img src="screenshots/NowPlaying.png" width="120" alt="Now playing, album cover"> | `NowPlaying.dc.html` | Now playing, album cover | The stage as most people will see it: the album cover in place of an artist photo |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -41,6 +42,21 @@ Decided in #10. Where the earlier screens (`Main`, `Live`, `Search`) differ, the
 - **Photos and people tiles.** The app name sits on a dark label in the bottom-left corner, because the photos change and the label is what identifies the tile. People shows a 2 × 2 grid of faces; a contact without a photo gets their initials on a colour square.
 - **Date on Start.** `#EDEDF0` with a soft shadow (`0 1px 2px` at 55% black, plus a 14 px glow at 40%), on every background.
 - **Calendar stage.** The time is 128 px, weight 200, so it fits the screen width.
+
+## What Android can and can't feed
+
+Decided in #8. A launcher only gets what Android and other apps hand over, so some ideas in the early screens changed.
+
+- **Weather tile: kept.** Data comes from a free weather service (Open-Meteo, no key) using approximate location. If location is refused, the person types a city in settings.
+- **Friends tile: dropped.** No app hands its feed to a launcher. If an app offers its own Android widget, a widget tile may host it later. In `Live` its place is now a wide "next up" calendar tile.
+- **"free now": dropped.** The person tile shows the last contact instead ("called yesterday").
+- **Calling inside the tile: dropped.** The call button starts the call and the phone app takes over.
+- **Wi-fi: a shortcut, not a switch.** The tile shows the real state; tapping opens Android's wi-fi panel. A small arrow on the corner of the circle marks any tile or action that opens a system panel.
+- **Silent, rotate and brightness: kept.** The first tap explains the one-time permission and opens the right Android screen (see #7).
+- **Now playing: the album cover is the main layout** (`NowPlaying.dc.html`). The full-screen artist photo is a bonus, used only when the music app or a free source such as MusicBrainz provides one.
+- **"next up" stage: "join" stays; "snooze" is replaced by "directions"** when the event has an address.
+- **Photos stage title:** the date and the folder ("18 jul", "camera · 1 of 24"), since photos have no titles.
+- **Quick actions in search:** with no query, the switches, then up to two people you call most and the last thing played. While typing, results match by name. Everything is worked out on the phone.
 
 ## Gestures and motion
 

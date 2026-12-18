@@ -79,6 +79,13 @@
       "w": 390,
       "x": 4670,
       "y": 0
+    },
+    "NowPlaying.dc.html": {
+      "x": 5610,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Now playing, album cover"
     }
   },
   "createdOnFiles": {
@@ -92,7 +99,7 @@
   "notes": {
     "title": {
       "kind": "title1",
-      "maxW": 5530,
+      "maxW": 6000,
       "text": "Metro, reborn",
       "w": 240,
       "x": 0,
@@ -109,7 +116,8 @@
     "Search.dc.html",
     "Stage.dc.html",
     "Wallpaper.dc.html",
-    "Behind.dc.html"
+    "Behind.dc.html",
+    "NowPlaying.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"

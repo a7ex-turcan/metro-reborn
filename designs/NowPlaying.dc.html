@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Now playing, album cover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0B0B0C; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; position: relative">
+  <img src="assets/album-4x4.png" alt="" style="position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(40px) brightness(0.55) saturate(1.3); display: block">
+
+  <div style="position: absolute; left: 16px; right: 16px; top: 28px; font-size: 20px; font-weight: 300">07:42</div>
+
+  <div style="position: absolute; inset: 0; padding: 92px 16px 0; box-sizing: border-box; display: flex; flex-direction: column">
+    <img src="assets/album-4x4.png" alt="4x4=12 album cover" style="width: 330px; height: 330px; object-fit: cover; display: block">
+    <h1 style="margin: 24px 0 0 -4px; font-size: 64px; font-weight: 200; letter-spacing: -3.5px; line-height: 0.95; white-space: nowrap">raise your weapon</h1>
+    <p style="margin: 10px 0 0; font-size: 20px; font-weight: 300">deadmau5 · 4×4=12</p>
+    <div style="margin-top: 22px; height: 3px; background: rgba(255, 255, 255, 0.25)"><div style="width: 38%; height: 3px; background: #9CFF5B"></div></div>
+    <div style="margin-top: 24px; display: flex; gap: 16px; align-items: center">
+      <button aria-label="Previous" style="width: 52px; height: 52px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14l-10-7zM6 5h2.5v14H6z"></path></svg></button>
+      <button aria-label="Pause" style="width: 68px; height: 68px; border-radius: 50%; background: #9CFF5B; color: #06100A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg></button>
+      <button aria-label="Next" style="width: 52px; height: 52px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM15.5 5H18v14h-2.5z"></path></svg></button>
+    </div>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; right: 19px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px">
+    <span style="width: 6px; height: 24px; background: #fff"></span>
+    <span style="width: 6px; height: 6px; background: rgba(255, 255, 255, 0.45)"></span>
+    <span style="width: 6px; height: 6px; background: rgba(255, 255, 255, 0.45)"></span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

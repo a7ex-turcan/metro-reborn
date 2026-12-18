@@ -196,11 +196,11 @@ class Component extends DCLogic {
     const has = (t) => t.toLowerCase().indexOf(q) >= 0;
     const tog = (key) => () => { const o = {}; o[key] = !this.state[key]; this.setState(o); };
     const allActions = [
-      { label: 'call ana', words: 'call ana phone', d: this.ic.phone, run: () => {}, state: '' },
-      { label: 'play lumen drift', words: 'play music lumen drift', d: this.ic.play, run: () => {}, state: '' },
       { label: 'torch', words: 'torch flashlight light', d: this.ic.torch, run: tog('torch'), on: s.torch },
       { label: 'silent mode', words: 'silent mode sound mute', d: this.ic.silent, run: tog('silent'), on: s.silent },
-      { label: 'wi-fi', words: 'wi-fi wifi internet network settings', d: this.ic.wifi, run: tog('wifi'), on: s.wifi },
+      { label: 'wi-fi', words: 'wi-fi wifi internet network settings', d: this.ic.wifi, run: () => {}, state: (s.wifi ? 'on' : 'off') + ' ↗' },
+      { label: 'call ana', words: 'call ana phone', d: this.ic.phone, run: () => {}, state: '' },
+      { label: 'play lumen drift', words: 'play music lumen drift', d: this.ic.play, run: () => {}, state: '' },
       { label: 'brightness', words: 'brightness display screen settings', d: this.ic.sun, run: () => {}, state: '70%' }
     ].map((a) => ({
       label: a.label, words: a.words, d: a.d, run: a.run,
@@ -210,7 +210,7 @@ class Component extends DCLogic {
     }));
     const apps = q ? this.appsData.filter((a) => has(a[0])).slice(0, 4).map((a) => ({ name: a[0], color: a[1] === 'accent' ? accent : a[1], d: this.ic[a[2]] })) : [];
     const people = q ? this.people.filter((p) => has(p.name)) : [];
-    const actions = q ? allActions.filter((a) => has(a.words)) : allActions.slice(0, 4);
+    const actions = q ? allActions.filter((a) => has(a.words)) : allActions.slice(0, 5);
     const pull = s.pull;
     return {
       accent: accent,
