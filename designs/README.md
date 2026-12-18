@@ -19,6 +19,8 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/Wallpaper.png" width="120" alt="Wallpaper through tiles"> | `Wallpaper.dc.html` | Wallpaper through tiles | Same prototype with the wallpaper showing through the tiles |
 | <img src="screenshots/Behind.png" width="120" alt="Wallpaper behind tiles"> | `Behind.dc.html` | Wallpaper behind tiles | Same prototype with one panoramic wallpaper behind everything |
 | <img src="screenshots/NowPlaying.png" width="120" alt="Now playing, album cover"> | `NowPlaying.dc.html` | Now playing, album cover | The stage as most people will see it: the album cover in place of an artist photo |
+| <img src="screenshots/FirstRun.png" width="240" alt="First run"> | `FirstRun.dc.html` | First run | Welcome, the three permissions worth asking up front, and the in-place ask when a tile needs more |
+| <img src="screenshots/EmptyStates.png" width="240" alt="Empty states"> | `EmptyStates.dc.html` | Empty states | Every tile, search and the stage when there is nothing to show or no permission yet |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -57,6 +59,25 @@ Decided in #8. A launcher only gets what Android and other apps hand over, so so
 - **"next up" stage: "join" stays; "snooze" is replaced by "directions"** when the event has an address.
 - **Photos stage title:** the date and the folder ("18 jul", "camera · 1 of 24"), since photos have no titles.
 - **Quick actions in search:** with no query, the switches, then up to two people you call most and the last thing played. While typing, results match by name. Everything is worked out on the phone.
+
+## First run and empty states
+
+Decided in #7.
+
+**First run** (`FirstRun.dc.html`): three short steps, then everything else is asked in place.
+1. **Welcome:** "make it my home screen" opens Android's own default home app prompt.
+2. **Bring your tiles to life:** the three permissions that light up the most tiles (notifications; calendar; contacts and photos), each with its own "allow", and a "later" for the lot.
+3. **Asked in place:** calls, do not disturb and system settings are asked the first time a tile needs them, in a sheet that explains why before handing over to Android's dialog.
+
+**A tile is never empty or broken** (`EmptyStates.dc.html`). It shows what it can, or becomes a plain app tile.
+- **Before its permission:** a plain app tile with "tap to set up". Tapping opens the explaining sheet.
+- **Music, nothing playing:** the last song, dimmed, labelled "last played", with a play circle to resume. Never played: a plain app tile.
+- **Calendar:** "free today" plus the next event on a later day; "no events this week" when there is nothing in 7 days.
+- **Photos:** a plain app tile when there are no photos or no access; only the allowed photos with partial access.
+- **People:** one person fills the tile, two split it, three are one large and two small; a contact without a photo gets initials on a colour square; none is a plain app tile.
+- **Stage:** only pages with content appear. One page: no page markers. No pages: no arc and no swipe; a swipe right gives a small bounce.
+- **Search:** "nothing on your phone for …" with the web row; without contacts access, the people section becomes "allow contacts to search people".
+- **Counts:** above 99 read "99+".
 
 ## Gestures and motion
 

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141416}
+button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1362px; height: 980px; box-sizing: border-box; padding: 48px; background: #141416; color: #fff; font-family: Inter, system-ui, sans-serif; display: flex; gap: 48px">
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">1 · welcome</h2>
+    <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 96px 24px 32px; background: #0B0B0C; display: flex; flex-direction: column; overflow: hidden">
+      <h1 style="margin: 0 0 0 -6px; font-size: 112px; font-weight: 200; letter-spacing: -6px; line-height: 0.9">hello</h1>
+      <p style="margin: 20px 0 0; font-size: 20px; font-weight: 300; line-height: 1.4; color: #D6D6DA">metro reborn puts what matters on tiles, and what's happening now one swipe away.</p>
+      <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <span style="height: 74px; background: {{accent}}; border-radius: 3px"></span>
+        <span style="height: 74px; background: #1F4FE0; border-radius: 3px"></span>
+        <span style="height: 74px; background: #0A7A4F; border-radius: 3px"></span>
+        <span style="height: 74px; background: #6A2BD9; border-radius: 3px"></span>
+        <span style="height: 74px; background: #C24A00; border-radius: 3px"></span>
+        <span style="height: 74px; background: #0A6E8A; border-radius: 3px"></span>
+        <span style="height: 74px; background: #26262A; border-radius: 3px"></span>
+        <span style="height: 74px; background: {{accent}}; border-radius: 3px; opacity: 0.6"></span>
+      </div>
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+        <button style="height: 52px; background: {{accent}}; font-size: 17px; font-weight: 600">make it my home screen</button>
+        <button style="height: 44px; font-size: 15px; color: #B5B5BA">not now</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">2 · bring your tiles to life</h2>
+    <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 64px 24px 32px; background: #0B0B0C; display: flex; flex-direction: column; overflow: hidden">
+      <h1 style="margin: 0; font-size: 44px; font-weight: 200; letter-spacing: -1.5px; line-height: 1.05">bring your tiles to life</h1>
+      <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.45; color: #B5B5BA">Each of these lights up tiles on Start. Everything stays on your phone. You can skip any of them.</p>
+      <ul style="list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
+        <li style="display: flex; align-items: center; gap: 14px">
+          <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; background: {{accent}}; border-radius: 3px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path></svg></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px">notifications</span><span style="font-size: 13px; color: #B5B5BA">now playing and unread counts</span></span>
+          <span style="font-size: 13px; color: #D6D6DA">allowed</span>
+        </li>
+        <li style="display: flex; align-items: center; gap: 14px">
+          <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; background: #1F4FE0; border-radius: 3px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"></path></svg></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px">calendar</span><span style="font-size: 13px; color: #B5B5BA">your next event, on Start and the stage</span></span>
+          <button style="height: 36px; padding: 0 14px; border: 2px solid #fff; box-sizing: border-box; font-size: 14px">allow</button>
+        </li>
+        <li style="display: flex; align-items: center; gap: 14px">
+          <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; background: #6A2BD9; border-radius: 3px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"></path></svg></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px">contacts and photos</span><span style="font-size: 13px; color: #B5B5BA">the people and photos tiles</span></span>
+          <button style="height: 36px; padding: 0 14px; border: 2px solid #fff; box-sizing: border-box; font-size: 14px">allow</button>
+        </li>
+      </ul>
+      <p style="margin: 28px 0 0; font-size: 13px; line-height: 1.45; color: #8E8E95">Calls, do not disturb and screen settings are asked the first time a tile needs them.</p>
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+        <button style="height: 52px; background: {{accent}}; font-size: 17px; font-weight: 600">continue</button>
+        <button style="height: 44px; font-size: 15px; color: #B5B5BA">later</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">3 · asked in place, when a tile needs it</h2>
+    <div style="width: 390px; height: 844px; box-sizing: border-box; background: #0B0B0C; position: relative; overflow: hidden">
+      <div style="padding: 28px 16px 0; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end">
+          <span style="font-size: 56px; font-weight: 200; letter-spacing: -2px; line-height: 1">07:42</span>
+          <span style="text-align: right; font-size: 15px; line-height: 1.35; color: #EDEDF0">monday<br>14 december</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 84px; gap: 8px">
+          <div style="grid-column: span 2; grid-row: span 2; background: #26262A; border-radius: 4px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; outline: 2px solid #fff; outline-offset: 3px">
+            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"></path></svg>
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #D6D6DA">tap to set up</span><span style="font-size: 12px">calendar</span></span>
+          </div>
+          <div style="grid-column: span 2; grid-row: span 2; background: #0A6E8A; border-radius: 4px"></div>
+          <div style="background: #0A7A4F; border-radius: 4px"></div>
+          <div style="background: #6A2BD9; border-radius: 4px"></div>
+          <div style="background: #C24A00; border-radius: 4px"></div>
+          <div style="background: #26262A; border-radius: 4px"></div>
+          <div style="grid-column: span 4; grid-row: span 2; background: {{accent}}; border-radius: 4px"></div>
+        </div>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.62)"></div>
+      <div role="dialog" aria-label="Show your next event" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1A1A1D; padding: 28px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 1px">CALENDAR</span>
+        <h3 style="margin: 0; font-size: 32px; font-weight: 200; letter-spacing: -1px; line-height: 1.1">show your next event</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #D6D6DA">metro reborn reads your calendar to show what's next on this tile and on the stage. Nothing leaves your phone.</p>
+        <div style="margin-top: 10px; display: flex; gap: 12px">
+          <button style="flex: 1; height: 48px; background: {{accent}}; font-size: 16px; font-weight: 600">allow</button>
+          <button style="flex: 1; height: 48px; border: 2px solid #fff; box-sizing: border-box; font-size: 16px">not now</button>
+        </div>
+        <span style="font-size: 12px; color: #8E8E95">Allow opens Android's own permission dialog.</span>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":1362,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#E3007D' };
+  }
+}
+</script>
+</body>
+</html>
