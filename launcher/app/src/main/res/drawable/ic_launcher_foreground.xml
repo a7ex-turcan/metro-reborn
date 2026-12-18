@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Four tiles: one accent, three from the palette. Drawn inside the 66 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#E3007D" android:pathData="M32,32h20v20h-20z" />
+    <path android:fillColor="#1F4FE0" android:pathData="M56,32h20v20h-20z" />
+    <path android:fillColor="#0A7A4F" android:pathData="M32,56h20v20h-20z" />
+    <path android:fillColor="#6A2BD9" android:pathData="M56,56h20v20h-20z" />
+</vector>
