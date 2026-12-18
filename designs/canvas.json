@@ -100,6 +100,20 @@
       "w": 1300,
       "h": 1000,
       "title": "Empty states"
+    },
+    "EditMode.dc.html": {
+      "x": 2822,
+      "y": 1300,
+      "w": 924,
+      "h": 980,
+      "title": "Tile editing and pinning"
+    },
+    "Settings.dc.html": {
+      "x": 3826,
+      "y": 1300,
+      "w": 1362,
+      "h": 980,
+      "title": "Settings"
     }
   },
   "createdOnFiles": {
@@ -122,9 +136,9 @@
     "day1": {
       "x": 0,
       "y": 1000,
-      "text": "Day one and empty states",
+      "text": "Day one, editing and settings",
       "kind": "title1",
-      "maxW": 2742
+      "maxW": 5188
     }
   },
   "order": [
@@ -140,7 +154,9 @@
     "Behind.dc.html",
     "NowPlaying.dc.html",
     "FirstRun.dc.html",
-    "EmptyStates.dc.html"
+    "EmptyStates.dc.html",
+    "EditMode.dc.html",
+    "Settings.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"

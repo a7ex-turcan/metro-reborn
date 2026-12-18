@@ -21,6 +21,8 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/NowPlaying.png" width="120" alt="Now playing, album cover"> | `NowPlaying.dc.html` | Now playing, album cover | The stage as most people will see it: the album cover in place of an artist photo |
 | <img src="screenshots/FirstRun.png" width="240" alt="First run"> | `FirstRun.dc.html` | First run | Welcome, the three permissions worth asking up front, and the in-place ask when a tile needs more |
 | <img src="screenshots/EmptyStates.png" width="240" alt="Empty states"> | `EmptyStates.dc.html` | Empty states | Every tile, search and the stage when there is nothing to show or no permission yet |
+| <img src="screenshots/EditMode.png" width="200" alt="Tile editing and pinning"> | `EditMode.dc.html` | Tile editing and pinning | Start in edit mode with unpin and resize, the undo bar, and the pin menu in the app list |
+| <img src="screenshots/Settings.png" width="240" alt="Settings"> | `Settings.dc.html` | Settings | The look, stage and permissions pages |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -78,6 +80,29 @@ Decided in #7.
 - **Stage:** only pages with content appear. One page: no page markers. No pages: no arc and no swipe; a swipe right gives a small bounce.
 - **Search:** "nothing on your phone for …" with the web row; without contacts access, the people section becomes "allow contacts to search people".
 - **Counts:** above 99 read "99+".
+
+## Editing Start
+
+Decided in #1 (`EditMode.dc.html`).
+
+- **Getting in:** long press a tile, or empty space on Start. The pressed tile lifts (scale 1.04, dashed white outline) and the rest dim to about 55%. The top bar reads "EDITING START" with a settings circle and a done circle.
+- **Getting out:** done, tapping empty space, or back.
+- **On the lifted tile:** an unpin circle at top right and a resize circle at bottom right, both white with a dark icon.
+- **Moving:** drag the lifted tile; the others reflow and the grid packs upward. A cell stays empty only when no tile fits it, and shows as a dashed outline while editing.
+- **Sizes each kind may take:** music, calendar and weather: small, medium, wide. Photos and people: medium, wide. Person: small, medium. Toggle: small only. Plain app: small, plus medium when it has live content. Resize steps through these in order.
+- **Unpinning:** the tile drops out and a bar at the bottom reads "unpinned camera · undo" for 4 seconds.
+- **Pinning:** long press an app in the app list or in search for a menu: pin to start, app info, uninstall. People and switches pin the same way from search. A new tile goes to the bottom of Start: medium if it has live content, otherwise small.
+
+## Settings
+
+Decided in #2 (`Settings.dc.html`).
+
+- **Opening it:** the settings circle in edit mode, or "metro reborn settings" in the app list and search.
+- **Layout:** Metro pivots under a large "settings" title: look, stage, permissions, about.
+- **Look:** accent (four swatches), tiles (solid or glass), wallpaper (none, behind tiles, through tiles) and choose image.
+- **Stage:** each page (now playing, photos, next up) on or off; stage colour; the arc on Start on or off.
+- **Stage colour:** taken from the artwork when the cover has a vivid colour (the lime `#9CFF5B` from the 4×4=12 cover), otherwise the accent. "Always the accent" is the alternative.
+- **Permissions:** each permission with what it is for, its state, and "manage", or "allow" when not yet granted.
 
 ## Gestures and motion
 
