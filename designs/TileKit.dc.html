@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tile kit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1300px; height: 820px; box-sizing: border-box; padding: 48px; background: #0B0B0C; color: #fff; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px">
+
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <h1 style="margin: 0; font-size: 88px; font-weight: 200; letter-spacing: -4px; line-height: 0.95">tile kit</h1>
+    <p style="margin: 0 0 8px; font-size: 17px; color: #B5B5BA; max-width: 420px; text-align: right">sizes, kinds and states every tile in the launcher is built from</p>
+  </header>
+
+  <div style="display: flex; gap: 48px; align-items: flex-start">
+
+    <section style="width: 380px; flex: none; display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">sizes</h2>
+      <div style="display: flex; gap: 16px; align-items: flex-start">
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="width: 84px; height: 84px; background: {{accent}}; border-radius: 4px; display: flex; align-items: flex-end; padding: 8px; box-sizing: border-box; font-size: 22px; font-weight: 300">1×1</div>
+          <figcaption style="font-size: 13px; color: #B5B5BA; width: 84px">small</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="width: 176px; height: 176px; background: {{accent}}; border-radius: 4px; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-size: 34px; font-weight: 300">2×2</div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">medium · content or controls</figcaption>
+        </figure>
+      </div>
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+        <div style="width: 360px; height: 176px; background: {{accent}}; border-radius: 4px; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-size: 34px; font-weight: 300">4×2</div>
+        <figcaption style="font-size: 13px; color: #B5B5BA">wide · content and controls together</figcaption>
+      </figure>
+    </section>
+
+    <section style="width: 380px; flex: none; display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">kinds</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px">
+
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="height: 176px; border-radius: 4px; position: relative; overflow: hidden; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+            <img src="assets/light-snow.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(10, 60, 90, 0.55)"></span>
+            <span style="position: relative; font-size: 52px; font-weight: 200; line-height: 1; letter-spacing: -3px">−3°</span>
+            <span style="position: relative; font-size: 13px; font-weight: 600">light snow</span>
+          </div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">content · live data, no controls</figcaption>
+        </figure>
+
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="height: 176px; border-radius: 4px; position: relative; overflow: hidden">
+            <img src="assets/hike.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block">
+            <span style="position: absolute; left: 10px; bottom: 10px; background: rgba(11, 11, 12, 0.72); padding: 4px 8px; font-size: 12px">photos</span>
+          </div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">photo · text sits on a dark label</figcaption>
+        </figure>
+
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="height: 176px; border-radius: 4px; background: {{accent}}; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+            <div style="display: flex; gap: 10px; align-items: center">
+              <img src="assets/lumen-drift-cover.png" alt="" style="width: 52px; height: 52px; object-fit: cover; display: block; flex: none">
+              <div style="display: flex; flex-direction: column; min-width: 0">
+                <span style="font-size: 15px; font-weight: 600">glasshouse</span>
+                <span style="font-size: 12px">lumen drift</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 6px">
+              <span aria-hidden="true" style="width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14l-10-7zM6 5h2.5v14H6z"></path></svg></span>
+              <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #fff; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg></span>
+              <span aria-hidden="true" style="width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM15.5 5H18v14h-2.5z"></path></svg></span>
+            </div>
+          </div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">control · actions in circles</figcaption>
+        </figure>
+
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="height: 176px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <div style="background: #26262A; border-radius: 4px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 32px; height: 32px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box"></span><span style="font-size: 11px">torch · off</span></div>
+            <div style="background: {{accent}}; border-radius: 4px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 32px; height: 32px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; background: #fff"></span><span style="font-size: 11px">silent · on</span></div>
+            <div style="background: {{accent}}; border-radius: 4px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 32px; height: 32px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; background: #fff"></span><span style="font-size: 11px">wi-fi · on</span></div>
+            <div style="background: #26262A; border-radius: 4px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 32px; height: 32px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box"></span><span style="font-size: 11px">rotate · off</span></div>
+          </div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">toggle · small tiles, one switch each</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">states</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; gap: 8px">
+            <div style="width: 76px; height: 76px; background: #0A7A4F; border-radius: 4px; position: relative; overflow: hidden"><img src="assets/ana-tile.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></div>
+            <div style="width: 76px; height: 76px; border-radius: 4px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center"><img src="assets/ana-tile.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(10, 122, 79, 0.82)"></span><span aria-hidden="true" style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: #D62D20"></span></div>
+          </div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">idle · in a call</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; gap: 8px">
+            <div style="width: 76px; height: 76px; background: #6A2BD9; border-radius: 4px; position: relative"><span style="position: absolute; right: 8px; bottom: 6px; font-size: 15px; font-weight: 600">3</span></div>
+            <div style="width: 76px; height: 76px; background: #6A2BD9; border-radius: 4px; transform: scale(0.92); filter: brightness(0.8)"></div>
+          </div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">badge · pressed</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; gap: 8px">
+            <div style="width: 76px; height: 76px; background: #26262A; border-radius: 4px"></div>
+            <div style="width: 76px; height: 76px; background: {{accent}}; border-radius: 4px"></div>
+          </div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">toggle off · on</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; gap: 8px">
+            <div style="width: 76px; height: 76px; background: {{accent}}; border-radius: 4px; outline: 2px dashed #fff; outline-offset: 3px"></div>
+            <div style="width: 76px; height: 76px; background: {{accent}}; border-radius: 4px; opacity: 0.4"></div>
+          </div>
+          <figcaption style="font-size: 13px; color: #B5B5BA">editing · dimmed</figcaption>
+        </figure>
+      </div>
+
+      <h2 style="margin: 12px 0 0; font-size: 15px; font-weight: 600; color: #8E8E95">rules</h2>
+      <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.4; color: #D6D6DA">
+        <li>Anything you can press sits in a circle. The rest of the tile opens the app.</li>
+        <li>Text over a photo always sits on a dark label or a colour tint.</li>
+        <li>Controls start at medium. A small tile gets one switch at most.</li>
+        <li>A tile with controls never flips on its own while you might tap it.</li>
+      </ol>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":1300,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#E3007D' };
+  }
+}
+</script>
+</body>
+</html>

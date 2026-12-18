@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 28px 16px 16px; background: #0B0B0C; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; display: flex; flex-direction: column; gap: 20px">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end">
+    <h1 style="margin: 0; font-size: 56px; font-weight: 200; letter-spacing: -2px; line-height: 1">07:42</h1>
+    <p style="margin: 0; text-align: right; font-size: 15px; line-height: 1.35; color: #B5B5BA">monday<br>14 december</p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 84px; gap: 8px">
+
+    <a href="#" aria-label="Calendar, tomorrow 09:30 standup" style="grid-column: span 2; grid-row: span 2; background: #1F4FE0; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; border-radius: 4px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 600">tomorrow</span>
+        <span style="font-size: 30px; font-weight: 300; line-height: 1.1; letter-spacing: -1px">09:30</span>
+        <span style="font-size: 17px; font-weight: 600; line-height: 1.3">standup</span>
+        <span style="font-size: 13px; color: #E3E9FC">room 4 · 15 min</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px; font-size: 12px">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="5" width="16" height="15"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>calendar
+      </div>
+    </a>
+
+    <a href="#" aria-label="Weather, minus 3 degrees, light snow" style="grid-column: span 2; grid-row: span 2; background: #0A6E8A; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; border-radius: 4px; position: relative; overflow: hidden">
+      <img src="assets/light-snow.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block">
+      <span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(10, 60, 90, 0.55)"></span>
+      <div style="display: flex; flex-direction: column; position: relative">
+        <span style="font-size: 56px; font-weight: 200; line-height: 1; letter-spacing: -3px">−3°</span>
+        <span style="font-size: 15px; font-weight: 600; margin-top: 6px">light snow</span>
+        <span style="font-size: 13px; color: #E6F2F5">h 0° · l −6°</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; position: relative">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 16a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 18 9a3.5 3.5 0 0 1-1 7z"></path><path d="M9 20h.01M13 20h.01M17 20h.01"></path></svg>weather
+      </div>
+    </a>
+
+    <a href="#" aria-label="Phone" style="background: #0A7A4F; border-radius: 4px; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+    </a>
+    <a href="Messages.dc.html" aria-label="Messages, 3 unread" style="background: #6A2BD9; border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+      <span style="position: absolute; right: 8px; bottom: 6px; font-size: 15px; font-weight: 600">3</span>
+    </a>
+    <a href="#" aria-label="Mail, 12 unread" style="background: #C24A00; border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14"></rect><path d="m3 6 9 7 9-7"></path></svg>
+      <span style="position: absolute; right: 8px; bottom: 6px; font-size: 15px; font-weight: 600">12</span>
+    </a>
+    <a href="#" aria-label="Camera" style="background: #26262A; border-radius: 4px; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h4l2-3h4l2 3h4v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+    </a>
+
+    <a href="Music.dc.html" aria-label="Music, now playing Glasshouse by Lumen Drift" style="grid-column: span 4; grid-row: span 2; background: {{accent}}; border-radius: 4px; display: flex; overflow: hidden">
+      <img src="assets/lumen-drift-cover.png" alt="" style="flex: none; display: block; width: 176px; height: 176px; object-fit: cover">
+      <div style="flex: 1; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.4px">now playing</span>
+          <span style="font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -0.5px; margin-top: 4px">glasshouse</span>
+          <span style="font-size: 15px">lumen drift</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="height: 3px; background: rgba(255,255,255,0.35)"><div style="width: 38%; height: 3px; background: #fff"></div></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px">
+            <span>1:24 / 3:52</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"></path></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" aria-label="Photos" style="grid-column: span 2; grid-row: span 2; border-radius: 4px; overflow: hidden; position: relative; display: block">
+      <img src="assets/hike.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block">
+      <span style="position: absolute; left: 10px; bottom: 10px; background: rgba(11, 11, 12, 0.72); padding: 4px 8px; font-size: 12px">photos</span>
+    </a>
+
+    <a href="#" aria-label="People" style="grid-column: span 2; grid-row: span 2; border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 2px; background: #0B0B0C">
+      <img src="assets/ana-avatar.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <span aria-hidden="true" style="background: #6A2BD9; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 300">dr</span>
+      <img src="assets/face-2.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <img src="assets/face-1.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <img src="assets/face-3.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <span aria-hidden="true" style="background: #C24A00; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 300">il</span>
+      <span aria-hidden="true" style="background: #0A7A4F; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 300">+8</span>
+      <img src="assets/face-4.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <span style="background: #3A3A40; display: flex; flex-direction: column; justify-content: flex-end; padding: 6px 8px; font-size: 12px">people</span>
+    </a>
+  </div>
+
+  <a href="#" style="align-self: flex-end; display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 17px; font-weight: 300">
+    all apps
+    <span style="width: 40px; height: 40px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#E3007D' };
+  }
+}
+</script>
+</body>
+</html>

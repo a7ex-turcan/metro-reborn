@@ -1,0 +1,56 @@
+# Designs
+
+These are the screens from the Metro reborn design canvas. Each `.dc.html` file is one artboard (a 390 × 844 phone screen, apart from the tile kit). `canvas.json` is the canvas layout, and `assets/` holds every image the screens use.
+
+The files are design components made in Claude's design canvas. They need the canvas runtime (`support.js`) to render, so open them on the canvas to click through the prototypes. Here they serve as the reference for building the launcher: layout, sizes, colours, copy and the interaction logic in each file's script.
+
+## Screens
+
+| File | Screen | What it shows |
+| --- | --- | --- |
+| `Main.dc.html` | Start | The first take: live tiles, wide music tile, photo and people tiles |
+| `Music.dc.html` | Music hub | Zune-style panorama with huge type and now-playing controls |
+| `Messages.dc.html` | Conversation | Metro speech blocks with tails, photo message, circular app bar |
+| `Live.dc.html` | Start with control tiles | Tiles you can use in place: skip songs, call Ana, like posts, toggles |
+| `AppList.dc.html` | App list | Search, recent apps, A to Z list and the letter jump grid |
+| `TileKit.dc.html` | Tile kit | Tile sizes, kinds, states and the four tile rules |
+| `Search.dc.html` | Pull to search | Pull-down search with results, people and quick actions |
+| `Stage.dc.html` | Stage mode | The full prototype: stage, tiles, all apps and search |
+| `Wallpaper.dc.html` | Wallpaper through tiles | Same prototype with the wallpaper showing through the tiles |
+| `Behind.dc.html` | Wallpaper behind tiles | Same prototype with one panoramic wallpaper behind everything |
+
+`Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below.
+
+## Tile rules
+
+1. Anything you can press sits in a circle. Tapping the rest of the tile opens the app.
+2. Text over a photo always sits on a dark label or a colour tint.
+3. Controls start at medium (2 × 2). A small tile gets one switch at most.
+4. A tile with controls never flips on its own while you might tap it.
+
+Sizes: small 1 × 1 (84 px), medium 2 × 2, wide 4 × 2, on a 4-column grid with 8 px gaps. Type is Inter, often at weights 200 to 300 for large headings. The default accent is `#E3007D`, with cobalt `#1F4FE0`, violet `#6A2BD9` and emerald `#0A7A4F` as alternatives.
+
+## Gestures and motion
+
+The first direction your finger moves decides the gesture.
+
+**Swipe right: the stage.** While Start is showing, a blurred arc of the stage glows behind the tiles on the left edge: zero at the top and bottom, widest at thumb height. Dragging right grows the arc into a full-screen oval and sharpens the content as it comes in, while the tiles flip away one after another from the top, hinged on their right edge (the classic Windows Phone turnstile). Everything follows the finger, and letting go past about a third of the screen snaps it open. Dragging left reverses it, with the tiles flipping back in from the top.
+
+**Inside the stage.** Stages (now playing, photos, next up) are stacked vertically. Dragging up or down moves between them, following the finger, with the text moving at a different speed from the picture. The page markers on the right edge grow and shrink with the drag. Now playing uses a full-screen artist photo when there is one, with the album cover small beside the title, and falls back to a large album cover when there isn't.
+
+**Swipe left: all apps.** The app list slides in from the right while the tiles flip away hinged on their left edge.
+
+**Pull down: search.** Start stretches down after the finger and a search bar fades in. Past the threshold it reads "release to search". Results include apps, people with call and message buttons, and quick actions such as torch and Wi-Fi switches.
+
+**The rule behind it:** sideways moves between places (stage, Start, apps); up and down moves through what's inside a place.
+
+## Wallpaper
+
+- **Through the tiles:** the tiles become windows onto one shared image, with parallax as you swipe. Gaps stay black. Photo tiles stay solid.
+- **Behind the tiles:** one wide panoramic wallpaper sits behind everything and pans slowly as you move between the stage, Start and all apps. It darkens to about 60% behind the app list and the stage, and blurs behind search. Tiles can be solid or glass.
+
+Stages without their own picture (such as the calendar) use the wallpaper.
+
+## Images
+
+`assets/` contains the photos used in the mockups. The album cover, artist photo and stock photos belong to their respective owners and stand in for real content.

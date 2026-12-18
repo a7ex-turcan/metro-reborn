@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Conversation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input::placeholder{color:#8E8E95}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 16px 16px; background: #0B0B0C; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; display: flex; flex-direction: column; gap: 18px">
+
+  <header style="display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: 1px">MESSAGES</span>
+    <h1 style="margin: 0; font-size: 48px; font-weight: 300; letter-spacing: -2px; line-height: 1.05">ana marin</h1>
+    <span style="font-size: 14px; color: #B5B5BA">mobile · typing…</span>
+  </header>
+
+  <ol style="list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+
+    <li style="align-self: flex-start; max-width: 80%; display: flex; flex-direction: column">
+      <div style="background: {{accent}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 16px; line-height: 1.35">did you see the snow? the park looks unreal</span>
+        <span style="font-size: 12px; opacity: 0.85">07:31</span>
+      </div>
+      <span aria-hidden="true" style="width: 0; height: 0; margin-left: 14px; border-left: 14px solid {{accent}}; border-bottom: 12px solid transparent"></span>
+    </li>
+
+    <li style="align-self: flex-end; max-width: 80%; display: flex; flex-direction: column; align-items: flex-end">
+      <span aria-hidden="true" style="width: 0; height: 0; margin-right: 14px; border-right: 14px solid #2A2A2E; border-top: 12px solid transparent"></span>
+      <div style="background: #2A2A2E; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 16px; line-height: 1.35">walked through it on the way in. ten minutes of pure quiet</span>
+        <span style="font-size: 12px; color: #B5B5BA">07:33</span>
+      </div>
+    </li>
+
+    <li style="align-self: flex-start; width: 240px; display: flex; flex-direction: column">
+      <div style="background: {{accent}}; padding: 6px; display: flex; flex-direction: column; gap: 6px">
+        <img src="assets/park-morning.jpg" alt="Snowy park at sunrise, a bench under a large bare tree" style="display: block; width: 228px; height: 128px; object-fit: cover; object-position: 55% 65%">
+        <span style="font-size: 13px; padding: 0 6px 4px">the park, this morning · 07:34</span>
+      </div>
+      <span aria-hidden="true" style="width: 0; height: 0; margin-left: 14px; border-left: 14px solid {{accent}}; border-bottom: 12px solid transparent"></span>
+    </li>
+
+    <li style="align-self: flex-start; max-width: 80%; display: flex; flex-direction: column">
+      <div style="background: {{accent}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 16px; line-height: 1.35">coffee at 9? my treat</span>
+        <span style="font-size: 12px; opacity: 0.85">07:40</span>
+      </div>
+      <span aria-hidden="true" style="width: 0; height: 0; margin-left: 14px; border-left: 14px solid {{accent}}; border-bottom: 12px solid transparent"></span>
+    </li>
+
+    <li style="align-self: flex-end; max-width: 80%; display: flex; flex-direction: column; align-items: flex-end">
+      <span aria-hidden="true" style="width: 0; height: 0; margin-right: 14px; border-right: 14px solid #2A2A2E; border-top: 12px solid transparent"></span>
+      <div style="background: #2A2A2E; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 16px; line-height: 1.35">deal. the usual place</span>
+        <span style="font-size: 12px; color: #B5B5BA">07:41 · seen</span>
+      </div>
+    </li>
+  </ol>
+
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <label for="msg" class="sr">Message</label>
+    <input id="msg" type="text" placeholder="type a message" style="height: 48px; box-sizing: border-box; padding: 0 14px; background: #1A1A1D; border: 2px solid #3A3A40; color: #fff; font-family: inherit; font-size: 16px; outline: none">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 28px">
+      <button aria-label="Attach" style="width: 48px; height: 48px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 7v9a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v9a1 1 0 0 1-2 0V8"></path></svg>
+      </button>
+      <button aria-label="Voice message" style="width: 48px; height: 48px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      </button>
+      <button aria-label="Send" style="width: 48px; height: 48px; border-radius: 50%; background: {{accent}}; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12 20 4l-4 16-4-7z"></path><path d="m12 13 8-9"></path></svg>
+      </button>
+      <button aria-label="More options" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 22px; letter-spacing: 2px">···</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#E3007D' };
+  }
+}
+</script>
+</body>
+</html>

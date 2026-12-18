@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Music hub</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer;flex:none;white-space:nowrap}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 8px 16px 16px; background: #0B0B0C; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; display: flex; flex-direction: column">
+
+  <h1 style="margin: 0 0 0 -8px; font-size: 128px; font-weight: 200; letter-spacing: -7px; line-height: 0.95; white-space: nowrap">music + video</h1>
+
+  <nav aria-label="Music sections" style="display: flex; gap: 22px; white-space: nowrap; margin-top: 4px">
+    <button aria-current="page" style="font-size: 26px; font-weight: 300; min-height: 44px">now playing</button>
+    <button style="font-size: 26px; font-weight: 300; color: #74747B; min-height: 44px">albums</button>
+    <button style="font-size: 26px; font-weight: 300; color: #74747B; min-height: 44px">artists</button>
+    <button style="font-size: 26px; font-weight: 300; color: #74747B; min-height: 44px">playlists</button>
+  </nav>
+
+  <div style="margin-top: 14px; height: 212px; border-radius: 4px; overflow: hidden; background: {{accent}}; position: relative">
+    <img src="assets/lumen-drift-cover.png" alt="Lumen Drift album cover" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%">
+    <span style="position: absolute; left: 0; bottom: 0; background: #0B0B0C; padding: 6px 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.4px">night signals · 2026</span>
+  </div>
+
+  <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+      <h2 style="margin: 0; font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -0.8px">glasshouse</h2>
+      <p style="margin: 0; font-size: 16px; color: #B5B5BA">lumen drift</p>
+    </div>
+    <button aria-label="Love this song" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex: none">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg>
+    </button>
+  </div>
+
+  <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
+    <div style="height: 4px; background: #2A2A2E; border-radius: 2px"><div style="width: 38%; height: 4px; background: {{accent}}; border-radius: 2px"></div></div>
+    <div style="display: flex; justify-content: space-between; font-size: 13px; color: #8E8E95"><span>1:24</span><span>3:52</span></div>
+  </div>
+
+  <div style="margin-top: 14px; display: flex; justify-content: center; align-items: center; gap: 16px">
+    <button aria-label="Shuffle" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg>
+    </button>
+    <button aria-label="Previous" style="width: 56px; height: 56px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14l-10-7zM6 5h2.5v14H6z"></path></svg>
+    </button>
+    <button aria-label="{{playLabel}}" onClick="{{toggle}}" style="width: 76px; height: 76px; border-radius: 50%; background: {{accent}}; display: flex; align-items: center; justify-content: center">
+      <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
+      </sc-if>
+      <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+      </sc-if>
+    </button>
+    <button aria-label="Next" style="width: 56px; height: 56px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM15.5 5H18v14h-2.5z"></path></svg>
+    </button>
+    <button aria-label="Repeat" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 11V8h14M15 5l3 3-3 3M20 13v3H6M9 19l-3-3 3-3"></path></svg>
+    </button>
+  </div>
+
+  <h3 style="margin: 22px 0 8px; font-size: 15px; font-weight: 600; color: #8E8E95">up next</h3>
+  <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+    <li style="display: flex; align-items: center; gap: 14px">
+      <img src="assets/lumen-drift-cover.png" alt="" style="width: 48px; height: 48px; flex: none; object-fit: cover; border-radius: 3px; display: block">
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 17px">tidewater</span><span style="font-size: 13px; color: #8E8E95">lumen drift</span></span>
+      <span style="font-size: 13px; color: #8E8E95">4:10</span>
+    </li>
+    <li style="display: flex; align-items: center; gap: 14px">
+      <span aria-hidden="true" style="width: 48px; height: 48px; flex: none; background: #B6E21E; border-radius: 3px"></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 17px">small hours</span><span style="font-size: 13px; color: #8E8E95">vera okoro</span></span>
+      <span style="font-size: 13px; color: #8E8E95">3:27</span>
+    </li>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { playing: true }; }
+  renderVals() {
+    const playing = this.state.playing;
+    return {
+      accent: this.props.accent ?? '#E3007D',
+      playing: playing,
+      paused: !playing,
+      playLabel: playing ? 'Pause' : 'Play',
+      toggle: () => this.setState({ playing: !this.state.playing })
+    };
+  }
+}
+</script>
+</body>
+</html>

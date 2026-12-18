@@ -1,0 +1,28 @@
+# metro-reborn
+
+A modern take on Microsoft's Metro design language, the Windows Phone 8.1 live tiles and the colourful, content-first look of Zune, rebuilt as an Android launcher.
+
+The goal is not to copy Windows Phone. It's to keep what made it special (type, colour, motion and content in the centre) and bring it up to date: control tiles you can use without opening an app, a content stage, real photos, and gestures on every edge of the home screen.
+
+## Repository layout
+
+| Folder | What's in it |
+| --- | --- |
+| [`designs/`](designs/) | The design source: every screen from the design canvas, the images they use, and notes on the interaction model |
+| `launcher/` | The Android launcher implementation (coming next) |
+
+## The idea in one picture
+
+```
+            search (pull down)
+                    ↑
+  stage  ←  ← ←   START   → →  →  all apps
+ (content)         (tiles)        (A to Z)
+```
+
+- **Start** is a grid of live tiles. Content tiles show information; control tiles let you act on it (play, call, toggle) without opening the app.
+- **Swipe right** to bring in the **stage**: whatever matters right now (the song playing, a photo, your next meeting) shown full screen.
+- **Swipe left** for **all apps**.
+- **Pull down** for **search** across apps, people and quick actions.
+
+See [`designs/README.md`](designs/README.md) for every screen, the tile rules and how each gesture behaves.

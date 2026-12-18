@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stage mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+img{-webkit-user-drag:none;user-select:none}
+.sw{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.sw[data-on="1"]{transform:translateX(70%);opacity:.2;pointer-events:none}
+.st{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.st[data-on="0"]{transform:translateX(-100%);pointer-events:none}
+.edge{transition:opacity .3s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input::placeholder{color:#8E8E95}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0B0B0C; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; position: relative; user-select: none">
+
+  <div aria-hidden="true" style="position: absolute; z-index: 1; left: 16px; right: 16px; top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: {{reveal}}">
+    <div style="width: 100%; height: 48px; box-sizing: border-box; border: 2px solid {{pillBorder}}; background: #1A1A1D; display: flex; align-items: center; gap: 10px; padding: 0 14px; transform: scale({{pillScale}})">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5B5BA" stroke-width="2"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM16 16l5 5"></path></svg>
+      <span style="font-size: 16px; color: #8E8E95">search everything</span>
+    </div>
+    <span style="font-size: 13px; color: #B5B5BA">{{hint}}</span>
+  </div>
+
+  <div class="sw" data-on="{{onAttr}}" onPointerDown="{{sDown}}" onPointerMove="{{sMove}}" onPointerUp="{{sUp}}" onPointerLeave="{{sUp}}" style="position: absolute; inset: 0; box-sizing: border-box; padding: 28px 16px 16px; display: flex; flex-direction: column; gap: 20px; touch-action: pan-y; perspective: 1000px; transform: translate({{startX}}px, {{startY}}px); opacity: {{startOp}}; transition: {{trans}}; z-index: 1; pointer-events: {{swPe}}">
+    <header class="hd" data-on="{{onAttr}}" style="display: flex; justify-content: space-between; align-items: flex-end; transform-origin: {{tor}}; transform: {{f0}}; opacity: {{o0}}; transition: {{r0}}">
+      <h1 style="margin: 0; font-size: 56px; font-weight: 200; letter-spacing: -2px; line-height: 1">07:42</h1>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <p style="margin: 0; text-align: right; font-size: 15px; line-height: 1.35; color: #B5B5BA">monday<br>14 december</p>
+      </div>
+    </header>
+
+    <div class="g" data-on="{{onAttr}}" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 84px; gap: 8px; perspective: 1000px">
+      <button aria-label="Calendar, double tap to stage" onDoubleClick="{{stageCal}}" style="grid-column: span 2; grid-row: span 2; background: #1F4FE0; border-radius: 4px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform-origin: {{tor}}; transform: {{f1}}; opacity: {{o1}}; transition: {{r1}}">
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 13px; font-weight: 600">tomorrow</span>
+          <span style="font-size: 30px; font-weight: 300; line-height: 1.1; letter-spacing: -1px">09:30</span>
+          <span style="font-size: 17px; font-weight: 600">standup</span>
+        </span>
+        <span style="font-size: 12px">calendar</span>
+      </button>
+      <div style="grid-column: span 2; grid-row: span 2; border-radius: 4px; position: relative; overflow: hidden; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform-origin: {{tor}}; transform: {{f2}}; opacity: {{o2}}; transition: {{r2}}">
+        <img src="assets/light-snow.png" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block">
+        <span style="position: absolute; inset: 0; background: rgba(10, 60, 90, 0.55)"></span>
+        <span style="position: relative; font-size: 56px; font-weight: 200; line-height: 1; letter-spacing: -3px">−3°</span>
+        <span style="position: relative; font-size: 15px; font-weight: 600">light snow</span>
+      </div>
+      <div style="background: #0A7A4F; border-radius: 4px; display: flex; align-items: center; justify-content: center; transform-origin: {{tor}}; transform: {{f3}}; opacity: {{o3}}; transition: {{r3}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></div>
+      <div style="background: #6A2BD9; border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center; transform-origin: {{tor}}; transform: {{f4}}; opacity: {{o4}}; transition: {{r4}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"></path></svg><span style="position: absolute; right: 8px; bottom: 6px; font-size: 15px; font-weight: 600">3</span></div>
+      <div style="background: #C24A00; border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center; transform-origin: {{tor}}; transform: {{f5}}; opacity: {{o5}}; transition: {{r5}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14"></rect><path d="m3 6 9 7 9-7"></path></svg><span style="position: absolute; right: 8px; bottom: 6px; font-size: 15px; font-weight: 600">12</span></div>
+      <div style="background: #26262A; border-radius: 4px; display: flex; align-items: center; justify-content: center; transform-origin: {{tor}}; transform: {{f6}}; opacity: {{o6}}; transition: {{r6}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h4l2-3h4l2 3h4v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></div>
+      <section aria-label="Music" style="grid-column: span 4; grid-row: span 2; background: {{accent}}; border-radius: 4px; display: flex; overflow: hidden; transform-origin: {{tor}}; transform: {{f7}}; opacity: {{o7}}; transition: {{r7}}">
+        <button aria-label="Open now playing" onClick="{{stageMusic}}" style="flex: none; display: block; padding: 0">
+          <img src="assets/album-4x4.png" alt="" draggable="false" style="width: 176px; height: 176px; object-fit: cover; display: block">
+        </button>
+        <div style="flex: 1; min-width: 0; padding: 12px 12px 12px 14px; display: flex; flex-direction: column; justify-content: space-between; text-align: left">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 12px; font-weight: 600">{{nowLabel}}</span>
+            <span style="font-size: 20px; font-weight: 600; margin-top: 2px; line-height: 1.15">raise your weapon</span>
+            <span style="font-size: 14px; margin-top: 2px">deadmau5</span>
+          </div>
+          <div style="display: flex; gap: 6px">
+            <button aria-label="Previous song" style="width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14l-10-7zM6 5h2.5v14H6z"></path></svg>
+            </button>
+            <button aria-label="{{playLabel}}" onClick="{{togglePlay}}" style="width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0B0B0C; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg></sc-if>
+              <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+            </button>
+            <button aria-label="Next song" style="width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM15.5 5H18v14h-2.5z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <button aria-label="Photos, double tap to stage" onDoubleClick="{{stagePhoto}}" style="grid-column: span 2; grid-row: span 2; border-radius: 4px; overflow: hidden; position: relative; transform-origin: {{tor}}; transform: {{f8}}; opacity: {{o8}}; transition: {{r8}}">
+        <img src="assets/hike.jpg" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block">
+      </button>
+      <div style="grid-column: span 2; grid-row: span 2; border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; transform-origin: {{tor}}; transform: {{f9}}; opacity: {{o9}}; transition: {{r9}}">
+        <img src="assets/ana-avatar.jpg" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block">
+        <img src="assets/face-2.jpg" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block">
+        <img src="assets/face-3.jpg" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block">
+        <img src="assets/face-4.jpg" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      </div>
+    </div>
+  </div>
+
+  <div class="st" data-on="{{onAttr}}" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onUp}}" style="position: absolute; inset: 0; touch-action: none; overflow: hidden; transform: translateX({{stageX}}px); filter: blur({{blur}}px); transition: {{trans}}; z-index: {{stageZ}}">
+    <div style="position: absolute; inset: 0; clip-path: {{clip}}; transition: {{trans}}">
+
+    <div style="position: absolute; inset: 0; transform: translateY({{y0}}px); opacity: {{op0}}; transition: {{pt0}}">
+      <img src="assets/artist-stage.jpg" alt="deadmau5 in his helmet, lit from behind" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 16px 44px; box-sizing: border-box; display: flex; flex-direction: column; opacity: {{textOp}}; transform: translateY({{tp0}}px); transition: {{tt}}">
+        <h2 style="margin: 0 0 0 -6px; font-size: 104px; font-weight: 200; letter-spacing: -6px; line-height: 0.9; white-space: nowrap">deadmau5</h2>
+        <div style="margin-top: 18px; display: flex; align-items: center; gap: 14px">
+          <img src="assets/album-4x4.png" alt="4x4=12 album cover" draggable="false" style="width: 64px; height: 64px; object-fit: cover; display: block; flex: none">
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 24px; font-weight: 600; letter-spacing: -0.5px">raise your weapon</span>
+            <span style="font-size: 14px; color: #B5B5BA">4×4=12</span>
+          </div>
+        </div>
+        <div style="margin-top: 20px; height: 3px; background: rgba(255,255,255,0.25)"><div style="width: 38%; height: 3px; background: #9CFF5B"></div></div>
+        <div style="margin-top: 22px; display: flex; gap: 16px; align-items: center">
+          <button aria-label="Previous" style="width: 52px; height: 52px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14l-10-7zM6 5h2.5v14H6z"></path></svg></button>
+          <button aria-label="{{playLabel}}" onClick="{{togglePlay}}" style="width: 68px; height: 68px; border-radius: 50%; background: #9CFF5B; color: #06100A; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg></sc-if>
+            <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+          </button>
+          <button aria-label="Next" style="width: 52px; height: 52px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7zM15.5 5H18v14h-2.5z"></path></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div style="position: absolute; inset: 0; transform: translateY({{y1}}px); opacity: {{op1}}; transition: {{pt1}}">
+      <img src="assets/hike-tall.jpg" alt="Family hiking on a mountain trail" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+      <div style="position: absolute; left: 16px; bottom: 96px; transform: translateY({{tp1}}px); transition: {{tt}}; background: rgba(11, 11, 12, 0.72); padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 22px; font-weight: 300">trail day</span>
+        <span style="font-size: 13px; color: #D6D6DA">photos · 1 of 24</span>
+      </div>
+    </div>
+
+    <div style="position: absolute; inset: 0; transform: translateY({{y2}}px); opacity: {{op2}}; transition: {{pt2}}">
+      <div style="position: absolute; inset: 0; background: #1F4FE0; padding: 120px 16px 0; box-sizing: border-box; display: flex; flex-direction: column">
+        <span style="font-size: 20px; font-weight: 600">tomorrow</span>
+        <span style="margin-left: -6px; font-size: 150px; font-weight: 200; letter-spacing: -9px; line-height: 1">09:30</span>
+        <span style="font-size: 48px; font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; margin-top: 8px">standup</span>
+        <span style="font-size: 17px; color: #E3E9FC; margin-top: 10px">room 4 · 15 min · 6 people</span>
+        <div style="margin-top: 40px; display: flex; gap: 20px">
+          <button style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px"><span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #1F4FE0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4"></path></svg></span>join</button>
+          <button style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px"><span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 9v4l3 2"></path></svg></span>snooze</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="position: absolute; left: 16px; right: 16px; top: 28px; display: flex; justify-content: space-between; align-items: center; opacity: {{textOp}}; transition: opacity .3s">
+      <span style="font-size: 20px; font-weight: 300">07:42</span>
+    </div>
+
+    <div role="group" aria-label="Stages" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; opacity: {{dotsOp}}; transition: opacity .3s">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+        <button aria-label="{{d.label}}" aria-current="{{d.current}}" onClick="{{d.pick}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+          <span style="width: 6px; height: {{d.w}}; background: {{d.bg}}; transition: {{d.t}}"></span>
+        </button>
+      </sc-for>
+    </div>
+    </div>
+  </div>
+
+  <div onPointerDown="{{aDown}}" onPointerMove="{{aMove}}" onPointerUp="{{aUp}}" onPointerLeave="{{aUp}}" style="position: absolute; inset: 0; z-index: 3; touch-action: pan-y; transform: translateX({{appX}}px); transition: {{atrans}}; pointer-events: {{apPe}}">
+    <dc-import name="AppList" accent="{{accent}}" hint-size="390px,844px"></dc-import>
+  </div>
+
+  <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 5; box-sizing: border-box; padding: 22px 16px 16px; background: #0B0B0C; display: flex; flex-direction: column; gap: 20px; user-select: text">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div style="flex: 1; position: relative">
+          <label for="sq" class="sr">Search everything</label>
+          <input id="sq" type="search" value="{{query}}" onChange="{{onQuery}}" placeholder="search everything" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 44px; background: #1A1A1D; border: 2px solid {{accent}}; color: #fff; font-family: inherit; font-size: 16px; outline: none">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5B5BA" stroke-width="2" style="position: absolute; left: 14px; top: 14px"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM16 16l5 5"></path></svg>
+        </div>
+        <button onClick="{{closeSearch}}" style="min-height: 48px; font-size: 15px">cancel</button>
+      </div>
+
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ true }}">
+        <section style="display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">recent</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+              <button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 14px; border: 2px solid #3A3A40; font-size: 15px">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{topPerson}}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Top result" style="background: #1A1A1D; border-radius: 4px; padding: 12px; display: flex; align-items: center; gap: 14px">
+          <img src="{{top.img}}" alt="" style="width: 64px; height: 64px; object-fit: cover; display: block; flex: none">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+            <span style="font-size: 12px; font-weight: 600; color: #8E8E95">top result</span>
+            <span style="font-size: 22px; font-weight: 300">{{top.name}}</span>
+          </div>
+          <button aria-label="Call {{top.name}}" style="width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0A7A4F; display: flex; align-items: center; justify-content: center; flex: none">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+          </button>
+          <button aria-label="Message {{top.name}}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+          </button>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{hasApps}}" hint-placeholder-val="{{ false }}">
+        <section style="display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">apps</h2>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{apps}}" as="a" hint-placeholder-count="2">
+              <a href="#" style="height: 84px; background: {{a.color}}; border-radius: 4px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="{{a.d}}"></path></svg>
+                <span style="font-size: 12px">{{a.name}}</span>
+              </a>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{hasActions}}" hint-placeholder-val="{{ true }}">
+        <section style="display: flex; flex-direction: column; gap: 4px">
+          <h2 style="margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #8E8E95">{{actionsTitle}}</h2>
+          <sc-for list="{{actions}}" as="x" hint-placeholder-count="3">
+            <button onClick="{{x.run}}" aria-pressed="{{x.pressed}}" style="min-height: 56px; display: flex; align-items: center; gap: 14px; text-align: left; width: 100%">
+              <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; background: {{x.bg}}; display: flex; align-items: center; justify-content: center; flex: none">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="{{x.d}}"></path></svg>
+              </span>
+              <span style="flex: 1; font-size: 17px; font-weight: 300">{{x.label}}</span>
+              <span style="font-size: 13px; color: #B5B5BA">{{x.state}}</span>
+            </button>
+          </sc-for>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}">
+        <a href="#" style="min-height: 56px; display: flex; align-items: center; gap: 14px">
+          <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>
+          </span>
+          <span style="font-size: 17px; font-weight: 300">search the web for “{{query}}”</span>
+        </a>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.p = null;
+    this.names = ['now playing', 'photos', 'next up'];
+    this.ic = {
+      music: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+      chat: 'M4 5h16v11H9l-5 4z',
+      maps: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
+      mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+      camera: 'M4 8h4l2-3h4l2 3h4v11H4zM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z',
+      calendar: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',
+      settings: 'M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',
+      weather: 'M7 16a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 18 9a3.5 3.5 0 0 1-1 7z',
+      photos: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M17 9h.01',
+      phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+      torch: 'M8 3h8v5l-2 3v10h-4V11L8 8zM8 8h8',
+      silent: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4M4 4l16 16',
+      wifi: 'M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01',
+      play: 'M8 5v14l11-7z',
+      sun: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5'
+    };
+    this.appsData = [
+      ['music', 'accent', 'music'], ['messages', '#6A2BD9', 'chat'], ['maps', '#0A7A4F', 'maps'], ['mail', '#C24A00', 'mail'],
+      ['camera', '#26262A', 'camera'], ['calendar', '#1F4FE0', 'calendar'], ['settings', '#3A3A40', 'settings'],
+      ['weather', '#0A6E8A', 'weather'], ['photos', '#0A6E8A', 'photos'], ['phone', '#0A7A4F', 'phone']
+    ];
+    this.people = [
+      { name: 'ana marin', img: 'assets/ana-avatar.jpg' },
+      { name: 'mark t.', img: 'assets/face-2.jpg' },
+      { name: 'elena v.', img: 'assets/face-3.jpg' },
+      { name: 'sofia p.', img: 'assets/face-4.jpg' }
+    ];
+    this.TH = 110;
+    this.state = { on: false, stage: 0, playing: true, dragging: false, dragX: 0, closing: false, closeX: 0, vdrag: false, dragY: 0, apps: false, adrag: false, adragX: 0, aclosing: false, acloseX: 0, pull: 0, pulling: false, searching: false, query: '', torch: false, silent: true, wifi: true };
+    this.prevRel = [0, 1, -1];
+  }
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accent ?? '#E3007D';
+    const q = s.query.trim().toLowerCase();
+    const has = (t) => t.toLowerCase().indexOf(q) >= 0;
+    const tog = (key) => () => { const o = {}; o[key] = !this.state[key]; this.setState(o); };
+    const allActions = [
+      { label: 'call ana', words: 'call ana phone', d: this.ic.phone, run: () => {}, state: '' },
+      { label: 'play deadmau5', words: 'play music deadmau5 raise your weapon', d: this.ic.play, run: () => {}, state: '' },
+      { label: 'torch', words: 'torch flashlight light', d: this.ic.torch, run: tog('torch'), on: s.torch },
+      { label: 'silent mode', words: 'silent mode sound mute', d: this.ic.silent, run: tog('silent'), on: s.silent },
+      { label: 'wi-fi', words: 'wi-fi wifi internet network settings', d: this.ic.wifi, run: tog('wifi'), on: s.wifi },
+      { label: 'brightness', words: 'brightness display screen settings', d: this.ic.sun, run: () => {}, state: '70%' }
+    ].map((a) => ({
+      label: a.label, words: a.words, d: a.d, run: a.run,
+      state: a.on === undefined ? a.state : (a.on ? 'on' : 'off'),
+      pressed: a.on === undefined ? undefined : (a.on ? 'true' : 'false'),
+      bg: a.on ? accent : 'transparent'
+    }));
+    const apps = q ? this.appsData.filter((a) => has(a[0])).slice(0, 4).map((a) => ({ name: a[0], color: a[1] === 'accent' ? accent : a[1], d: this.ic[a[2]] })) : [];
+    const people = q ? this.people.filter((p) => has(p.name)) : [];
+    const actions = q ? allActions.filter((a) => has(a.words)) : allActions.slice(0, 4);
+    const go = (i) => () => this.setState({ on: true, stage: i });
+    return {
+      accent: this.props.accent ?? '#E3007D',
+      onAttr: s.on ? '1' : '0',
+      enterNow: go(0), stageMusic: go(0), stagePhoto: go(1), stageCal: go(2),
+      exit: () => this.setState({ on: false }),
+      isMusic: s.stage === 0, isPhoto: s.stage === 1, isCal: s.stage === 2,
+      nowLabel: s.playing ? 'now playing' : 'paused',
+      playing: s.playing, paused: !s.playing, playLabel: s.playing ? 'Pause' : 'Play',
+      togglePlay: () => this.setState({ playing: !this.state.playing }),
+      onDown: (e) => { this.p = { x: e.clientX, y: e.clientY }; },
+      onMove: (e) => {
+        if (!this.p || !this.state.on) return;
+        const dx = e.clientX - this.p.x, dy = e.clientY - this.p.y;
+        if (this.state.vdrag || (!this.state.closing && Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx))) { this.setState({ vdrag: true, dragY: dy }); return; }
+        if (!this.state.closing && (Math.abs(dx) < 8 || dx > 0)) return;
+        this.setState({ closing: true, closeX: Math.max(0, Math.min(376, -dx)) });
+      },
+      onUp: (e) => {
+        if (!this.p) return;
+        const dx = e.clientX - this.p.x, dy = e.clientY - this.p.y;
+        this.p = null;
+        if (this.state.closing) {
+          const shut = this.state.closeX > 110;
+          this.setState(shut ? { on: false, closing: false, closeX: 0 } : { closing: false, closeX: 0 });
+          return;
+        }
+        if (this.state.vdrag) {
+          const st = this.state.stage;
+          const n = dy < -80 ? (st + 1) % 3 : dy > 80 ? (st + 2) % 3 : st;
+          this.setState({ vdrag: false, dragY: 0, stage: n });
+        }
+      },
+      sDown: (e) => { this.sp = { x: e.clientX, y: e.clientY }; },
+      sMove: (e) => {
+        if (!this.sp) return;
+        const dx = e.clientX - this.sp.x, dy = e.clientY - this.sp.y;
+        const st = this.state;
+        if (st.pulling) { this.setState({ pull: Math.min(180, Math.max(0, dy) * 0.6) }); return; }
+        if (!st.dragging && !st.adrag) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dy) > Math.abs(dx)) {
+            if (dy > 0) this.setState({ pulling: true, pull: Math.min(180, dy * 0.6) }); else this.sp = null;
+            return;
+          }
+        }
+        if (st.adrag || (!st.dragging && dx < 0)) { this.setState({ adrag: true, adragX: Math.max(0, Math.min(376, -dx)) }); return; }
+        this.setState({ dragging: true, dragX: Math.max(0, Math.min(376, dx)) });
+      },
+      sUp: () => {
+        if (this.state.pulling) { this.sp = null; const go = this.state.pull >= this.TH; this.setState({ pulling: false, pull: 0, searching: go }); return; }
+        if (!this.sp && !this.state.dragging && !this.state.adrag) return;
+        this.sp = null;
+        if (this.state.adrag) { const go = this.state.adragX > 120; this.setState(go ? { apps: true, adrag: false, adragX: 0 } : { adrag: false, adragX: 0 }); return; }
+        const open = this.state.dragX > 120;
+        this.setState(open ? { on: true, stage: 0, dragging: false, dragX: 0 } : { dragging: false, dragX: 0 });
+      },
+      aDown: (e) => { this.ap = { x: e.clientX, y: e.clientY }; },
+      aMove: (e) => {
+        if (!this.ap || !this.state.apps) return;
+        const dx = e.clientX - this.ap.x, dy = e.clientY - this.ap.y;
+        if (!this.state.aclosing) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dy) > Math.abs(dx) || dx < 0) { this.ap = null; return; }
+        }
+        this.setState({ aclosing: true, acloseX: Math.max(0, Math.min(376, dx)) });
+      },
+      aUp: () => {
+        this.ap = null;
+        if (!this.state.aclosing) return;
+        const shut = this.state.acloseX > 110;
+        this.setState(shut ? { apps: false, aclosing: false, acloseX: 0 } : { aclosing: false, acloseX: 0 });
+      },
+      ...(() => {
+        const live = s.dragging || s.closing || s.adrag || s.aclosing || s.pulling;
+        const prog = s.closing ? 1 - s.closeX / 376 : (s.on ? 1 : s.dragX / 376);
+        const d = prog * 376;
+        const out = {
+          startX: 0, startOp: 1,
+          stageX: Math.round(-330 + d * (330 / 376)),
+          stageZ: s.on && !s.closing ? 2 : 0,
+          textOp: Math.round(prog * 100) / 100,
+          blur: Math.round(20 * (1 - prog) * 10) / 10,
+          trans: live ? 'none' : 'transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s, filter .45s, clip-path .45s cubic-bezier(.2,.8,.2,1)',
+          clip: 'ellipse(' + Math.round(56 + d * 2.6) + 'px ' + Math.round(422 + d * 2) + 'px at ' + Math.round(330 - d * (330 / 376)) + 'px 50%)',
+          dotsOp: s.on && !s.closing ? 1 : 0
+        };
+        if (s.dragging || s.on) this.side = 'stage';
+        if (s.adrag || s.apps) this.side = 'apps';
+        const isApps = this.side === 'apps';
+        const aprog = s.aclosing ? 1 - s.acloseX / 376 : (s.apps ? 1 : s.adragX / 376);
+        const pp = isApps ? aprog : prog;
+        out.tor = isApps ? 'left center' : 'right center';
+        out.appX = Math.round(390 - aprog * 390);
+        out.atrans = live ? 'none' : 'transform .45s cubic-bezier(.2,.8,.2,1)';
+        out.apPe = s.apps ? 'auto' : 'none';
+        out.swPe = s.on || s.apps ? 'none' : 'auto';
+        const order = [0, 1, 1.6, 2.4, 2.7, 3, 3.3, 4.2, 5.2, 5.8];
+        order.forEach((o, i) => {
+          const dd = (isApps ? s.aclosing : s.closing) ? 5.8 - o : o;
+          const k = Math.max(0, Math.min(1, (pp * 1.6 - dd * 0.09) / 0.55));
+          out['f' + i] = 'rotateY(' + Math.round(k * (isApps ? -88 : 88)) + 'deg)';
+          out['o' + i] = Math.round((1 - k * 0.95) * 100) / 100;
+          const delay = Math.round(o * 45);
+          out['r' + i] = live ? 'none' : 'transform .42s cubic-bezier(.4,0,.2,1) ' + delay + 'ms, opacity .3s ' + delay + 'ms';
+        });
+        return out;
+      })(),
+      ...(() => {
+        const out = {};
+        const ease = 'transform .55s cubic-bezier(.2,.8,.2,1), opacity .55s';
+        const dy = s.vdrag ? s.dragY : 0;
+        [0, 1, 2].forEach((i) => {
+          let rel = (i - s.stage + 3) % 3; if (rel === 2) rel = -1;
+          const jump = Math.abs(rel - this.prevRel[i]) > 1;
+          this.prevRel[i] = rel;
+          const y = rel * 844 + dy;
+          out['y' + i] = Math.round(y);
+          out['op' + i] = Math.round((1 - Math.min(1, Math.abs(y) / 844) * 0.6) * 100) / 100;
+          out['pt' + i] = s.vdrag || jump ? 'none' : ease;
+          out['tp' + i] = Math.round(y * 0.35);
+        });
+        out.tt = s.vdrag ? 'opacity .3s' : 'opacity .3s, transform .55s cubic-bezier(.2,.8,.2,1)';
+        return out;
+      })(),
+      openSearch: () => this.setState({ searching: true }),
+      closeSearch: () => this.setState({ searching: false, query: '' }),
+      searching: s.searching,
+      query: s.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      empty: !q, hasQuery: !!q,
+      chips: ['ana', 'deadmau5', 'wi-fi', 'weather'].map((c) => ({ label: c, pick: () => this.setState({ query: c }) })),
+      topPerson: people.length > 0, top: people[0] || { name: '', img: '' },
+      hasApps: apps.length > 0, apps: apps,
+      hasActions: actions.length > 0, actions: actions,
+      actionsTitle: q ? 'actions' : 'quick actions',
+      reveal: Math.round(Math.max(0, Math.min(1, (s.pull - 40) / (this.TH - 40))) * 100) / 100,
+      pillScale: 0.9 + 0.1 * Math.min(1, s.pull / this.TH),
+      pillBorder: s.pull >= this.TH ? accent : '#3A3A40',
+      hint: s.pull >= this.TH ? 'release to search' : 'keep pulling',
+      startY: Math.round(s.pull),
+      dots: this.names.map((n, i) => ({
+        label: n, current: i === s.stage ? 'true' : undefined,
+        ...(() => {
+          const f = s.vdrag ? Math.max(-1, Math.min(1, -s.dragY / 844)) : 0;
+          const pos = s.stage + f;
+          const dist = Math.abs((((i - pos) % 3) + 4.5) % 3 - 1.5);
+          const w = Math.max(0, 1 - dist);
+          return {
+            w: Math.round(6 + 18 * w) + 'px',
+            bg: 'rgba(255,255,255,' + (Math.round((0.45 + 0.55 * w) * 100) / 100) + ')',
+            t: s.vdrag ? 'none' : 'height .55s cubic-bezier(.2,.8,.2,1), background .55s'
+          };
+        })(),
+        pick: () => this.setState({ stage: i })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AppList.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "App list",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Behind.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Wallpaper behind tiles",
+      "w": 390,
+      "x": 5140,
+      "y": 0
+    },
+    "Live.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Start with control tiles",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Start",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Messages.dc.html": {
+      "h": 844,
+      "title": "Conversation",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Music.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Music hub",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Search.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Pull to search",
+      "w": 390,
+      "x": 3730,
+      "y": 0
+    },
+    "Stage.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Stage mode",
+      "w": 390,
+      "x": 4200,
+      "y": 0
+    },
+    "TileKit.dc.html": {
+      "h": 820,
+      "title": "Tile kit",
+      "w": 1300,
+      "x": 2350,
+      "y": 0
+    },
+    "Wallpaper.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Wallpaper through tiles",
+      "w": 390,
+      "x": 4670,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-14T21:19:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "title": {
+      "kind": "title1",
+      "maxW": 5530,
+      "text": "Metro, reborn",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Music.dc.html",
+    "Messages.dc.html",
+    "Live.dc.html",
+    "AppList.dc.html",
+    "TileKit.dc.html",
+    "Search.dc.html",
+    "Stage.dc.html",
+    "Wallpaper.dc.html",
+    "Behind.dc.html"
+  ],
+  "pages": [],
+  "title": "Metro reborn phone UI"
+}

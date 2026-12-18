@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#fff;text-decoration:none}a:hover{color:#fff}
+button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{cursor:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input::placeholder{color:#8E8E95}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 16px 0; background: {{bg}}; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; position: relative; display: flex; flex-direction: column; gap: 16px">
+
+  <div style="position: relative; flex: none">
+    <label for="q" class="sr">Search apps</label>
+    <input id="q" type="search" placeholder="search apps, people, settings" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 44px; background: #1A1A1D; border: 2px solid #3A3A40; color: #fff; font-family: inherit; font-size: 16px; outline: none">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5B5BA" stroke-width="2" style="position: absolute; left: 14px; top: 14px"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM16 16l5 5"></path></svg>
+  </div>
+
+  <section aria-label="Recent apps" style="flex: none">
+    <h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #8E8E95">recent</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
+        <a href="#" aria-label="{{r.name}}" style="height: 84px; background: {{r.color}}; border-radius: 4px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="{{r.d}}"></path></svg>
+          <span style="font-size: 12px">{{r.name}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <ol aria-label="All apps" style="list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+      <li style="display: flex; flex-direction: column; gap: 4px">
+        <button aria-label="{{g.aria}}" onClick="{{openJump}}" style="width: 48px; height: 48px; border: 2px solid {{accent}}; box-sizing: border-box; display: flex; align-items: flex-end; padding: 0 0 4px 8px; font-size: 26px; font-weight: 300; line-height: 1">{{g.letter}}</button>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+          <sc-for list="{{g.apps}}" as="app" hint-placeholder-count="3">
+            <li>
+              <a href="#" style="min-height: 52px; display: flex; align-items: center; gap: 14px">
+                <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; background: {{app.color}}; border-radius: 3px; display: flex; align-items: center; justify-content: center">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75"><path d="{{app.d}}"></path></svg>
+                </span>
+                <span style="font-size: 19px; font-weight: 300">{{app.name}}</span>
+              </a>
+            </li>
+          </sc-for>
+        </ul>
+      </li>
+    </sc-for>
+  </ol>
+
+  <sc-if value="{{jumpOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(11, 11, 12, 0.96); display: flex; align-items: center; padding: 16px; box-sizing: border-box">
+      <div role="group" aria-label="Jump to a letter" style="width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{letters}}" as="l" hint-placeholder-count="28">
+          <button aria-label="{{l.aria}}" disabled="{{l.disabled}}" onClick="{{l.pick}}" style="height: 76px; background: {{l.bg}}; color: {{l.fg}}; border-radius: 3px; display: flex; align-items: flex-end; padding: 0 0 8px 10px; font-size: 30px; font-weight: 300; line-height: 1">{{l.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"seeThrough":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.icons = {
+      alarm: 'M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 9v4l3 2M5 3 2 6M19 3l3 3',
+      lock: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
+      globe: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+      bank: 'M3 10h18L12 4zM5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',
+      calc: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
+      calendar: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',
+      camera: 'M4 8h4l2-3h4l2 3h4v11H4zM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z',
+      clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 7v5l3 2',
+      contacts: 'M6 3h12v18H6zM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM8.5 17a4 4 0 0 1 7 0',
+      files: 'M3 6h7l2 2h9v11H3z',
+      mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+      maps: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
+      chat: 'M4 5h16v11H9l-5 4z',
+      music: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+      news: 'M4 5h13v14H4zM17 9h3v10H6M7 9h7M7 13h7M7 16h4',
+      notes: 'M5 3h14v18H5zM8 8h8M8 12h8M8 16h5',
+      people: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6',
+      phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+      photos: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M17 9h.01',
+      podcast: 'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 14v7M7 16a7 7 0 1 1 10 0',
+      settings: 'M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',
+      store: 'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',
+      wallet: 'M3 6h16v13H3zM3 9h18v7h-5a3.5 3.5 0 0 1 0-7',
+      weather: 'M7 16a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 18 9a3.5 3.5 0 0 1-1 7z'
+    };
+    this.groups = [
+      { letter: 'a', apps: [['alarms', '#26262A', 'alarm'], ['authenticator', '#3A3A40', 'lock']] },
+      { letter: 'b', apps: [['bank', '#0A7A4F', 'bank'], ['browser', '#1F4FE0', 'globe']] },
+      { letter: 'c', apps: [['calculator', '#26262A', 'calc'], ['calendar', '#1F4FE0', 'calendar'], ['camera', '#26262A', 'camera'], ['clock', '#3A3A40', 'clock'], ['contacts', '#6A2BD9', 'contacts']] },
+      { letter: 'f', apps: [['files', '#C24A00', 'files']] },
+      { letter: 'm', apps: [['mail', '#C24A00', 'mail'], ['maps', '#0A7A4F', 'maps'], ['messages', '#6A2BD9', 'chat'], ['music', 'accent', 'music']] },
+      { letter: 'n', apps: [['news', '#3A3A40', 'news'], ['notes', '#C24A00', 'notes']] },
+      { letter: 'p', apps: [['people', '#6A2BD9', 'people'], ['phone', '#0A7A4F', 'phone'], ['photos', '#0A6E8A', 'photos'], ['podcasts', '#6A2BD9', 'podcast']] },
+      { letter: 's', apps: [['settings', '#3A3A40', 'settings'], ['store', '#1F4FE0', 'store']] },
+      { letter: 'w', apps: [['wallet', '#26262A', 'wallet'], ['weather', '#0A6E8A', 'weather']] }
+    ];
+    this.state = { jump: false, start: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accent ?? '#E3007D';
+    const col = (c) => (c === 'accent' ? accent : c);
+    const all = this.groups;
+    let shown = all;
+    if (s.start) {
+      const i = all.findIndex((g) => g.letter >= s.start);
+      shown = i >= 0 ? all.slice(i) : [];
+    }
+    const has = {};
+    all.forEach((g) => { has[g.letter] = true; });
+    const letters = '#abcdefghijklmnopqrstuvwxyz'.split('').map((ch) => {
+      const ok = !!has[ch];
+      return {
+        label: ch, disabled: !ok,
+        aria: ok ? 'Jump to ' + ch : ch + ', no apps',
+        bg: ok ? accent : '#1A1A1D', fg: ok ? '#fff' : '#5A5A60',
+        pick: () => this.setState({ jump: false, start: ch })
+      };
+    });
+    letters.push({ label: 'top', disabled: false, aria: 'Back to the top', bg: '#3A3A40', fg: '#fff', pick: () => this.setState({ jump: false, start: null }) });
+    return {
+      accent: accent,
+      bg: this.props.seeThrough ? 'transparent' : '#0B0B0C',
+      recent: [
+        { name: 'music', color: accent, d: this.icons.music },
+        { name: 'messages', color: '#6A2BD9', d: this.icons.chat },
+        { name: 'camera', color: '#26262A', d: this.icons.camera },
+        { name: 'maps', color: '#0A7A4F', d: this.icons.maps }
+      ],
+      groups: shown.map((g) => ({
+        letter: g.letter,
+        aria: 'Letter ' + g.letter + ', open letter grid',
+        apps: g.apps.map((a) => ({ name: a[0], color: col(a[1]), d: this.icons[a[2]] }))
+      })),
+      openJump: () => this.setState({ jump: true }),
+      jumpOpen: s.jump,
+      letters: letters
+    };
+  }
+}
+</script>
+</body>
+</html>
