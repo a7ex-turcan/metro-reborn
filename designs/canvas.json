@@ -114,6 +114,13 @@
       "w": 1362,
       "h": 980,
       "title": "Settings"
+    },
+    "Access.dc.html": {
+      "x": 5268,
+      "y": 1300,
+      "w": 1770,
+      "h": 980,
+      "title": "Motion, TalkBack and legibility"
     }
   },
   "createdOnFiles": {
@@ -136,9 +143,9 @@
     "day1": {
       "x": 0,
       "y": 1000,
-      "text": "Day one, editing and settings",
+      "text": "Day one, editing, settings and access",
       "kind": "title1",
-      "maxW": 5188
+      "maxW": 7038
     }
   },
   "order": [
@@ -156,7 +163,8 @@
     "FirstRun.dc.html",
     "EmptyStates.dc.html",
     "EditMode.dc.html",
-    "Settings.dc.html"
+    "Settings.dc.html",
+    "Access.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"

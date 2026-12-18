@@ -23,6 +23,7 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/EmptyStates.png" width="240" alt="Empty states"> | `EmptyStates.dc.html` | Empty states | Every tile, search and the stage when there is nothing to show or no permission yet |
 | <img src="screenshots/EditMode.png" width="200" alt="Tile editing and pinning"> | `EditMode.dc.html` | Tile editing and pinning | Start in edit mode with unpin and resize, the undo bar, and the pin menu in the app list |
 | <img src="screenshots/Settings.png" width="240" alt="Settings"> | `Settings.dc.html` | Settings | The look, stage and permissions pages |
+| <img src="screenshots/Access.png" width="260" alt="Motion, TalkBack and legibility"> | `Access.dc.html` | Motion, TalkBack and legibility | The buttons at the end of Start, TalkBack reading order and actions, the largest text, and glass contrast steps |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -103,6 +104,30 @@ Decided in #2 (`Settings.dc.html`).
 - **Stage:** each page (now playing, photos, next up) on or off; stage colour; the arc on Start on or off.
 - **Stage colour:** taken from the artwork when the cover has a vivid colour (the lime `#9CFF5B` from the 4×4=12 cover), otherwise the accent. "Always the accent" is the alternative.
 - **Permissions:** each permission with what it is for, its state, and "manage", or "allow" when not yet granted.
+
+## Motion, TalkBack and legibility
+
+Decided in #9 (`Access.dc.html`).
+
+**With Android's "remove animations" on.** What follows your finger still follows it, because you are moving it. Nothing moves on its own.
+
+- Tile flip: the tiles cross-fade together, with no turn and no ripple.
+- Stage reveal: a cross-fade, with no growing oval and no unblur.
+- Wallpaper pan and text parallax: off. The wallpaper stays put.
+- Snapping open or shut: instant, with a short fade.
+
+**TalkBack and switch access.**
+
+- Start has three custom actions in TalkBack's actions menu: open stage, open all apps, search.
+- The very end of Start has a row of three circles (stage, search, all apps) for anyone who can't swipe. This brings the "all apps" button back, at the bottom.
+- Reading order: the clock and date as one stop ("7:42, monday 14 december"), then tiles left to right, top to bottom. Each tile is one stop and its circle buttons come right after it.
+- Tiles stay quiet when their content changes. The one exception is after you press play, next or previous: the new song title is read out. Counts are read when a tile gets focus ("Mail, 12 unread").
+
+**Legibility.**
+
+- Glass tiles: the launcher samples the wallpaper under each glass tile. If white text falls below 4.5:1, that tile steps up from 72% to 80%, 88%, 94% and then solid, and takes the first step that passes. Over a bright wallpaper the pink accent only passes solid; green passes at 94%.
+- No text is smaller than 12 px.
+- Large text: tile text grows with the system up to 1.3×. Past that, small tiles drop their label (TalkBack still reads it) and medium tiles drop detail lines first. The clock and big numbers keep their size, so the clock never wraps.
 
 ## Gestures and motion
 
