@@ -24,6 +24,7 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/EditMode.png" width="200" alt="Tile editing and pinning"> | `EditMode.dc.html` | Tile editing and pinning | Start in edit mode with unpin and resize, the undo bar, and the pin menu in the app list |
 | <img src="screenshots/Settings.png" width="240" alt="Settings"> | `Settings.dc.html` | Settings | The look, stage and permissions pages |
 | <img src="screenshots/Access.png" width="260" alt="Motion, TalkBack and legibility"> | `Access.dc.html` | Motion, TalkBack and legibility | The buttons at the end of Start, TalkBack reading order and actions, the largest text, and glass contrast steps |
+| <img src="screenshots/RealApps.png" width="260" alt="Real apps"> | `RealApps.dc.html` | Real apps | Three kinds of icon, long names, the letter grid with # and Cyrillic, plain app tiles and search results |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -141,6 +142,17 @@ Decided in #6 (built into `Stage.dc.html`, `Wallpaper.dc.html` and `Behind.dc.ht
 - **Pressed look:** pressing a circle scales it to 0.92 and dims it, and nothing else moves. Pressing the rest of the tile scales the whole tile to 0.96 and dims it. Nothing looks pressed once a swipe has started.
 - **Moving through photos:** two circles beside the "1 of 24" count step back and forward. Swipes stay free for leaving the stage and changing page.
 - **Tapping stage content** opens the app at that item: the event in the calendar, the photo in the gallery, the song in the music app.
+
+## Real apps
+
+Decided in #4 (`RealApps.dc.html`). The apps and icons on the board are made up.
+
+- **Apps that offer a single-colour icon** (Android 13 and later): a white glyph on a tile coloured from the icon's main colour, darkened until white text passes 4.5:1.
+- **Apps with only a full-colour icon:** the app's own icon, 44 px on a tile, on dark grey `#26262A`. Never recoloured.
+- **Phone, messages, camera, calendar, mail and settings:** our own glyph and colour, whichever app on the phone does that job.
+- **Names:** apps keep their own casing ("YouTube" stays "YouTube"). Our own text and the six standard apps stay lower case. Names are one line everywhere and end in an ellipsis when they don't fit; TalkBack reads them whole.
+- **Sizes:** a plain app with nothing live comes small only (see Editing Start).
+- **Letter grid:** # for names starting with a digit or symbol; accented letters under their base letter (ș under s); other alphabets in their own block after the Latin one. Android's `AlphabeticIndex` does the grouping for the phone's languages. Search folds accents the same way, so "st" finds "Știri".
 
 ## Gestures and motion
 

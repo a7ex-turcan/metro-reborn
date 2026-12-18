@@ -121,6 +121,13 @@
       "w": 1770,
       "h": 980,
       "title": "Motion, TalkBack and legibility"
+    },
+    "RealApps.dc.html": {
+      "x": 7118,
+      "y": 1300,
+      "w": 1770,
+      "h": 980,
+      "title": "Real apps"
     }
   },
   "createdOnFiles": {
@@ -145,7 +152,7 @@
       "y": 1000,
       "text": "Day one, editing, settings and access",
       "kind": "title1",
-      "maxW": 7038
+      "maxW": 8888
     }
   },
   "order": [
@@ -164,7 +171,8 @@
     "EmptyStates.dc.html",
     "EditMode.dc.html",
     "Settings.dc.html",
-    "Access.dc.html"
+    "Access.dc.html",
+    "RealApps.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"
