@@ -6,6 +6,12 @@ The goal is not to copy Windows Phone. It's to keep what made it special (type, 
 
 ![Start, control tiles, music hub, conversation and Start with wallpaper](designs/screenshots/overview.png)
 
+## Why this exists
+
+Metro was one of the few phone design languages with a real point of view: type, colour and motion as the interface itself, content first and chrome last. Windows Phone and Zune were dropped before those ideas ever had the chance to mature, and I've missed them since.
+
+This project grew out of that nostalgia, and out of [this video](https://www.youtube.com/watch?v=MYyyhAhHgT8), which brought it all back. metro-reborn is my attempt to pick the language up where it was left and see what it could look like on a phone today.
+
 ## Repository layout
 
 | Folder | What's in it |
