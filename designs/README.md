@@ -121,7 +121,7 @@ Decided in #9 (`Access.dc.html`).
 **TalkBack and switch access.**
 
 - Start has three custom actions in TalkBack's actions menu: open stage, open all apps, search.
-- The very end of Start has a row of three circles (stage, search, all apps) for anyone who can't swipe. This brings the "all apps" button back, at the bottom.
+- The very end of Start can show a row of three circles (stage, search, all apps) for anyone who can't swipe. It turns on by itself with TalkBack or Switch Access; see "Buttons at the end of Start" below.
 - Reading order: the date header as one stop ("monday 14 december"), then tiles left to right, top to bottom. Each tile is one stop and its circle buttons come right after it.
 - Tiles stay quiet when their content changes. The one exception is after you press play, next or previous: the new song title is read out. Counts are read when a tile gets focus ("Mail, 12 unread").
 
@@ -175,9 +175,20 @@ Decided in #5 (built into `Stage.dc.html`; `Main.dc.html` and `Live.dc.html` sho
 - **Start scrolls up and down** when the tiles don't fit.
 - **Pull to search only from the very top.** A pull that starts with Start already at the top opens search; anywhere else, dragging down scrolls back up. Reaching the top mid-scroll or with a fling doesn't open search: it takes a fresh pull.
 - **The date header scrolls away** with the tiles. The status bar stays, so the time is always there.
-- **"All apps" lives at the end of Start,** in the row of three circles from #9: stage, search, all apps. It replaces the old "all apps →" button. Swiping left still opens all apps from anywhere.
+- **The old "all apps →" button is gone.** Swiping left opens all apps from anywhere; the optional row of circles at the end of Start (below) also has it.
 - **The arc stays put** on the left edge while Start scrolls: it belongs to the screen, not the tiles.
 - **Pressing home** while on Start scrolls back to the top.
+
+## Buttons at the end of Start
+
+Decided after #5 and #9 (`FirstRun.dc.html`, `Settings.dc.html`, `EditMode.dc.html`; a tweak on `Stage.dc.html` shows them).
+
+- **Hidden by default.** The three swipes are the way in, and the row is clutter once you know them.
+- **On by itself when TalkBack or Switch Access is running.** Both also offer the custom actions from #9 (open stage, open all apps, search), so nobody is left without a way in.
+- **First run teaches the swipes.** Page 3, "three swipes get you everywhere", shows swipe right for the stage, swipe left for all apps and pull down for search, and ends with a switch, off: "buttons for these at the end of Start".
+- **Settings → look → START:** the same switch, any time.
+- **Long press the row** for a menu: hide these buttons, settings. Hiding takes effect at once and can be undone from settings.
+- **In the prototypes:** Main and Live no longer show the row. The Stage prototype has a "Buttons at the end of Start" tweak to switch it on.
 
 ## Gestures and motion
 

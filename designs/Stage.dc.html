@@ -113,9 +113,11 @@ input::placeholder{color:#8E8E95}
         <span style="position: absolute; left: 10px; bottom: 10px; background: rgba(11, 11, 12, 0.72); padding: 6px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">corner bakery</span><span style="font-size: 12px; color: #D6D6DA">maps · 6 min walk</span></span>
       </div>
     </div>
+    <sc-if value="{{endButtons}}" hint-placeholder-val="{{ false }}">
     <nav aria-label="Ways in" style="flex: none; display: flex; justify-content: space-around; padding: 20px 8px 0; border-top: 1px solid #26262A; transform-origin: {{tor}}; transform: {{f15}}; opacity: {{o15}}; transition: {{r15}}">
       <button aria-label="stage" onClick="{{openStage}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #fff"><span style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6"></path></svg></span>stage</button><button aria-label="search" onClick="{{openSearch}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #fff"><span style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM16 16l5 5"></path></svg></span>search</button><button aria-label="all apps" onClick="{{openApps}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #fff"><span style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h3M10 6h10M4 12h3M10 12h10M4 18h3M10 18h10"></path></svg></span>all apps</button>
     </nav>
+    </sc-if>
   </div>
 
   <div class="st" data-on="{{onAttr}}" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onUp}}" style="position: absolute; inset: 0; touch-action: none; overflow: hidden; transform: translateX({{stageX}}px); filter: blur({{blur}}px); transition: {{trans}}; z-index: {{stageZ}}">
@@ -266,7 +268,7 @@ input::placeholder{color:#8E8E95}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":390,"height":844},"endButtons":{"editor":"boolean","default":false,"label":"Buttons at the end of Start"}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -341,6 +343,7 @@ class Component extends DCLogic {
       accent: this.props.accent ?? '#E3007D',
       onAttr: s.on ? '1' : '0',
       enterNow: go(0), stageMusic: go(0), stagePhoto: go(1), stageCal: go(2),
+      endButtons: this.props.endButtons === true,
       openStage: () => { this.sFrom = null; this.setState({ on: true, stage: this.pickStage() }); },
       openSearch: () => this.setState({ searching: true }),
       openApps: () => this.setState({ apps: true }),

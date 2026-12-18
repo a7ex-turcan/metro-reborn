@@ -90,47 +90,47 @@
     "FirstRun.dc.html": {
       "x": 0,
       "y": 1300,
-      "w": 1362,
+      "w": 1800,
       "h": 980,
       "title": "First run"
     },
     "EmptyStates.dc.html": {
-      "x": 1442,
+      "x": 1880,
       "y": 1300,
       "w": 1300,
       "h": 1000,
       "title": "Empty states"
     },
     "EditMode.dc.html": {
-      "x": 2822,
+      "x": 3260,
       "y": 1300,
-      "w": 924,
+      "w": 1362,
       "h": 980,
       "title": "Tile editing and pinning"
     },
     "Settings.dc.html": {
-      "x": 3826,
+      "x": 4702,
       "y": 1300,
       "w": 1362,
       "h": 980,
       "title": "Settings"
     },
     "Access.dc.html": {
-      "x": 5268,
+      "x": 6144,
       "y": 1300,
       "w": 1770,
       "h": 980,
       "title": "Motion, TalkBack and legibility"
     },
     "RealApps.dc.html": {
-      "x": 7118,
+      "x": 7994,
       "y": 1300,
       "w": 1770,
       "h": 980,
       "title": "Real apps"
     },
     "SystemBars.dc.html": {
-      "x": 8968,
+      "x": 9844,
       "y": 1300,
       "w": 2384,
       "h": 980,
@@ -159,7 +159,7 @@
       "y": 1000,
       "text": "Day one, editing, settings and access",
       "kind": "title1",
-      "maxW": 11352
+      "maxW": 12228
     }
   },
   "order": [

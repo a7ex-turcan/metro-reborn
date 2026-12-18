@@ -17,7 +17,7 @@ button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:
 .ic{display:flex;align-items:center;justify-content:center}
 </style>
 </helmet>
-<div style="width: 924px; height: 980px; box-sizing: border-box; padding: 48px; background: #141416; color: #fff; font-family: Inter, system-ui, sans-serif; display: flex; gap: 48px">
+<div style="width: 1362px; height: 980px; box-sizing: border-box; padding: 48px; background: #141416; color: #fff; font-family: Inter, system-ui, sans-serif; display: flex; gap: 48px">
 
   <section style="display: flex; flex-direction: column; gap: 12px">
     <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">edit mode · long press a tile or empty space</h2>
@@ -84,9 +84,30 @@ button{font-family:inherit;color:#fff;background:none;border:0;padding:0;cursor:
       <p style="margin: 18px 0 0; font-size: 13px; line-height: 1.45; color: #8E8E95">A new tile goes to the bottom of Start: medium if it has live content, otherwise small. People and switches pin the same way from search.</p>
     </div>
   </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #8E8E95">end of start · long press the buttons</h2>
+    <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 0 16px 16px; background: #0B0B0C; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px">
+      <div class="dim" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 84px; gap: 8px">
+        <div style="grid-column: span 2; grid-row: span 2; border-radius: 4px; overflow: hidden"><img src="assets/hike-tall.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="grid-column: span 2; grid-row: span 2; background: #1F4FE0; border-radius: 4px"></div>
+        <div class="ic" style="background: #0A7A4F; border-radius: 4px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"></path></svg></div>
+        <div class="ic" style="background: #0A6E8A; border-radius: 4px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M7 16a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 18 9a3.5 3.5 0 0 1-1 7z"></path></svg></div>
+        <div class="ic" style="background: #3A3A40; border-radius: 4px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 3v3M12 18v3M3 12h3M18 12h3"></path></svg></div>
+        <div class="ic" style="background: #6A2BD9; border-radius: 4px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M6 3h12v18H6zM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path></svg></div>
+        <div style="grid-column: span 4; grid-row: span 2; border-radius: 4px; overflow: hidden"><img src="assets/bakery.png" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+      </div>
+      <div role="menu" aria-label="Buttons at the end of Start" style="margin: 0 -16px; background: #1A1A1D; padding: 6px 0">
+        <button role="menuitem" style="width: 100%; min-height: 52px; padding: 0 24px; display: flex; align-items: center; gap: 14px; font-size: 17px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 22 12a17 17 0 0 1-3 3.6M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"></path></svg>hide these buttons</button>
+        <button role="menuitem" style="width: 100%; min-height: 52px; padding: 0 24px; display: flex; align-items: center; gap: 14px; font-size: 17px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>settings</button>
+      </div>
+      <nav aria-label="Ways in" style="display: flex; justify-content: space-around; padding: 20px 8px 24px; border-top: 1px solid #26262A"><span style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px"><span style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center; "><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6"></path></svg></span>stage</span><span style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px"><span style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center; transform: scale(0.92); background: rgba(255, 255, 255, 0.18);"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM16 16l5 5"></path></svg></span>search</span><span style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px"><span style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center; "><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h3M10 6h10M4 12h3M10 12h10M4 18h3M10 18h10"></path></svg></span>all apps</span></nav>
+      <p style="position: absolute; left: 16px; right: 16px; top: 24px; margin: 0; font-size: 13px; line-height: 1.45; color: #8E8E95">Hidden by default; on by itself with TalkBack or Switch Access, or from settings. Hiding them takes effect at once and can be undone from settings.</p>
+    </div>
+  </section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":924,"height":980}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E3007D","options":["#E3007D","#1F4FE0","#6A2BD9","#0A7A4F"]},"$preview":{"width":1362,"height":980}}'>
 class Component extends DCLogic {
   renderVals() {
     return { accent: this.props.accent ?? '#E3007D' };
