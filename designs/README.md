@@ -25,6 +25,7 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/Settings.png" width="240" alt="Settings"> | `Settings.dc.html` | Settings | The look, stage and permissions pages |
 | <img src="screenshots/Access.png" width="260" alt="Motion, TalkBack and legibility"> | `Access.dc.html` | Motion, TalkBack and legibility | The buttons at the end of Start, TalkBack reading order and actions, the largest text, and glass contrast steps |
 | <img src="screenshots/RealApps.png" width="260" alt="Real apps"> | `RealApps.dc.html` | Real apps | Three kinds of icon, long names, the letter grid with # and Cyrillic, plain app tiles and search results |
+| <img src="screenshots/SystemBars.png" width="300" alt="System bars, edges and sizes"> | `SystemBars.dc.html` | System bars, edges and sizes | Start inside the status and gesture bars, the edge zones, a narrow phone, a tablet and a foldable |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -121,14 +122,14 @@ Decided in #9 (`Access.dc.html`).
 
 - Start has three custom actions in TalkBack's actions menu: open stage, open all apps, search.
 - The very end of Start has a row of three circles (stage, search, all apps) for anyone who can't swipe. This brings the "all apps" button back, at the bottom.
-- Reading order: the clock and date as one stop ("7:42, monday 14 december"), then tiles left to right, top to bottom. Each tile is one stop and its circle buttons come right after it.
+- Reading order: the date header as one stop ("monday 14 december"), then tiles left to right, top to bottom. Each tile is one stop and its circle buttons come right after it.
 - Tiles stay quiet when their content changes. The one exception is after you press play, next or previous: the new song title is read out. Counts are read when a tile gets focus ("Mail, 12 unread").
 
 **Legibility.**
 
 - Glass tiles: the launcher samples the wallpaper under each glass tile. If white text falls below 4.5:1, that tile steps up from 72% to 80%, 88%, 94% and then solid, and takes the first step that passes. Over a bright wallpaper the pink accent only passes solid; green passes at 94%.
 - No text is smaller than 12 px.
-- Large text: tile text grows with the system up to 1.3×. Past that, small tiles drop their label (TalkBack still reads it) and medium tiles drop detail lines first. The clock and big numbers keep their size, so the clock never wraps.
+- Large text: tile text grows with the system up to 1.3×. Past that, small tiles drop their label (TalkBack still reads it) and medium tiles drop detail lines first. The date header and big numbers keep their size.
 
 ## Touch: tiles and the stage
 
@@ -153,6 +154,19 @@ Decided in #4 (`RealApps.dc.html`). The apps and icons on the board are made up.
 - **Names:** apps keep their own casing ("YouTube" stays "YouTube"). Our own text and the six standard apps stay lower case. Names are one line everywhere and end in an ellipsis when they don't fit; TalkBack reads them whole.
 - **Sizes:** a plain app with nothing live comes small only (see Editing Start).
 - **Letter grid:** # for names starting with a digit or symbol; accented letters under their base letter (ș under s); other alphabets in their own block after the Latin one. Android's `AlphabeticIndex` does the grouping for the phone's languages. Search folds accents the same way, so "st" finds "Știri".
+
+## System bars, edges and sizes
+
+Decided in #3 (`SystemBars.dc.html`).
+
+- **No clock on Start.** Android's status bar always shows the time and a launcher can't hide only the clock, so Start's header is the date: the weekday large and thin, the day and month beside it. Windows Phone did the same. The stage pages hide the status bar, like a photo viewer, and show our small clock.
+- **Bars:** both see-through on Start. Tiles start 16 dp below the status bar and scroll under the gesture bar; the last row stops 16 dp above it.
+- **Edges:** Android keeps about 24 dp of each side for back. The swipes to the stage and all apps start anywhere else on Start. On the left edge we claim the 200 dp around the arc's middle, the most Android allows, so the stage can be pulled from the arc itself.
+- **Top:** the status bar opens notifications; pull to search starts anywhere below it.
+- **Phones:** always four columns; tiles fill the width, between 72 and 104 dp (84 dp at 390). Text follows the font setting, not the tile size.
+- **Tablets and unfolded foldables:** columns go up in pairs to keep tiles in that range, eight at most; past that Start is centred. The stage stays full screen; the app list is a centred column, 480 dp at most.
+- **Landscape:** phones stay portrait; tablets and unfolded foldables rotate.
+- **Clock and date formats:** the stage clock follows the phone's 12 or 24 hour setting, with a small am/pm marker in the phone's language. When a long weekday and the date don't fit side by side, the date moves under the weekday; a weekday still too wide shrinks, down to 40 px. Never cut off.
 
 ## Gestures and motion
 

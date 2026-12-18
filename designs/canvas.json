@@ -128,6 +128,13 @@
       "w": 1770,
       "h": 980,
       "title": "Real apps"
+    },
+    "SystemBars.dc.html": {
+      "x": 8968,
+      "y": 1300,
+      "w": 2384,
+      "h": 980,
+      "title": "System bars, edges and sizes"
     }
   },
   "createdOnFiles": {
@@ -152,7 +159,7 @@
       "y": 1000,
       "text": "Day one, editing, settings and access",
       "kind": "title1",
-      "maxW": 8888
+      "maxW": 11352
     }
   },
   "order": [
@@ -172,7 +179,8 @@
     "EditMode.dc.html",
     "Settings.dc.html",
     "Access.dc.html",
-    "RealApps.dc.html"
+    "RealApps.dc.html",
+    "SystemBars.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"
