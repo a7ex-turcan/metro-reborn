@@ -4,6 +4,8 @@ A modern take on Microsoft's Metro design language, the Windows Phone 8.1 live t
 
 The goal is not to copy Windows Phone. It's to keep what made it special (type, colour, motion and content in the centre) and bring it up to date: control tiles you can use without opening an app, a content stage, real photos, and gestures on every edge of the home screen.
 
+![Start, control tiles, music hub, conversation and Start with wallpaper](designs/screenshots/overview.png)
+
 ## Repository layout
 
 | Folder | What's in it |

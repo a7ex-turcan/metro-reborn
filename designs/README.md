@@ -6,20 +6,20 @@ The files are design components made in Claude's design canvas. They need the ca
 
 ## Screens
 
-| File | Screen | What it shows |
-| --- | --- | --- |
-| `Main.dc.html` | Start | The first take: live tiles, wide music tile, photo and people tiles |
-| `Music.dc.html` | Music hub | Zune-style panorama with huge type and now-playing controls |
-| `Messages.dc.html` | Conversation | Metro speech blocks with tails, photo message, circular app bar |
-| `Live.dc.html` | Start with control tiles | Tiles you can use in place: skip songs, call Ana, like posts, toggles |
-| `AppList.dc.html` | App list | Search, recent apps, A to Z list and the letter jump grid |
-| `TileKit.dc.html` | Tile kit | Tile sizes, kinds, states and the four tile rules |
-| `Search.dc.html` | Pull to search | Pull-down search with results, people and quick actions |
-| `Stage.dc.html` | Stage mode | The full prototype: stage, tiles, all apps and search |
-| `Wallpaper.dc.html` | Wallpaper through tiles | Same prototype with the wallpaper showing through the tiles |
-| `Behind.dc.html` | Wallpaper behind tiles | Same prototype with one panoramic wallpaper behind everything |
+| Preview | File | Screen | What it shows |
+| --- | --- | --- | --- |
+| <img src="screenshots/Main.png" width="120" alt="Start"> | `Main.dc.html` | Start | The first take: live tiles, wide music tile, photo and people tiles |
+| <img src="screenshots/Music.png" width="120" alt="Music hub"> | `Music.dc.html` | Music hub | Zune-style panorama with huge type and now-playing controls |
+| <img src="screenshots/Messages.png" width="120" alt="Conversation"> | `Messages.dc.html` | Conversation | Metro speech blocks with tails, photo message, circular app bar |
+| <img src="screenshots/Live.png" width="120" alt="Start with control tiles"> | `Live.dc.html` | Start with control tiles | Tiles you can use in place: skip songs, call Ana, like posts, toggles |
+| <img src="screenshots/AppList.png" width="120" alt="App list"> | `AppList.dc.html` | App list | Search, recent apps, A to Z list and the letter jump grid |
+| <img src="screenshots/TileKit.png" width="240" alt="Tile kit"> | `TileKit.dc.html` | Tile kit | Tile sizes, kinds, states and the four tile rules |
+| <img src="screenshots/Search.png" width="120" alt="Pull to search"> | `Search.dc.html` | Pull to search | Pull-down search with results, people and quick actions |
+| <img src="screenshots/Stage.png" width="120" alt="Stage mode"> | `Stage.dc.html` | Stage mode | The full prototype: stage, tiles, all apps and search |
+| <img src="screenshots/Wallpaper.png" width="120" alt="Wallpaper through tiles"> | `Wallpaper.dc.html` | Wallpaper through tiles | Same prototype with the wallpaper showing through the tiles |
+| <img src="screenshots/Behind.png" width="120" alt="Wallpaper behind tiles"> | `Behind.dc.html` | Wallpaper behind tiles | Same prototype with one panoramic wallpaper behind everything |
 
-`Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below.
+`Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
 ## Tile rules
 
