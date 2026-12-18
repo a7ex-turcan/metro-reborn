@@ -129,6 +129,19 @@ Decided in #9 (`Access.dc.html`).
 - No text is smaller than 12 px.
 - Large text: tile text grows with the system up to 1.3×. Past that, small tiles drop their label (TalkBack still reads it) and medium tiles drop detail lines first. The clock and big numbers keep their size, so the clock never wraps.
 
+## Touch: tiles and the stage
+
+Decided in #6 (built into `Stage.dc.html`, `Wallpaper.dc.html` and `Behind.dc.html`).
+
+- **No double tap.** Waiting for a possible second tap makes every tap on a tile feel slower.
+- **Tap:** a circle does its one thing; the rest of the tile opens the app (rule 1). That includes the album cover on the music tile.
+- **Long press:** edit mode (see Editing Start).
+- **Showing a tile on the stage:** start the swipe right on that tile. A swipe that starts on the music, photos or calendar tile opens the stage on now playing, photos or next up. TalkBack gets an "open on stage" action on those tiles.
+- **Which page a plain swipe opens:** now playing while something plays; otherwise next up, within 2 hours of an event; otherwise the last page you looked at.
+- **Pressed look:** pressing a circle scales it to 0.92 and dims it, and nothing else moves. Pressing the rest of the tile scales the whole tile to 0.96 and dims it. Nothing looks pressed once a swipe has started.
+- **Moving through photos:** two circles beside the "1 of 24" count step back and forward. Swipes stay free for leaving the stage and changing page.
+- **Tapping stage content** opens the app at that item: the event in the calendar, the photo in the gallery, the song in the music app.
+
 ## Gestures and motion
 
 The first direction your finger moves decides the gesture.
