@@ -26,6 +26,8 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/Access.png" width="260" alt="Motion, TalkBack and legibility"> | `Access.dc.html` | Motion, TalkBack and legibility | The buttons at the end of Start, TalkBack reading order and actions, the largest text, and glass contrast steps |
 | <img src="screenshots/RealApps.png" width="260" alt="Real apps"> | `RealApps.dc.html` | Real apps | Three kinds of icon, long names, the letter grid with # and Cyrillic, plain app tiles and search results |
 | <img src="screenshots/SystemBars.png" width="300" alt="System bars, edges and sizes"> | `SystemBars.dc.html` | System bars, edges and sizes | Start inside the status and gesture bars, the edge zones, a narrow phone, a tablet and a foldable |
+| <img src="screenshots/MoreTiles.png" width="300" alt="Person, weather and app tiles"> | `MoreTiles.dc.html` | Person, weather and app tiles | The weather page on the stage, weather colours, the person tile without call history, the medium app tile, tile colours for multi-colour logos |
+| <img src="screenshots/MoreScreens.png" width="300" alt="Scrolling, search, wallpaper and tablets"> | `MoreScreens.dc.html` | Scrolling, search, wallpaper and tablets | Start and all apps part-way down, the brightness slider in search, the built-in wallpaper, the arc on a tablet |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -56,7 +58,7 @@ Decided in #8. A launcher only gets what Android and other apps hand over, so so
 
 - **Weather tile: kept.** Data comes from a free weather service (Open-Meteo, no key) using approximate location. If location is refused, the person types a city in settings.
 - **Friends tile: dropped.** No app hands its feed to a launcher. If an app offers its own Android widget, a widget tile may host it later. In `Live` its place is now a wide "next up" calendar tile.
-- **"free now": dropped.** The person tile shows the last contact instead ("called yesterday").
+- **"free now": dropped.** The person tile shows new messages from that person or an upcoming birthday instead (see #29 under "What Android allows").
 - **Calling inside the tile: dropped.** The call button starts the call and the phone app takes over.
 - **Wi-fi: a shortcut, not a switch.** The tile shows the real state; tapping opens Android's wi-fi panel. A small arrow on the corner of the circle marks any tile or action that opens a system panel.
 - **Silent, rotate and brightness: kept.** The first tap explains the one-time permission and opens the right Android screen (see #7).
@@ -189,6 +191,32 @@ Decided after #5 and #9 (`FirstRun.dc.html`, `Settings.dc.html`, `EditMode.dc.ht
 - **Settings → look → START:** the same switch, any time.
 - **Long press the row** for a menu: hide these buttons, settings. Hiding takes effect at once and can be undone from settings.
 - **In the prototypes:** Main and Live no longer show the row. The Stage prototype has a "Buttons at the end of Start" tweak to switch it on.
+
+## What Android allows
+
+Decided in #29 to #36 (`MoreTiles.dc.html`, `MoreScreens.dc.html`).
+
+**Person tile without call history (#29).** Only the default phone app may read call history, so "called yesterday" is gone.
+- Second line, in order: new messages from that person, counted from chat app notifications (the count only, never the text); a birthday within a week, from contacts; otherwise nothing.
+- The small person tile shows the count only.
+- Search with no query offers starred people first, then whoever you call or message most from the launcher, which the launcher counts itself. Nobody yet: no people row.
+
+**Weather tile (#30).**
+- One flat colour per condition, never a photo, with a large faint glyph behind the text: clear day `#9A5300`, clear night `#1B2A6B`, cloud `#4A5563`, rain `#2F5F8A`, snow `#0A6E8A`, fog `#5C5C63`, storm `#4B2A7A`. Each passes 4.5:1 for white text. In the wallpaper modes the tile follows glass or through like every other tile.
+- A tap (or a swipe right that starts on it) opens a weather page on the stage: now, the next five hours, five days. Settings → stage has a switch for it.
+- Wide: the temperature, the condition with high and low, and the next four hours.
+
+**Medium app tile (#31).** The icon top left, the name bottom left, the unread count large (56 px, weight 200) bottom right. Never notification text. With nothing unread, the count goes and the tile shows the icon and name.
+
+**Brightness in search (#32).** The row is a slider: it fills to the current level and a drag across it sets brightness. A tap switches automatic brightness on and off; the right side reads "auto" or the level. It shows only when the search matches bri, screen or display.
+
+**Wallpaper before any image (#33).** The launcher ships its own wide panorama, made from the four accents (`assets/default-wallpaper.jpg`). Behind and through use it at once; "choose image" replaces it.
+
+**Under the status bar mid-scroll (#34).** Tiles and app rows are cut at the bottom of the status bar with an 8 dp fade, so text never sits on text. A wallpaper is its own layer and carries on under the status bar.
+
+**Tile colour from a multi-colour logo (#35).** Measured at a fixed 48 × 48, leaving out white, black and greys. If one colour covers 60% or more, the tile takes it, darkened until white passes 4.5:1. Otherwise, or with no colour at all, the tile takes the accent.
+
+**Tablets (#36).** Swipe distances are fixed in dp: 120 to open, 110 to close, or a quick flick. The arc stays phone-sized, 56 dp at rest, and tablets have it too.
 
 ## Gestures and motion
 

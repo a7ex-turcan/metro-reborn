@@ -56,9 +56,8 @@ input::placeholder{color:#8E8E95}
         </span>
         <span style="font-size: 12px">calendar</span>
       </button>
-      <div style="grid-column: span 2; grid-row: span 2; border-radius: 4px; position: relative; overflow: hidden; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform-origin: {{tor}}; transform: {{f2}}; opacity: {{o2}}; transition: {{r2}}">
-        <img src="assets/light-snow.png" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block">
-        <span style="position: absolute; inset: 0; background: rgba(10, 60, 90, 0.55)"></span>
+      <div class="wp" style="background-position: {{bp2}}; grid-column: span 2; grid-row: span 2; border-radius: 4px; position: relative; overflow: hidden; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform-origin: {{tor}}; transform: {{f2}}; opacity: {{o2}}; transition: {{r2}}">
+        <svg aria-hidden="true" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1" style="position: absolute; right: -22px; bottom: -22px; opacity: 0.18"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2 3-2M9 20.5l3-2 3 2M3 10.5l3.4-.4L5 7M21 10.5l-3.4-.4L19 7M3 13.5l3.4.4L5 17M21 13.5l-3.4.4L19 17"></path></svg>
         <span style="position: relative; display: flex; flex-direction: column">
           <span style="font-size: 56px; font-weight: 200; line-height: 1; letter-spacing: -3px">−3°</span>
           <span style="font-size: 15px; font-weight: 600; margin-top: 6px">light snow</span>
@@ -420,7 +419,7 @@ class Component extends DCLogic {
           dotsOp: s.on && !s.closing ? 1 : 0
         };
         const wl = Math.round(-700 + 180 * prog - 180 * (s.aclosing ? 1 - s.acloseX / 376 : (s.apps ? 1 : s.adragX / 376)));
-        [[1, 16, 104], [3, 16, 288], [4, 108, 288], [5, 199, 288], [6, 291, 288], [7, 16, 380]].forEach((t) => {
+        [[1, 16, 104], [2, 199, 104], [3, 16, 288], [4, 108, 288], [5, 199, 288], [6, 291, 288], [7, 16, 380]].forEach((t) => {
           out['bp' + t[0]] = '0 0, ' + (wl - t[1]) + 'px ' + (-t[2]) + 'px';
         });
         if (s.dragging || s.on) this.side = 'stage';

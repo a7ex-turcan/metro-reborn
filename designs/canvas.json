@@ -135,6 +135,20 @@
       "w": 2384,
       "h": 980,
       "title": "System bars, edges and sizes"
+    },
+    "MoreTiles.dc.html": {
+      "x": 0,
+      "y": 2600,
+      "w": 2290,
+      "h": 980,
+      "title": "Person, weather and app tiles"
+    },
+    "MoreScreens.dc.html": {
+      "x": 2370,
+      "y": 2600,
+      "w": 2050,
+      "h": 980,
+      "title": "Scrolling, search, wallpaper and tablets"
     }
   },
   "createdOnFiles": {
@@ -160,6 +174,13 @@
       "text": "Day one, editing, settings and access",
       "kind": "title1",
       "maxW": 12228
+    },
+    "day2": {
+      "x": 0,
+      "y": 2300,
+      "text": "Day two, what Android allows",
+      "kind": "title1",
+      "maxW": 4420
     }
   },
   "order": [
@@ -180,7 +201,9 @@
     "Settings.dc.html",
     "Access.dc.html",
     "RealApps.dc.html",
-    "SystemBars.dc.html"
+    "SystemBars.dc.html",
+    "MoreTiles.dc.html",
+    "MoreScreens.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"
