@@ -168,6 +168,17 @@ Decided in #3 (`SystemBars.dc.html`).
 - **Landscape:** phones stay portrait; tablets and unfolded foldables rotate.
 - **Clock and date formats:** the stage clock follows the phone's 12 or 24 hour setting, with a small am/pm marker in the phone's language. When a long weekday and the date don't fit side by side, the date moves under the weekday; a weekday still too wide shrinks, down to 40 px. Never cut off.
 
+## A Start taller than the screen
+
+Decided in #5 (built into `Stage.dc.html`; `Main.dc.html` and `Live.dc.html` show the row of circles starting below the last tile).
+
+- **Start scrolls up and down** when the tiles don't fit.
+- **Pull to search only from the very top.** A pull that starts with Start already at the top opens search; anywhere else, dragging down scrolls back up. Reaching the top mid-scroll or with a fling doesn't open search: it takes a fresh pull.
+- **The date header scrolls away** with the tiles. The status bar stays, so the time is always there.
+- **"All apps" lives at the end of Start,** in the row of three circles from #9: stage, search, all apps. It replaces the old "all apps →" button. Swiping left still opens all apps from anywhere.
+- **The arc stays put** on the left edge while Start scrolls: it belongs to the screen, not the tiles.
+- **Pressing home** while on Start scrolls back to the top.
+
 ## Gestures and motion
 
 The first direction your finger moves decides the gesture.
