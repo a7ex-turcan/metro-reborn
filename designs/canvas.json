@@ -177,6 +177,13 @@
       "w": 2667,
       "h": 880,
       "title": "Iris, Lumia 950 XL"
+    },
+    "Keys.dc.html": {
+      "x": 10529,
+      "y": 3900,
+      "w": 2667,
+      "h": 880,
+      "title": "Pull to reply and the keyboard, Lumia 950 XL"
     }
   },
   "createdOnFiles": {
@@ -215,7 +222,7 @@
       "y": 3600,
       "text": "Lumia 950 XL, LineageOS: notifications and control centre",
       "kind": "title1",
-      "maxW": 10449
+      "maxW": 13196
     }
   },
   "order": [
@@ -242,7 +249,8 @@
     "Shade.dc.html",
     "Lock.dc.html",
     "Calls.dc.html",
-    "Iris.dc.html"
+    "Iris.dc.html",
+    "Keys.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"

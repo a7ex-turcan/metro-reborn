@@ -32,6 +32,7 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/Lock.png" width="300" alt="Glance, lock, volume and power"> | `Lock.dc.html` | Glance, lock, volume and power (Lumia 950 XL) | The always-on Glance screen, the lock screen, PIN entry, the volume band and "slide down to power off" |
 | <img src="screenshots/Calls.png" width="300" alt="Calls and recent apps"> | `Calls.dc.html` | Calls and recent apps (Lumia 950 XL) | Incoming call, a call while in an app, the in-call screen, recent apps |
 | <img src="screenshots/Iris.png" width="300" alt="Iris"> | `Iris.dc.html` | Iris (Lumia 950 XL) | Setting up iris, scanning, unlocking by looking, and the confirm-it's-you sheet in apps |
+| <img src="screenshots/Keys.png" width="300" alt="Pull to reply and the keyboard"> | `Keys.dc.html` | Pull to reply and the keyboard (Lumia 950 XL) | Pulling a message toast down into a reply, the keyboard in English, Romanian and Russian, numbers and symbols |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -227,7 +228,8 @@ Decided in #29 to #36 (`MoreTiles.dc.html`, `MoreScreens.dc.html`).
 `Shade.dc.html` and `Lock.dc.html` take the same language past the launcher, into the system UI of a LineageOS build for the Lumia 950 XL (16:9, drawn at 411 × 731 dp). Same type, tiles, circles and accent.
 
 - **One system accent,** set in system settings from the launcher's four. The launcher, toasts, the control centre, the lock screen and the volume band all read it.
-- **Toast:** a new notification drops in as a full-width accent band over the status bar for 4 seconds. Tap opens it, swipe up hides it, swipe right dismisses it; a circle replies in place.
+- **Toast:** a new notification drops in as a full-width accent band over the status bar for 4 seconds. Tap opens it, swipe up hides it, swipe right dismisses it.
+- **Pull down to reply:** pull a message toast down and it stretches with the finger; past 56 dp a bar fills and it opens into a reply panel in the accent, with the last three messages and the keyboard, over the app you were in. Let go earlier and it springs back. Send, back or a swipe up closes it. The same pull works on a message card in the shade, and the circle on the toast does the same in one tap.
 - **The shade, pulled a little:** the date, battery and time left, a settings circle, and the first row of quick actions.
 - **The shade, pulled all the way:** two rows of quick actions, brightness (the slider row from search), then notifications grouped by app, newest first. Music always sits first as a small now playing tile. "Clear all" keeps music and ongoing items.
 - **Quick actions** are the launcher's toggle tile: an icon in a circle, accent when on, `#26262A` when off, a second line for what it's connected to. Tap toggles, long press opens its settings. Editing drags them between the first row, the rest, and "more" (which includes the Lumia's glance screen).
@@ -246,6 +248,9 @@ Decided in #29 to #36 (`MoreTiles.dc.html`, `MoreScreens.dc.html`).
 - **The red light:** the 950 XL's infrared lamp glows while scanning, so the screen points at it ("look at the red light"). It's never on without the screen saying so.
 - **Unlocking by looking:** waking the phone starts the scan; "looking for you" shows under the time. A match says "welcome back, alex" and the lock slides up into Start. After 3 misses, or after a restart, the PIN.
 - **In apps:** Android's biometric prompt as a Metro sheet: who's asking and why, the eye circle, cancel, and "use PIN".
+
+- **Keyboard:** flat `#2B2B30` keys with 5 dp gaps, letters at 20 px, function keys a shade darker, enter in the accent; a pressed key flashes white. Three suggestions above the keys, the likeliest in the middle in bold; space accepts it; mic on the right.
+- **Languages:** the space bar names the language; slide along it to switch between English, Română and Русский. Romanian keeps the Latin layout and holding a letter shows its diacritics (ș ț ă â î). Suggestions follow the language.
 
 ## Gestures and motion
 
