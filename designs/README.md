@@ -36,6 +36,8 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/SysSettings.png" width="300" alt="System settings"> | `SysSettings.dc.html` | System settings (Lumia 950 XL) | The settings home, wi-fi, look (the system accent, lock screen, Glance), iris and PIN, about |
 | <img src="screenshots/Dialogs.png" width="300" alt="Dialogs, share and pickers"> | `Dialogs.dc.html` | Dialogs, share and pickers (Lumia 950 XL) | A permission prompt, an alert, the share screen, the looping date picker |
 | <img src="screenshots/Setup.png" width="300" alt="Boot and setup"> | `Setup.dc.html` | Boot and setup (Lumia 950 XL) | The boot dots, then language, wi-fi, colour, PIN, iris and "all set" |
+| <img src="screenshots/Camera.png" width="300" alt="Camera"> | `Camera.dc.html` | Camera (Lumia 950 XL) | The viewfinder, the pro dial, the camera key half pressed, the camera roll, recording |
+| <img src="screenshots/Clock.png" width="300" alt="Alarms and timers"> | `Clock.dc.html` | Alarms and timers (Lumia 950 XL) | Alarms, an alarm ringing, a new alarm, the timer, the stopwatch |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -263,6 +265,12 @@ Decided in #29 to #36 (`MoreTiles.dc.html`, `MoreScreens.dc.html`).
 
 - **Boot:** a thin "lineage" wordmark and Windows Phone's five dots chasing round a ring, in the accent (white before one is set). With animations removed, the dots fade in and out in place.
 - **Setup:** "hello · salut · привет" and the language first, with emergency call always on screen; then four numbered steps: wi-fi, colour (the system accent, with a live preview strip), PIN (six digits) and iris. Everything but the PIN can be skipped. One action per screen, bottom right, in the accent. "all set" hands over to the launcher's own first run, so nothing is asked twice.
+
+- **Camera key:** the 950 XL's two-stage key. Holding it opens the camera from anywhere, Glance and the lock screen included; a half press focuses and locks, a full press shoots. The screen marks where the key is.
+- **Viewfinder:** full screen with no status bar. Flash, timer, front camera and settings as circles along the top; the modes (video, photo, pro) on a dark strip; the last photo, the shutter and video along the bottom.
+- **Pro:** Lumia Camera's dial: tap a setting (white balance, focus, ISO, shutter, exposure) and turn the arc at the right edge with your thumb; the chosen setting is in the accent.
+- **Camera roll and recording:** swipe right into the roll, with share, edit, info and delete as circles. While recording, a red time badge and a red square stop; red only ever means recording.
+- **Alarms and clock:** one hub with alarms, timer, stopwatch and world clock as pivots. Alarm times big and thin with a switch each, the next one and how long till it at the top. A ringing alarm fills the screen over the blurred wallpaper with the weather and first event; snooze is the big accent bar, dismiss under it, and the volume or camera key also snoozes. New alarms use the looping picker and square day toggles. The timer is a huge countdown with a thick bar and its end time, and stays in the shade, on the lock screen and on Glance while it runs.
 
 ## Gestures and motion
 

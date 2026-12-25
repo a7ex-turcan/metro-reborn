@@ -205,6 +205,20 @@
       "w": 3585,
       "h": 880,
       "title": "Boot and setup, Lumia 950 XL"
+    },
+    "Camera.dc.html": {
+      "x": 0,
+      "y": 6300,
+      "w": 2667,
+      "h": 880,
+      "title": "Camera, Lumia 950 XL"
+    },
+    "Clock.dc.html": {
+      "x": 2747,
+      "y": 6300,
+      "w": 2667,
+      "h": 880,
+      "title": "Alarms and timers, Lumia 950 XL"
     }
   },
   "createdOnFiles": {
@@ -251,6 +265,13 @@
       "text": "Lumia 950 XL: settings, dialogs, share, boot and setup",
       "kind": "title1",
       "maxW": 8620
+    },
+    "day5": {
+      "x": 0,
+      "y": 6100,
+      "text": "Lumia 950 XL: camera, alarms and timers",
+      "kind": "title1",
+      "maxW": 5414
     }
   },
   "order": [
@@ -281,7 +302,9 @@
     "Keys.dc.html",
     "SysSettings.dc.html",
     "Dialogs.dc.html",
-    "Setup.dc.html"
+    "Setup.dc.html",
+    "Camera.dc.html",
+    "Clock.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"
