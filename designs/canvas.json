@@ -149,6 +149,20 @@
       "w": 2050,
       "h": 980,
       "title": "Scrolling, search, wallpaper and tablets"
+    },
+    "Shade.dc.html": {
+      "x": 0,
+      "y": 3900,
+      "w": 2667,
+      "h": 880,
+      "title": "Notifications and control centre, Lumia 950 XL"
+    },
+    "Lock.dc.html": {
+      "x": 2747,
+      "y": 3900,
+      "w": 2667,
+      "h": 880,
+      "title": "Glance, lock, volume and power, Lumia 950 XL"
     }
   },
   "createdOnFiles": {
@@ -181,6 +195,13 @@
       "text": "Day two, what Android allows",
       "kind": "title1",
       "maxW": 4420
+    },
+    "day3": {
+      "x": 0,
+      "y": 3600,
+      "text": "Lumia 950 XL, LineageOS: notifications and control centre",
+      "kind": "title1",
+      "maxW": 5414
     }
   },
   "order": [
@@ -203,7 +224,9 @@
     "RealApps.dc.html",
     "SystemBars.dc.html",
     "MoreTiles.dc.html",
-    "MoreScreens.dc.html"
+    "MoreScreens.dc.html",
+    "Shade.dc.html",
+    "Lock.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"

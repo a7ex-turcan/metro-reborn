@@ -28,6 +28,8 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/SystemBars.png" width="300" alt="System bars, edges and sizes"> | `SystemBars.dc.html` | System bars, edges and sizes | Start inside the status and gesture bars, the edge zones, a narrow phone, a tablet and a foldable |
 | <img src="screenshots/MoreTiles.png" width="300" alt="Person, weather and app tiles"> | `MoreTiles.dc.html` | Person, weather and app tiles | The weather page on the stage, weather colours, the person tile without call history, the medium app tile, tile colours for multi-colour logos |
 | <img src="screenshots/MoreScreens.png" width="300" alt="Scrolling, search, wallpaper and tablets"> | `MoreScreens.dc.html` | Scrolling, search, wallpaper and tablets | Start and all apps part-way down, the brightness slider in search, the built-in wallpaper, the arc on a tablet |
+| <img src="screenshots/Shade.png" width="300" alt="Notifications and control centre"> | `Shade.dc.html` | Notifications and control centre (Lumia 950 XL) | The toast, the shade pulled a little and all the way, notifications, editing quick actions |
+| <img src="screenshots/Lock.png" width="300" alt="Glance, lock, volume and power"> | `Lock.dc.html` | Glance, lock, volume and power (Lumia 950 XL) | The always-on Glance screen, the lock screen, PIN entry, the volume band and "slide down to power off" |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -217,6 +219,22 @@ Decided in #29 to #36 (`MoreTiles.dc.html`, `MoreScreens.dc.html`).
 **Tile colour from a multi-colour logo (#35).** Measured at a fixed 48 × 48, leaving out white, black and greys. If one colour covers 60% or more, the tile takes it, darkened until white passes 4.5:1. Otherwise, or with no colour at all, the tile takes the accent.
 
 **Tablets (#36).** Swipe distances are fixed in dp: 120 to open, 110 to close, or a quick flick. The arc stays phone-sized, 56 dp at rest, and tablets have it too.
+
+## System UI: LineageOS on the Lumia 950 XL
+
+`Shade.dc.html` and `Lock.dc.html` take the same language past the launcher, into the system UI of a LineageOS build for the Lumia 950 XL (16:9, drawn at 411 × 731 dp). Same type, tiles, circles and accent.
+
+- **One system accent,** set in system settings from the launcher's four. The launcher, toasts, the control centre, the lock screen and the volume band all read it.
+- **Toast:** a new notification drops in as a full-width accent band over the status bar for 4 seconds. Tap opens it, swipe up hides it, swipe right dismisses it; a circle replies in place.
+- **The shade, pulled a little:** the date, battery and time left, a settings circle, and the first row of quick actions.
+- **The shade, pulled all the way:** two rows of quick actions, brightness (the slider row from search), then notifications grouped by app, newest first. Music always sits first as a small now playing tile. "Clear all" keeps music and ongoing items.
+- **Quick actions** are the launcher's toggle tile: an icon in a circle, accent when on, `#26262A` when off, a second line for what it's connected to. Tap toggles, long press opens its settings. Editing drags them between the first row, the rest, and "more" (which includes the Lumia's glance screen).
+- **Notifications:** flat `#1A1A1D` cards under a small app header. Tap opens, tap and hold expands, actions are circles, a reply field opens in the card, swipe right dismisses.
+- **Glance (always on):** grey on black, under 10% of pixels lit, moved a few pixels every minute. The time, the date, counts, the next event and what's playing; never message text.
+- **Lock screen:** the time large at the bottom left over the wallpaper, the date, one detailed line (the next event), counts, and music on top while it plays. The whole screen slides up like a curtain to unlock.
+- **PIN:** flat square keys over the blurred wallpaper; six squares fill as you type.
+- **Volume:** a band from the top, like a toast: the stream being changed as a full-width slider, a ringer circle that cycles ring, vibrate and silent, and "more" for ring and alarm.
+- **Power:** Windows Phone's "slide down to power off" panel, with restart, recovery, screenshot and emergency below. Holding restart goes to the bootloader.
 
 ## Gestures and motion
 
