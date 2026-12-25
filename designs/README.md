@@ -33,6 +33,8 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/Calls.png" width="300" alt="Calls and recent apps"> | `Calls.dc.html` | Calls and recent apps (Lumia 950 XL) | Incoming call, a call while in an app, the in-call screen, recent apps |
 | <img src="screenshots/Iris.png" width="300" alt="Iris"> | `Iris.dc.html` | Iris (Lumia 950 XL) | Setting up iris, scanning, unlocking by looking, and the confirm-it's-you sheet in apps |
 | <img src="screenshots/Keys.png" width="300" alt="Pull to reply and the keyboard"> | `Keys.dc.html` | Pull to reply and the keyboard (Lumia 950 XL) | Pulling a message toast down into a reply, the keyboard in English, Romanian and Russian, numbers and symbols |
+| <img src="screenshots/SysSettings.png" width="300" alt="System settings"> | `SysSettings.dc.html` | System settings (Lumia 950 XL) | The settings home, wi-fi, look (the system accent, lock screen, Glance), iris and PIN, about |
+| <img src="screenshots/Dialogs.png" width="300" alt="Dialogs, share and pickers"> | `Dialogs.dc.html` | Dialogs, share and pickers (Lumia 950 XL) | A permission prompt, an alert, the share screen, the looping date picker |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -251,6 +253,12 @@ Decided in #29 to #36 (`MoreTiles.dc.html`, `MoreScreens.dc.html`).
 
 - **Keyboard:** flat `#2B2B30` keys with 5 dp gaps, letters at 20 px, function keys a shade darker, enter in the accent; a pressed key flashes white. Three suggestions above the keys, the likeliest in the middle in bold; space accepts it; mic on the right.
 - **Languages:** the space bar names the language; slide along it to switch between English, Română and Русский. Romanian keeps the Latin layout and holding a letter shows its diacritics (ș ț ă â î). Suggestions follow the language.
+
+- **System settings:** one list of categories, each with a coloured square and a line saying what's set now, and search at the top. Pages have a small caps parent, a big thin title and labelled groups of rows with the launcher's square switch. **look** holds the one system accent, the lock screen and Glance (with a red night mode). **iris and PIN** spells out Android's rule: after a restart or 72 hours, the PIN once before iris. **about** shows the phone's name big, storage as one bar, the build, and "tap 7 times" for developer options.
+- **Dialogs:** Windows Phone style, a full-width panel from the top over the dimmed app, a thin title, plain text and full-width buttons, the main one in the accent.
+- **Permission prompts:** the app's icon and name, one line on why, and Android's choices as rows with radio circles (while using, only this time, don't allow).
+- **Share:** a full screen, not a sheet: what's being shared, the people you share with most, apps as tiles, then copy and nearby.
+- **Pickers:** Windows Phone's looping columns of squares, the chosen one in the accent; time works the same way.
 
 ## Gestures and motion
 

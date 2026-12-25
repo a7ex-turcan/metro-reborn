@@ -184,6 +184,20 @@
       "w": 2667,
       "h": 880,
       "title": "Pull to reply and the keyboard, Lumia 950 XL"
+    },
+    "SysSettings.dc.html": {
+      "x": 0,
+      "y": 5100,
+      "w": 2667,
+      "h": 880,
+      "title": "System settings, Lumia 950 XL"
+    },
+    "Dialogs.dc.html": {
+      "x": 2747,
+      "y": 5100,
+      "w": 2208,
+      "h": 880,
+      "title": "Dialogs, share and pickers, Lumia 950 XL"
     }
   },
   "createdOnFiles": {
@@ -223,6 +237,13 @@
       "text": "Lumia 950 XL, LineageOS: notifications and control centre",
       "kind": "title1",
       "maxW": 13196
+    },
+    "day4": {
+      "x": 0,
+      "y": 4900,
+      "text": "Lumia 950 XL: settings, dialogs, share",
+      "kind": "title1",
+      "maxW": 4955
     }
   },
   "order": [
@@ -250,7 +271,9 @@
     "Lock.dc.html",
     "Calls.dc.html",
     "Iris.dc.html",
-    "Keys.dc.html"
+    "Keys.dc.html",
+    "SysSettings.dc.html",
+    "Dialogs.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"
