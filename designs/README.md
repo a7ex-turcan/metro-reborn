@@ -35,6 +35,7 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/Keys.png" width="300" alt="Pull to reply and the keyboard"> | `Keys.dc.html` | Pull to reply and the keyboard (Lumia 950 XL) | Pulling a message toast down into a reply, the keyboard in English, Romanian and Russian, numbers and symbols |
 | <img src="screenshots/SysSettings.png" width="300" alt="System settings"> | `SysSettings.dc.html` | System settings (Lumia 950 XL) | The settings home, wi-fi, look (the system accent, lock screen, Glance), iris and PIN, about |
 | <img src="screenshots/Dialogs.png" width="300" alt="Dialogs, share and pickers"> | `Dialogs.dc.html` | Dialogs, share and pickers (Lumia 950 XL) | A permission prompt, an alert, the share screen, the looping date picker |
+| <img src="screenshots/Setup.png" width="300" alt="Boot and setup"> | `Setup.dc.html` | Boot and setup (Lumia 950 XL) | The boot dots, then language, wi-fi, colour, PIN, iris and "all set" |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -259,6 +260,9 @@ Decided in #29 to #36 (`MoreTiles.dc.html`, `MoreScreens.dc.html`).
 - **Permission prompts:** the app's icon and name, one line on why, and Android's choices as rows with radio circles (while using, only this time, don't allow).
 - **Share:** a full screen, not a sheet: what's being shared, the people you share with most, apps as tiles, then copy and nearby.
 - **Pickers:** Windows Phone's looping columns of squares, the chosen one in the accent; time works the same way.
+
+- **Boot:** a thin "lineage" wordmark and Windows Phone's five dots chasing round a ring, in the accent (white before one is set). With animations removed, the dots fade in and out in place.
+- **Setup:** "hello · salut · привет" and the language first, with emergency call always on screen; then four numbered steps: wi-fi, colour (the system accent, with a live preview strip), PIN (six digits) and iris. Everything but the PIN can be skipped. One action per screen, bottom right, in the accent. "all set" hands over to the launcher's own first run, so nothing is asked twice.
 
 ## Gestures and motion
 

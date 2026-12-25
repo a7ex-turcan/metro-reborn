@@ -198,6 +198,13 @@
       "w": 2208,
       "h": 880,
       "title": "Dialogs, share and pickers, Lumia 950 XL"
+    },
+    "Setup.dc.html": {
+      "x": 5035,
+      "y": 5100,
+      "w": 3585,
+      "h": 880,
+      "title": "Boot and setup, Lumia 950 XL"
     }
   },
   "createdOnFiles": {
@@ -241,9 +248,9 @@
     "day4": {
       "x": 0,
       "y": 4900,
-      "text": "Lumia 950 XL: settings, dialogs, share",
+      "text": "Lumia 950 XL: settings, dialogs, share, boot and setup",
       "kind": "title1",
-      "maxW": 4955
+      "maxW": 8620
     }
   },
   "order": [
@@ -273,7 +280,8 @@
     "Iris.dc.html",
     "Keys.dc.html",
     "SysSettings.dc.html",
-    "Dialogs.dc.html"
+    "Dialogs.dc.html",
+    "Setup.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"
