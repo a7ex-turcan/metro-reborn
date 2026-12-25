@@ -163,6 +163,20 @@
       "w": 2667,
       "h": 880,
       "title": "Glance, lock, volume and power, Lumia 950 XL"
+    },
+    "Calls.dc.html": {
+      "x": 5494,
+      "y": 3900,
+      "w": 2208,
+      "h": 880,
+      "title": "Calls and recent apps, Lumia 950 XL"
+    },
+    "Iris.dc.html": {
+      "x": 7782,
+      "y": 3900,
+      "w": 2667,
+      "h": 880,
+      "title": "Iris, Lumia 950 XL"
     }
   },
   "createdOnFiles": {
@@ -201,7 +215,7 @@
       "y": 3600,
       "text": "Lumia 950 XL, LineageOS: notifications and control centre",
       "kind": "title1",
-      "maxW": 5414
+      "maxW": 10449
     }
   },
   "order": [
@@ -226,7 +240,9 @@
     "MoreTiles.dc.html",
     "MoreScreens.dc.html",
     "Shade.dc.html",
-    "Lock.dc.html"
+    "Lock.dc.html",
+    "Calls.dc.html",
+    "Iris.dc.html"
   ],
   "pages": [],
   "title": "Metro reborn phone UI"

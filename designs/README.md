@@ -30,6 +30,8 @@ The files are design components made in Claude's design canvas. They need the ca
 | <img src="screenshots/MoreScreens.png" width="300" alt="Scrolling, search, wallpaper and tablets"> | `MoreScreens.dc.html` | Scrolling, search, wallpaper and tablets | Start and all apps part-way down, the brightness slider in search, the built-in wallpaper, the arc on a tablet |
 | <img src="screenshots/Shade.png" width="300" alt="Notifications and control centre"> | `Shade.dc.html` | Notifications and control centre (Lumia 950 XL) | The toast, the shade pulled a little and all the way, notifications, editing quick actions |
 | <img src="screenshots/Lock.png" width="300" alt="Glance, lock, volume and power"> | `Lock.dc.html` | Glance, lock, volume and power (Lumia 950 XL) | The always-on Glance screen, the lock screen, PIN entry, the volume band and "slide down to power off" |
+| <img src="screenshots/Calls.png" width="300" alt="Calls and recent apps"> | `Calls.dc.html` | Calls and recent apps (Lumia 950 XL) | Incoming call, a call while in an app, the in-call screen, recent apps |
+| <img src="screenshots/Iris.png" width="300" alt="Iris"> | `Iris.dc.html` | Iris (Lumia 950 XL) | Setting up iris, scanning, unlocking by looking, and the confirm-it's-you sheet in apps |
 
 `Stage`, `Wallpaper` and `Behind` are the most complete: they contain every gesture below. The previews in [`screenshots/`](screenshots/) show each screen at rest; the stage, all apps and search open with the gestures described below.
 
@@ -235,6 +237,15 @@ Decided in #29 to #36 (`MoreTiles.dc.html`, `MoreScreens.dc.html`).
 - **PIN:** flat square keys over the blurred wallpaper; six squares fill as you type.
 - **Volume:** a band from the top, like a toast: the stream being changed as a full-width slider, a ringer circle that cycles ring, vibrate and silent, and "more" for ring and alarm.
 - **Power:** Windows Phone's "slide down to power off" panel, with restart, recovery, screenshot and emergency below. Holding restart goes to the bootloader.
+
+- **Incoming call:** the caller's photo full screen and the name in big thin type. Decline in red `#C42B1C`, answer in green `#0A7A4F`: the only colours outside the accent, because they mean the same everywhere. A text reply circle between them. No photo: the name on the accent.
+- **A call while in an app:** a band from the top like a toast, with decline and answer.
+- **In call:** the photo and name at the top; mute, speaker, keypad, add call, hold and bluetooth as toggle tiles, accent when on; end call as a full-width red bar, the one rectangular button.
+- **Recent apps:** one app at a time, centred, with its neighbours peeking. Swipe sideways to move, up to close, tap to open; close all at the bottom.
+- **Iris set up:** from first run or settings. Plain tips (25 to 35 cm, glasses fine, works in the dark, stays on the phone), then the scanner's own infrared view cropped to the eyes with a progress bar. Two passes.
+- **The red light:** the 950 XL's infrared lamp glows while scanning, so the screen points at it ("look at the red light"). It's never on without the screen saying so.
+- **Unlocking by looking:** waking the phone starts the scan; "looking for you" shows under the time. A match says "welcome back, alex" and the lock slides up into Start. After 3 misses, or after a restart, the PIN.
+- **In apps:** Android's biometric prompt as a Metro sheet: who's asking and why, the eye circle, cancel, and "use PIN".
 
 ## Gestures and motion
 
