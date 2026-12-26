@@ -3,6 +3,7 @@ package io.github.a7exturcan.metrokeyboard
 import android.content.Context
 import android.graphics.Color
 import android.inputmethodservice.InputMethodService
+import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -11,10 +12,21 @@ class MetroImeService : InputMethodService(), MetroKeyboardView.Listener {
 
     private var keyboardView: MetroKeyboardView? = null
 
+    private fun readAccent(): Int {
+        val secure = runCatching {
+            Settings.Secure.getString(contentResolver, "metro_accent_color")
+        }.getOrNull()
+        if (!secure.isNullOrBlank()) {
+            runCatching { return Color.parseColor(secure.trim()) }
+        }
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getInt(KEY_ACCENT, Color.parseColor("#E3007D"))
+    }
+
     override fun onCreateInputView(): View {
         val v = MetroKeyboardView(this, this)
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        v.setAccent(prefs.getInt(KEY_ACCENT, Color.parseColor("#E3007D")))
+        v.setAccent(readAccent())
         val savedLang = prefs.getString(KEY_LANG, KeyboardLang.ENGLISH.name)
         v.lang = runCatching { KeyboardLang.valueOf(savedLang ?: "") }.getOrDefault(KeyboardLang.ENGLISH)
         keyboardView = v
@@ -23,8 +35,7 @@ class MetroImeService : InputMethodService(), MetroKeyboardView.Listener {
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
-        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        keyboardView?.setAccent(prefs.getInt(KEY_ACCENT, Color.parseColor("#E3007D")))
+        keyboardView?.setAccent(readAccent())
         refreshSuggestions()
     }
 

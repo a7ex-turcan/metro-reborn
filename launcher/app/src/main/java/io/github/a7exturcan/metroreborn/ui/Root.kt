@@ -1,8 +1,12 @@
 package io.github.a7exturcan.metroreborn.ui
 
+import android.database.ContentObserver
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -32,12 +36,15 @@ import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -48,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -158,7 +166,41 @@ fun LauncherRoot(ui: LauncherUi) {
     val top = WindowInsets.statusBarsIgnoringVisibility.asPaddingValues().calculateTopPadding()
     val bottom = WindowInsets.navigationBarsIgnoringVisibility.asPaddingValues().calculateBottomPadding()
     val pages = stagePages(ui, prefs)
-    val accent = prefs.accent.color
+    val context = LocalContext.current
+    var systemAccentHex by remember {
+        mutableStateOf(
+            runCatching {
+                Settings.Secure.getString(context.contentResolver, "metro_accent_color")
+            }.getOrNull(),
+        )
+    }
+    DisposableEffect(context) {
+        val obs = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                systemAccentHex = runCatching {
+                    Settings.Secure.getString(context.contentResolver, "metro_accent_color")
+                }.getOrNull()
+            }
+        }
+        runCatching {
+            context.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("metro_accent_color"),
+                false,
+                obs,
+            )
+        }
+        onDispose {
+            runCatching { context.contentResolver.unregisterContentObserver(obs) }
+        }
+    }
+    val accent = remember(systemAccentHex, prefs.accent) {
+        val hex = systemAccentHex?.trim()
+        if (!hex.isNullOrEmpty()) {
+            runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(prefs.accent.color)
+        } else {
+            prefs.accent.color
+        }
+    }
     // A tap on a tile can open its stage page: it needs to know which pages exist right now.
     SideEffect { ui.pages = pages }
 
