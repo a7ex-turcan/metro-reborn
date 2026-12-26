@@ -417,7 +417,13 @@ private fun LookScreen(accent: Color, accentHex: String, onPickAccent: (String) 
             }.getOrDefault(true),
         )
     }
-    var nightGlance by remember { mutableStateOf(false) }
+    var nightGlance by remember {
+        mutableStateOf(
+            runCatching {
+                Settings.Secure.getInt(context.contentResolver, "metro_glance_night_mode", 0) == 1
+            }.getOrDefault(false),
+        )
+    }
 
     Column(
         modifier = Modifier
@@ -490,7 +496,12 @@ private fun LookScreen(accent: Color, accentHex: String, onPickAccent: (String) 
             subtitle = "red glance from 23:00 to 07:00",
             checked = nightGlance,
             accent = accent,
-            onToggle = { nightGlance = it },
+            onToggle = { on ->
+                nightGlance = on
+                runCatching {
+                    Settings.Secure.putInt(context.contentResolver, "metro_glance_night_mode", if (on) 1 else 0)
+                }
+            },
         )
         Spacer(Modifier.height(16.dp))
     }
