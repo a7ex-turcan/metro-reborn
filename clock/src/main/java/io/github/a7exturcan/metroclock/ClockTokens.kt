@@ -1,5 +1,7 @@
 package io.github.a7exturcan.metroclock
 
+import android.content.Context
+import android.provider.Settings
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -13,7 +15,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,7 +51,16 @@ object ClockMetro {
     val TextMuted = Color(0xFFA0A0A6)
     val TextDim = Color(0xFF5A5A60)
     val SlowDelta = Color(0xFFFF8A80)
-    val DefaultAccent = Color(0xFFE3007D)
+    var DefaultAccent by mutableStateOf(Color(0xFFE3007D))
+
+    fun syncAccent(context: Context) {
+        val raw = runCatching {
+            Settings.Secure.getString(context.contentResolver, "metro_accent_color")
+        }.getOrNull()?.trim()
+        if (!raw.isNullOrEmpty()) {
+            runCatching { DefaultAccent = Color(android.graphics.Color.parseColor(raw)) }
+        }
+    }
 
     @OptIn(ExperimentalTextApi::class)
     val Inter = FontFamily(

@@ -68,10 +68,16 @@ class PhoneActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PhoneMetro.syncAccent(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         ensurePerms()
         val initialDigits = intent?.data?.schemeSpecificPart.orEmpty()
         setContent { MetroPhoneHub(initialDigits = initialDigits) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        PhoneMetro.syncAccent(this)
     }
 
     private fun ensurePerms() {

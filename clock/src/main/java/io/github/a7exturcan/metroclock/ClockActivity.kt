@@ -63,8 +63,14 @@ import java.util.Locale
 class ClockActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ClockMetro.syncAccent(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent { MetroClockHub() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        ClockMetro.syncAccent(this)
     }
 }
 

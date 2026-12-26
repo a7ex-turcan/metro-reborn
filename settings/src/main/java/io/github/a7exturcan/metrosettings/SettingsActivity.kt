@@ -742,6 +742,10 @@ private fun AboutScreen(accent: Color) {
 
         SectionHeader("HARDWARE", topPad = 12.dp)
         InfoRow("Snapdragon 810 · 3 GB", "5.7 in, 1440 × 2560, 20 MP IMX230, iris scanner") {}
+        InfoRow("setup wizard", "replay language, colour, PIN & iris onboarding", chevron = true) {
+            val launch = context.packageManager.getLaunchIntentForPackage("io.github.a7exturcan.metrosetup")
+            if (launch != null) context.startActivity(launch)
+        }
         Spacer(Modifier.height(16.dp))
     }
 }

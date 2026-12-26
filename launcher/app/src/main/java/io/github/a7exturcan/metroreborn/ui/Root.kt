@@ -222,6 +222,12 @@ fun LauncherRoot(ui: LauncherUi) {
         val wallpaper = rememberWallpaper(ui, prefs, screen, s)
         val blur by animateFloatAsState(if (nav.searching) 1f else 0f, tween(300), label = "searchBlur")
         val appsVisible by remember { derivedStateOf { nav.appsP > 0f || nav.place == Place.Apps } }
+        // Pre-warm All Apps off-screen right after first frame so swiping left never cold-composes the list mid-gesture.
+        var appsWarm by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            kotlinx.coroutines.delay(500L)
+            appsWarm = true
+        }
 
         CompositionLocalProvider(LocalAccent provides accent, LocalUi provides ui, LocalWallpaper provides wallpaper) {
             if (wallpaper != null && wallpaper.mode == WallpaperMode.Behind) {
@@ -252,7 +258,7 @@ fun LauncherRoot(ui: LauncherUi) {
                 Start(ui, prefs, pages, top, bottom)
             }
 
-            if (appsVisible) {
+            if (appsWarm || appsVisible) {
                 Box(Modifier.fillMaxSize().zIndex(3f)) { AppList(ui, prefs, top, bottom) }
             }
 

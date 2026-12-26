@@ -1,7 +1,12 @@
 package io.github.a7exturcan.metroiris
 
+import android.content.Context
+import android.provider.Settings
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -29,7 +34,16 @@ object IrisMetro {
     val TextSoft = Color(0xFFE4E4E8)
     val TextMuted = Color(0xFFB5B5BA)
     val TextDim = Color(0xFF8E8E95)
-    val Accent = Color(0xFFE3007D)
+    var Accent by mutableStateOf(Color(0xFFE3007D))
+
+    fun syncAccent(context: Context) {
+        val raw = runCatching {
+            Settings.Secure.getString(context.contentResolver, "metro_accent_color")
+        }.getOrNull()?.trim()
+        if (!raw.isNullOrEmpty()) {
+            runCatching { Accent = Color(android.graphics.Color.parseColor(raw)) }
+        }
+    }
     val IrRed = Color(0xFFFF3B30)
     val ErrorSoft = Color(0xFFFFB4A9)
 

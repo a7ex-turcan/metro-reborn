@@ -59,8 +59,13 @@ enum class IrisScreen {
 }
 
 class IrisActivity : ComponentActivity() {
+    override fun onResume() {
+        super.onResume()
+        IrisMetro.syncAccent(this)
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        IrisMetro.syncAccent(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         val bm = getSystemService(BiometricManager::class.java)

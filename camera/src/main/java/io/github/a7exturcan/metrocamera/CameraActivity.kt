@@ -177,7 +177,18 @@ private fun MetroCameraRoot(
     var countdown by remember { mutableIntStateOf(0) }
     var showRoll by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
-    var accentIndex by remember { mutableIntStateOf(0) }
+    var accentIndex by remember {
+        val hex = runCatching {
+            android.provider.Settings.Secure.getString(context.contentResolver, "metro_accent_color")
+        }.getOrNull()?.trim()?.uppercase()
+        val initIdx = when (hex) {
+            "#1F4FE0" -> 1
+            "#6A2BD9" -> 2
+            "#0A7A4F" -> 3
+            else -> 0
+        }
+        mutableIntStateOf(initIdx)
+    }
     var showFocusReticle by remember { mutableStateOf(false) }
     var reticlePos by remember { mutableStateOf(Offset(0.5f, 0.5f)) }
     var shutterFlash by remember { mutableStateOf(false) }
