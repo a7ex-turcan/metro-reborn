@@ -17,7 +17,11 @@ This project grew out of that nostalgia, and out of David V. Kimball's [Metro: T
 | Folder | What's in it |
 | --- | --- |
 | [`designs/`](designs/) | The design source: every screen from the design canvas, the images they use, and notes on the interaction model |
-| `launcher/` | The Android launcher implementation (coming next) |
+| [`launcher/`](launcher/) | The Android Metro Live-Tiles launcher (Kotlin + Jetpack Compose) |
+| [`camera/`](camera/) | Metro Lumia Camera: Camera2 viewfinder, Lumia Pro curved thumb arc dial (`WB`, `FOCUS`, `ISO`, `SHUTTER`, `EV`), two-stage camera key (`KEYCODE_FOCUS` / `KEYCODE_CAMERA`), video recording, and swipe-right Camera Roll |
+| [`keyboard/`](keyboard/) | Metro Keyboard (`InputMethodService`): flat `#2B2B30` keys, accent Enter, live 3-word suggestions, slide-spacebar `English` / `Română` / `Русский` switching, hold-for-diacritics (`ș ț ă â î`), and `&123` symbols |
+| [`clock/`](clock/) | Metro Alarms & Clock Hub: swipeable `alarms` / `timer` / `stopwatch` / `world` pivots, looping square time pickers, blurred-wallpaper ringing alarm with volume/camera key snooze |
+| [`bootanimation/`](bootanimation/) | Generator for the `1440×2560 @ 60 fps` `lineage METRO` Android `bootanimation.zip` |
 
 ## The idea in one picture
 

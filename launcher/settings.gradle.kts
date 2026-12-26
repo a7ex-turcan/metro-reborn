@@ -24,3 +24,10 @@ rootProject.name = "metro-reborn"
 include(":app")
 // A pretend music player for trying the launcher on an emulator. See demoplayer/build.gradle.kts.
 include(":demoplayer")
+
+include(":camera")
+project(":camera").projectDir = file("../camera")
+include(":keyboard")
+project(":keyboard").projectDir = file("../keyboard")
+include(":clock")
+project(":clock").projectDir = file("../clock")
