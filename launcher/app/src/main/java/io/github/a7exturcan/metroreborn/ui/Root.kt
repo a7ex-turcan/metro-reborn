@@ -111,14 +111,27 @@ fun stagePages(ui: LauncherUi, prefs: Prefs): List<StagePage> {
 }
 
 @Composable
-private fun rememberWallpaper(ui: LauncherUi, prefs: Prefs, screen: Size, s: Float): WallpaperModel? {
+private fun rememberWallpaper(ui: LauncherUi, prefs: Prefs, systemPath: String?, screen: Size, s: Float): WallpaperModel? {
     val nav = ui.nav
     val wanted = prefs.wallpaper != WallpaperMode.None
-    val loaded by produceState<Pair<Bitmap, Bitmap>?>(null, prefs.wallpaperUri, screen.height, wanted) {
+    val loaded by produceState<Pair<Bitmap, Bitmap>?>(null, prefs.wallpaperUri, systemPath, screen.height, wanted) {
         val uri = prefs.wallpaperUri
+        val path = systemPath?.trim()?.takeIf { it.isNotEmpty() }
         value = if (!wanted || screen.height <= 0f) null else withContext(Dispatchers.IO) {
+            val fromPath = path?.let { p ->
+                val f = java.io.File(p)
+                if (f.isFile && f.canRead()) {
+                    val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    BitmapFactory.decodeFile(p, opts)
+                    val target = screen.height.toInt().coerceAtLeast(1080)
+                    var sample = 1
+                    while (opts.outHeight / (sample * 2) >= target) sample *= 2
+                    BitmapFactory.decodeFile(p, BitmapFactory.Options().apply { inSampleSize = sample })
+                } else null
+            }
             // Until a picture is chosen, and if the chosen one can't be read: the built-in panorama.
-            val full = uri?.let { ui.feeds.decodeSampled(Uri.parse(it), screen.height.toInt()) }
+            val full = fromPath
+                ?: uri?.let { ui.feeds.decodeSampled(Uri.parse(it), screen.height.toInt()) }
                 ?: BitmapFactory.decodeResource(ui.activity.resources, R.drawable.default_wallpaper)
                 ?: return@withContext null
             val tinyW = 48
@@ -174,6 +187,7 @@ fun LauncherRoot(ui: LauncherUi) {
     var systemAccentHex by remember { mutableStateOf(readSecure("metro_accent_color")) }
     var systemWallpaperMode by remember { mutableStateOf(readSecure("metro_wallpaper_mode")) }
     var systemTileGlass by remember { mutableStateOf(readSecure("metro_tile_glass")) }
+    var systemWallpaperPath by remember { mutableStateOf(readSecure("metro_wallpaper_path")) }
 
     DisposableEffect(context) {
         val obs = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -181,9 +195,10 @@ fun LauncherRoot(ui: LauncherUi) {
                 systemAccentHex = readSecure("metro_accent_color")
                 systemWallpaperMode = readSecure("metro_wallpaper_mode")
                 systemTileGlass = readSecure("metro_tile_glass")
+                systemWallpaperPath = readSecure("metro_wallpaper_path")
             }
         }
-        listOf("metro_accent_color", "metro_wallpaper_mode", "metro_tile_glass").forEach { key ->
+        listOf("metro_accent_color", "metro_wallpaper_mode", "metro_tile_glass", "metro_wallpaper_path").forEach { key ->
             runCatching {
                 context.contentResolver.registerContentObserver(
                     Settings.Secure.getUriFor(key),
@@ -231,7 +246,7 @@ fun LauncherRoot(ui: LauncherUi) {
     ) {
         val screen = Size(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
         val s = swipeScale(density.density)
-        val wallpaper = rememberWallpaper(ui, effectivePrefs, screen, s)
+        val wallpaper = rememberWallpaper(ui, effectivePrefs, systemWallpaperPath, screen, s)
         val blur by animateFloatAsState(if (nav.searching) 1f else 0f, tween(300), label = "searchBlur")
         val appsVisible by remember { derivedStateOf { nav.appsP > 0f || nav.place == Place.Apps } }
         // Pre-warm All Apps off-screen right after first frame so swiping left never cold-composes the list mid-gesture.

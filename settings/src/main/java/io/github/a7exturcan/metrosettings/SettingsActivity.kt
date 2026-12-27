@@ -3,6 +3,7 @@ package io.github.a7exturcan.metrosettings
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.WallpaperManager
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Context
@@ -10,6 +11,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.database.ContentObserver
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -26,9 +29,11 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +50,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
@@ -54,6 +61,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -66,8 +74,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -75,6 +85,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.util.Locale
 
 private val Bg = Color(0xFF0B0B0C)
@@ -185,6 +198,59 @@ private fun writeSystemAccentHex(context: Context, hex: String): Boolean {
         )
         ok
     }.getOrDefault(false)
+}
+
+private fun listStandardWallpapers(): List<File> {
+    val dirs = listOf(
+        File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "MetroWallpapers"),
+        File("/product/media/wallpapers"),
+    )
+    return dirs.flatMap { d ->
+        d.listFiles()?.filter { f ->
+            f.isFile && f.extension.lowercase(Locale.US) in setOf("jpg", "jpeg", "png", "webp")
+        }.orEmpty()
+    }.sortedBy { it.name.lowercase(Locale.US) }
+}
+
+private fun prettyWallpaperLabel(f: File): String {
+    val n = f.nameWithoutExtension
+        .removePrefix("fluid_fluid_textures_")
+        .removePrefix("ms3_")
+        .removePrefix("expedition_")
+        .replace("_1x1", "")
+        .replace("_", " ")
+        .trim()
+    return when {
+        f.name.startsWith("fluid_") -> "fluid $n"
+        else -> n
+    }
+}
+
+private fun decodeThumb(file: File, targetPx: Int): Bitmap? = runCatching {
+    val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeFile(file.absolutePath, opts)
+    var sample = 1
+    while (opts.outWidth / (sample * 2) >= targetPx && opts.outHeight / (sample * 2) >= targetPx) {
+        sample *= 2
+    }
+    BitmapFactory.decodeFile(
+        file.absolutePath,
+        BitmapFactory.Options().apply { inSampleSize = sample },
+    )
+}.getOrNull()
+
+private fun applySystemWallpaperAsync(context: Context, file: File) {
+    Thread {
+        runCatching {
+            val bmp = BitmapFactory.decodeFile(file.absolutePath) ?: return@runCatching
+            try {
+                val wm = WallpaperManager.getInstance(context)
+                wm.setBitmap(bmp, null, true, WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK)
+            } finally {
+                bmp.recycle()
+            }
+        }
+    }.start()
 }
 
 private fun readSysProp(key: String, def: String): String = runCatching {
@@ -438,6 +504,14 @@ private fun LookScreen(accent: Color, accentHex: String, onPickAccent: (String) 
             }.getOrDefault(true),
         )
     }
+    var wpPath by remember {
+        mutableStateOf(
+            runCatching {
+                Settings.Secure.getString(context.contentResolver, "metro_wallpaper_path")
+            }.getOrNull()?.trim().orEmpty(),
+        )
+    }
+    val standardWallpapers = remember { listStandardWallpapers() }
     var glanceOn by remember {
         mutableStateOf(
             runCatching {
@@ -535,6 +609,88 @@ private fun LookScreen(accent: Color, accentHex: String, onPickAccent: (String) 
                 }
             },
         )
+
+        if (standardWallpapers.isNotEmpty()) {
+            SectionHeader("STANDARD WALLPAPERS (${standardWallpapers.size})", topPad = 14.dp)
+            Spacer(Modifier.height(10.dp))
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                item(key = "builtin") {
+                    val selected = wpPath.isEmpty()
+                    Box(
+                        modifier = Modifier
+                            .width(86.dp)
+                            .height(124.dp)
+                            .background(Color(0xFF102448))
+                            .then(if (selected) Modifier.border(3.dp, Color.White) else Modifier.border(1.dp, Line))
+                            .clickable {
+                                wpPath = ""
+                                runCatching {
+                                    Settings.Secure.putString(context.contentResolver, "metro_wallpaper_path", "")
+                                }
+                            }
+                            .padding(6.dp),
+                        contentAlignment = Alignment.BottomStart,
+                    ) {
+                        BasicText("default", style = TextStyle(color = Color.White, fontSize = 11.sp))
+                    }
+                }
+                items(standardWallpapers, key = { it.absolutePath }) { file ->
+                    val selected = wpPath == file.absolutePath
+                    val thumb by produceState<Bitmap?>(null, file.absolutePath) {
+                        value = withContext(Dispatchers.IO) { decodeThumb(file, 220) }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .width(86.dp)
+                            .height(124.dp)
+                            .background(Surface)
+                            .then(if (selected) Modifier.border(3.dp, Color.White) else Modifier.border(1.dp, Line))
+                            .clickable {
+                                wpPath = file.absolutePath
+                                runCatching {
+                                    Settings.Secure.putString(context.contentResolver, "metro_wallpaper_path", file.absolutePath)
+                                    if (wpMode == "none") {
+                                        wpMode = "through"
+                                        Settings.Secure.putString(context.contentResolver, "metro_wallpaper_mode", "through")
+                                    }
+                                }
+                                applySystemWallpaperAsync(context, file)
+                            },
+                    ) {
+                        thumb?.let { bmp ->
+                            Image(
+                                bitmap = bmp.asImageBitmap(),
+                                contentDescription = prettyWallpaperLabel(file),
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.BottomStart)
+                                .fillMaxWidth()
+                                .background(Color(0x99000000))
+                                .padding(horizontal = 5.dp, vertical = 3.dp),
+                        ) {
+                            BasicText(
+                                text = prettyWallpaperLabel(file),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                style = TextStyle(color = Color.White, fontSize = 10.sp),
+                            )
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            BasicText(
+                text = "Tap any wallpaper to apply to Start and Lock Screen.",
+                style = TextStyle(color = Muted, fontSize = 12.sp),
+            )
+        }
 
         SectionHeader("LOCK SCREEN", topPad = 20.dp)
         InfoRow("detailed status", "calendar · next event", trailing = "calendar") {
