@@ -499,8 +499,37 @@ private fun MetroCameraRoot(
             Column(
                 Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(18.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
+                // Live PureView capability pill strip
+                if (!hud.recording) {
+                    val badges = buildList {
+                        if (mode == CaptureMode.VIDEO) {
+                            add(if (hud.video60fps) "720p60" else "1080p30")
+                        } else {
+                            add("20 MP")
+                            if (hud.hdrEnabled) add("HDR+")
+                            if (hud.rawEnabled) add("RAW DNG")
+                        }
+                        if (hud.oisEnabled) add("OIS")
+                    }
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        badges.forEach { tag ->
+                            val highlight = tag == "HDR+" || tag == "RAW DNG" || tag == "720p60"
+                            Box(
+                                Modifier
+                                    .background(if (highlight) accent.copy(alpha = 0.85f) else Color(0x88000000))
+                                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                            ) {
+                                MetroText(tag, 10f, weight = FontWeight.SemiBold, trackingSp = 0.8f)
+                            }
+                        }
+                    }
+                }
+
                 // Mode bar: VIDEO | PHOTO | PRO
                 Row(
                     Modifier
@@ -616,6 +645,9 @@ private fun MetroCameraRoot(
             ) {
                 MetroText("CAMERA SETTINGS", 12f, weight = FontWeight.SemiBold, trackingSp = 1.2f, color = accent)
                 SettingToggleRow("HDR+ 20 MP", hud.hdrEnabled, accent) { engine.toggleHdr() }
+                if (hud.rawSupported) {
+                    SettingToggleRow("PureView RAW16 DNG", hud.rawEnabled, accent) { engine.toggleRaw() }
+                }
                 SettingToggleRow("Optical stabilization", hud.oisEnabled, accent) { engine.toggleOis() }
                 SettingToggleRow("720p 60 fps video", hud.video60fps, accent) { engine.toggleVideo60() }
                 SettingToggleRow("Rule-of-thirds grid", hud.gridEnabled, accent) { engine.toggleGrid() }

@@ -1,6 +1,11 @@
 package io.github.a7exturcan.metroreborn.ui.search
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
 import android.provider.Settings
+import java.util.Locale
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -328,8 +333,15 @@ fun Search(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
 
     val foundApps = if (q.isEmpty()) emptyList() else apps.filter { matchesWords(it.folded, q) }.take(8)
     val foundPeople = if (q.isEmpty()) emptyList() else contacts.filter { matchesWords(fold(it.name), q) }.take(5)
+    val mathResult = remember(query) { evalMathExpression(query) }
+    val metroSettingsHits = remember(q) {
+        if (q.isEmpty()) emptyList()
+        else MetroSettingShortcut.All.filter { s ->
+            s.words.split(' ').any { fold(it).startsWith(q) } || fold(s.label).contains(q)
+        }.take(4)
+    }
     val actions = if (q.isEmpty()) switches + people + listOfNotNull(play) else all.filter { a -> a.words.split(' ').any { fold(it).startsWith(q) } }
-    val nothing = q.isNotEmpty() && foundApps.isEmpty() && foundPeople.isEmpty() && actions.isEmpty() && !brightnessFound
+    val nothing = q.isNotEmpty() && mathResult == null && metroSettingsHits.isEmpty() && foundApps.isEmpty() && foundPeople.isEmpty() && actions.isEmpty() && !brightnessFound
 
     Box(
         Modifier
@@ -399,6 +411,69 @@ fun Search(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
 
             if (nothing) {
                 MrText("nothing on your phone for “${query.trim()}”", 17f, weight = 300, maxLines = 3, scale = Scale.Free)
+            }
+
+            if (mathResult != null) {
+                var copied by remember(mathResult) { mutableStateOf(false) }
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .background(Mr.Surface)
+                        .border(2.dp, accent)
+                        .clickable {
+                            val cm = ui.activity.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                            cm?.setPrimaryClip(ClipData.newPlainText("metro-calc", mathResult))
+                            copied = true
+                        }
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    MrText(if (copied) "COPIED TO CLIPBOARD" else "CALCULATOR · TAP TO COPY", 11f, weight = 700, tracking = 1f, color = accent, scale = Scale.Free)
+                    MrText("= $mathResult", 34f, weight = 200, scale = Scale.Free)
+                }
+            }
+
+            if (metroSettingsHits.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    SectionTitle("settings")
+                    metroSettingsHits.forEach { hit ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 52.dp)
+                                .semantics(mergeDescendants = true) { role = Role.Button }
+                                .clickable(remember { MutableInteractionSource() }, indication = null) {
+                                    done {
+                                        runCatching {
+                                            if (hit.page == "setup") {
+                                                val i = Intent().setClassName(
+                                                    "io.github.a7exturcan.metrosetup",
+                                                    "io.github.a7exturcan.metrosetup.SetupActivity",
+                                                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                ui.activity.startActivity(i)
+                                            } else {
+                                                val i = Intent().setClassName(
+                                                    "io.github.a7exturcan.metrosettings",
+                                                    "io.github.a7exturcan.metrosettings.SettingsActivity",
+                                                ).putExtra("page", hit.page).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                ui.activity.startActivity(i)
+                                            }
+                                        }
+                                    }
+                                },
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        ) {
+                            Box(Modifier.size(40.dp).background(accent), contentAlignment = Alignment.Center) {
+                                Glyph(Glyphs.Settings, 20.dp, stroke = 1.8f)
+                            }
+                            Column(Modifier.weight(1f)) {
+                                MrText(hit.label, 18f, weight = 300, scale = Scale.Free)
+                                MrText(hit.subtitle, 12f, color = Mr.TextDim, scale = Scale.Free)
+                            }
+                        }
+                    }
+                }
             }
 
             foundPeople.firstOrNull()?.let { top -> TopPerson(ui, top, onUse = { done(it) }) }
@@ -522,5 +597,80 @@ private fun TopPerson(ui: LauncherUi, c: Contact, onUse: (() -> Unit) -> Unit) {
         }
         CircleButton(Glyphs.Phone, "Call ${c.name}", { onUse { ui.call(c) } }, fill = Color.White, tint = Mr.Emerald, glyphSize = 18.dp)
         CircleButton(Glyphs.Chat, "Message ${c.name}", { onUse { ui.message(c) } })
+    }
+}
+
+private data class MetroSettingShortcut(val label: String, val subtitle: String, val page: String, val words: String) {
+    companion object {
+        val All = listOf(
+            MetroSettingShortcut("look & tiles", "accent colour, wallpaper through tiles, glance", "look", "look accent colour color theme wallpaper tiles glass glance night red"),
+            MetroSettingShortcut("display & continuum", "brightness, USB-C external display, rotation", "display", "display screen continuum monitor hdmi usb-c external desktop brightness"),
+            MetroSettingShortcut("iris & PIN", "Windows Hello 850 nm iris scanner & PIN", "iris", "iris hello face biometric pin lock security"),
+            MetroSettingShortcut("battery", "live cell health, temperature, voltage", "battery", "battery power charge charging cell health"),
+            MetroSettingShortcut("about this phone", "Lumia 950 XL · LineageOS 24.0 · storage", "about", "about phone hardware storage version lineage"),
+            MetroSettingShortcut("setup wizard", "replay language, colour, PIN & iris onboarding", "setup", "setup wizard oobe onboarding first run"),
+        )
+    }
+}
+
+/** Lightweight safe recursive-descent arithmetic evaluator for instant calculator results in Search. */
+private class MathParser(private val s: String) {
+    var pos = 0
+
+    fun parseExpr(): Double? {
+        var v = parseTerm() ?: return null
+        while (pos < s.length && (s[pos] == '+' || s[pos] == '-')) {
+            val op = s[pos++]
+            val rhs = parseTerm() ?: return null
+            v = if (op == '+') v + rhs else v - rhs
+        }
+        return v
+    }
+
+    private fun parseTerm(): Double? {
+        var v = parseFactor() ?: return null
+        while (pos < s.length && (s[pos] == '*' || s[pos] == '/' || s[pos] == '%')) {
+            val op = s[pos++]
+            val rhs = parseFactor() ?: return null
+            v = when (op) {
+                '*' -> v * rhs
+                '/' -> if (rhs == 0.0) return null else v / rhs
+                else -> if (rhs == 0.0) return null else v % rhs
+            }
+        }
+        return v
+    }
+
+    private fun parseFactor(): Double? {
+        if (pos >= s.length) return null
+        if (s[pos] == '+') { pos++; return parseFactor() }
+        if (s[pos] == '-') { pos++; return parseFactor()?.let { -it } }
+        if (s[pos] == '(') {
+            pos++
+            val inner = parseExpr() ?: return null
+            if (pos >= s.length || s[pos] != ')') return null
+            pos++
+            return inner
+        }
+        val start = pos
+        while (pos < s.length && (s[pos] in '0'..'9' || s[pos] == '.')) pos++
+        if (pos == start) return null
+        return s.substring(start, pos).toDoubleOrNull()
+    }
+}
+
+private fun evalMathExpression(raw: String): String? {
+    val s = raw.trim().replace("×", "*").replace("÷", "/").replace(" ", "")
+    if (s.length < 3) return null
+    if (!s.any { it == '+' || it == '-' || it == '*' || it == '/' || it == '%' }) return null
+    if (!s.all { it in '0'..'9' || it in "+-*/().%" }) return null
+    val p = MathParser(s)
+    val res = p.parseExpr() ?: return null
+    if (p.pos != s.length || res.isNaN() || res.isInfinite()) return null
+    val rounded = res.toLong()
+    return if (abs(res - rounded.toDouble()) < 1e-9) {
+        rounded.toString()
+    } else {
+        String.format(Locale.US, "%.4f", res).trimEnd('0').trimEnd('.')
     }
 }

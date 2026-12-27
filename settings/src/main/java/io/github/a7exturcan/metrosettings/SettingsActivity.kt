@@ -187,6 +187,20 @@ private fun writeSystemAccentHex(context: Context, hex: String): Boolean {
     }.getOrDefault(false)
 }
 
+private fun readSysProp(key: String, def: String): String = runCatching {
+    val cls = Class.forName("android.os.SystemProperties")
+    val m = cls.getMethod("get", String::class.java, String::class.java)
+    (m.invoke(null, key, def) as? String) ?: def
+}.getOrDefault(def)
+
+private fun writeSysProp(key: String, value: String) {
+    runCatching {
+        val cls = Class.forName("android.os.SystemProperties")
+        val m = cls.getMethod("set", String::class.java, String::class.java)
+        m.invoke(null, key, value)
+    }
+}
+
 private fun hexToColor(hex: String): Color = runCatching {
     Color(android.graphics.Color.parseColor(hex))
 }.getOrDefault(Color(0xFFE3007D))
@@ -410,6 +424,20 @@ private fun HomeScreen(accent: Color, onNavigate: (Page) -> Unit) {
 private fun LookScreen(accent: Color, accentHex: String, onPickAccent: (String) -> Unit) {
     val context = LocalContext.current
     var musicOnLock by remember { mutableStateOf(true) }
+    var wpMode by remember {
+        mutableStateOf(
+            runCatching {
+                Settings.Secure.getString(context.contentResolver, "metro_wallpaper_mode")
+            }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() } ?: "none",
+        )
+    }
+    var glassTiles by remember {
+        mutableStateOf(
+            runCatching {
+                Settings.Secure.getString(context.contentResolver, "metro_tile_glass") != "0"
+            }.getOrDefault(true),
+        )
+    }
     var glanceOn by remember {
         mutableStateOf(
             runCatching {
@@ -462,6 +490,51 @@ private fun LookScreen(accent: Color, accentHex: String, onPickAccent: (String) 
         InfoRow("preview heads-up toast", "test the live accent toast banner", chevron = true) {
             postMetroToast(context, "ana", "coffee at 9? my treat")
         }
+
+        SectionHeader("START WALLPAPER", topPad = 18.dp)
+        Spacer(Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            listOf("none" to "AMOLED black", "through" to "through tiles", "behind" to "behind tiles").forEach { (key, label) ->
+                val selected = wpMode == key
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(44.dp)
+                        .then(
+                            if (selected) Modifier.background(accent)
+                            else Modifier.border(2.dp, Line),
+                        )
+                        .clickable {
+                            wpMode = key
+                            runCatching {
+                                Settings.Secure.putString(context.contentResolver, "metro_wallpaper_mode", key)
+                            }
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    BasicText(
+                        text = label,
+                        style = TextStyle(
+                            color = Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        ),
+                    )
+                }
+            }
+        }
+        ToggleRow(
+            title = "translucent glass tiles",
+            subtitle = "let the parallax panorama shine through Start tiles",
+            checked = glassTiles,
+            accent = accent,
+            onToggle = { on ->
+                glassTiles = on
+                runCatching {
+                    Settings.Secure.putString(context.contentResolver, "metro_tile_glass", if (on) "1" else "0")
+                }
+            },
+        )
 
         SectionHeader("LOCK SCREEN", topPad = 20.dp)
         InfoRow("detailed status", "calendar · next event", trailing = "calendar") {
@@ -622,6 +695,14 @@ private fun DisplayScreen(accent: Color) {
             }.getOrDefault(true),
         )
     }
+    var continuumDp by remember {
+        mutableStateOf(readSysProp("persist.debug.cityman.dp", "0") == "1")
+    }
+    val dpStatus = remember {
+        runCatching {
+            java.io.File("/sys/class/drm/card0-DP-1/status").readText().trim()
+        }.getOrDefault("disconnected")
+    }
 
     Column(
         modifier = Modifier
@@ -664,6 +745,25 @@ private fun DisplayScreen(accent: Color) {
                 Settings.System.putInt(context.contentResolver, Settings.System.ACCELEROMETER_ROTATION, if (on) 1 else 0)
             }
         }
+        SectionHeader("CONTINUUM · USB-C DISPLAY", topPad = 18.dp)
+        ToggleRow(
+            title = "USB-C DisplayPort Alt-Mode",
+            subtitle = if (continuumDp) {
+                "enabled · plug USB-C monitor for Desktop Mode (DP: $dpStatus)"
+            } else {
+                "off · PC USB 3.0 ADB mode · turn on before plugging a monitor"
+            },
+            checked = continuumDp,
+            accent = accent,
+            onToggle = { on ->
+                continuumDp = on
+                writeSysProp("persist.debug.cityman.dp", if (on) "1" else "0")
+            },
+        )
+        InfoRow(
+            "desktop layout",
+            "Start expands automatically to 6–8 columns on external screens",
+        ) {}
         InfoRow("more display settings", "night light, text size, sleep timeout", chevron = true) {
             openAndroidSettings(context, Settings.ACTION_DISPLAY_SETTINGS)
         }

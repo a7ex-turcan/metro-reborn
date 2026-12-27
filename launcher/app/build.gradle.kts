@@ -17,8 +17,8 @@ android {
         // Android 12: the stage arc and the search backdrop need RenderEffect blur.
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 80
+        versionName = "0.8.0"
     }
 
     buildTypes {

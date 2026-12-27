@@ -13,10 +13,13 @@ import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CameraMetadata
 import android.hardware.camera2.CaptureRequest
 import android.hardware.camera2.CaptureResult
+import android.hardware.camera2.DngCreator
 import android.hardware.camera2.TotalCaptureResult
 import android.hardware.camera2.params.MeteringRectangle
 import android.hardware.camera2.params.OutputConfiguration
 import android.hardware.camera2.params.SessionConfiguration
+import android.media.ExifInterface
+import android.media.Image
 import android.media.ImageReader
 import android.media.MediaRecorder
 import android.net.Uri
@@ -121,6 +124,8 @@ data class CameraHudState(
     val recordElapsedSec: Int = 0,
     val flashMode: FlashMode = FlashMode.AUTO,
     val hdrEnabled: Boolean = true,
+    val rawSupported: Boolean = false,
+    val rawEnabled: Boolean = false,
     val oisEnabled: Boolean = true,
     val video60fps: Boolean = false,
     val gridEnabled: Boolean = false,
@@ -135,8 +140,13 @@ class CameraEngine(private val context: Context) {
     private val handler = Handler(thread.looper)
 
     private var camera: CameraDevice? = null
+    private var cameraChars: CameraCharacteristics? = null
     private var session: CameraCaptureSession? = null
     private var jpegReader: ImageReader? = null
+    private var rawReader: ImageReader? = null
+    private var rawSize: Size? = null
+    private var pendingRawImage: Image? = null
+    private var pendingRawResult: TotalCaptureResult? = null
     private var previewSurface: Surface? = null
     private var surfaceTexture: SurfaceTexture? = null
     private var recorder: MediaRecorder? = null
@@ -236,6 +246,7 @@ class CameraEngine(private val context: Context) {
                 } ?: ids[0]
             }
             val chars = manager.getCameraCharacteristics(activeCameraId)
+            cameraChars = chars
             val map = chars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
             val sensorOrient = chars.get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 90
             val activeRect = chars.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE)
@@ -254,6 +265,8 @@ class CameraEngine(private val context: Context) {
 
             val jpegSizes = map?.getOutputSizes(ImageFormat.JPEG)?.toList().orEmpty()
             stillSize = jpegSizes.maxByOrNull { it.width.toLong() * it.height.toLong() } ?: Size(5344, 4016)
+            val rawSizes = map?.getOutputSizes(ImageFormat.RAW_SENSOR)?.toList().orEmpty()
+            rawSize = rawSizes.maxByOrNull { it.width.toLong() * it.height.toLong() }
 
             st.setDefaultBufferSize(chosenPreview.width, chosenPreview.height)
             previewSurface = Surface(st)
@@ -262,6 +275,7 @@ class CameraEngine(private val context: Context) {
                 previewSize = chosenPreview,
                 sensorOrientation = sensorOrient,
                 cameraCount = ids.size,
+                rawSupported = rawSize != null,
             )
 
             manager.openCamera(
@@ -300,6 +314,11 @@ class CameraEngine(private val context: Context) {
             session?.close()
             session = null
             jpegReader?.close()
+            rawReader?.close()
+            rawReader = null
+            pendingRawImage?.close()
+            pendingRawImage = null
+            pendingRawResult = null
             jpegReader = ImageReader.newInstance(stillSize.width, stillSize.height, ImageFormat.JPEG, 2).apply {
                 setOnImageAvailableListener({ reader ->
                     val img = reader.acquireLatestImage() ?: return@setOnImageAvailableListener
@@ -313,7 +332,19 @@ class CameraEngine(private val context: Context) {
                     }
                 }, handler)
             }
-            val configs = listOf(OutputConfiguration(surf), OutputConfiguration(jpegReader!!.surface))
+            val configs = mutableListOf(OutputConfiguration(surf), OutputConfiguration(jpegReader!!.surface))
+            val rs = rawSize
+            if (_hud.value.rawEnabled && rs != null) {
+                rawReader = ImageReader.newInstance(rs.width, rs.height, ImageFormat.RAW_SENSOR, 2).apply {
+                    setOnImageAvailableListener({ reader ->
+                        val img = reader.acquireLatestImage() ?: return@setOnImageAvailableListener
+                        pendingRawImage?.close()
+                        pendingRawImage = img
+                        tryFlushDng()
+                    }, handler)
+                }
+                configs.add(OutputConfiguration(rawReader!!.surface))
+            }
             val sessionConfig = SessionConfiguration(
                 SessionConfiguration.SESSION_REGULAR,
                 configs,
@@ -482,14 +513,8 @@ class CameraEngine(private val context: Context) {
                 _hud.value = _hud.value.copy(pro = _hud.value.pro.copy(focusIndex = 0))
             }
             try {
-                val b = cam.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
-                    addTarget(surf)
-                    applyControlsToBuilder(this, forStill = false)
-                    set(CaptureRequest.CONTROL_AF_REGIONS, arrayOf(region))
-                    set(CaptureRequest.CONTROL_AE_REGIONS, arrayOf(region))
-                    set(CaptureRequest.CONTROL_AF_TRIGGER, CameraMetadata.CONTROL_AF_TRIGGER_START)
-                }
-                sess.capture(b.build(), null, handler)
+                // Update repeating request with the new AF/AE metering region first (avoids
+                // Camera3 out-of-order shutter notifications on single-VFE pipelines).
                 applyRepeatingPreview(afRegion = region)
             } catch (e: Exception) {
                 Log.w(TAG, "triggerFocus failed", e)
@@ -507,6 +532,9 @@ class CameraEngine(private val context: Context) {
             try {
                 val b = cam.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE).apply {
                     addTarget(reader.surface)
+                    if (_hud.value.rawEnabled) {
+                        rawReader?.surface?.let { addTarget(it) }
+                    }
                     previewSurface?.let { addTarget(it) }
                     applyControlsToBuilder(this, forStill = true)
                     set(CaptureRequest.JPEG_ORIENTATION, _hud.value.sensorOrientation)
@@ -520,6 +548,10 @@ class CameraEngine(private val context: Context) {
                             request: CaptureRequest,
                             result: TotalCaptureResult,
                         ) {
+                            if (_hud.value.rawEnabled && rawReader != null) {
+                                pendingRawResult = result
+                                tryFlushDng()
+                            }
                             _hud.value = _hud.value.copy(capturing = false)
                         }
 
@@ -560,6 +592,44 @@ class CameraEngine(private val context: Context) {
         } catch (e: Exception) {
             Log.e(TAG, "saveJpegToMediaStore failed", e)
             _hud.value = _hud.value.copy(statusToast = "save failed")
+        }
+    }
+
+    private fun tryFlushDng() {
+        val img = pendingRawImage ?: return
+        val res = pendingRawResult ?: return
+        val chars = cameraChars ?: return
+        pendingRawImage = null
+        pendingRawResult = null
+        try {
+            val ts = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+            val values = ContentValues().apply {
+                put(MediaStore.Images.Media.DISPLAY_NAME, "METRO_$ts.dng")
+                put(MediaStore.Images.Media.MIME_TYPE, "image/x-adobe-dng")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_DCIM}/Camera")
+                put(MediaStore.Images.Media.DATE_TAKEN, System.currentTimeMillis())
+            }
+            val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+            if (uri != null) {
+                context.contentResolver.openOutputStream(uri)?.use { out ->
+                    DngCreator(chars, res).use { dng ->
+                        val exifOrient = when (_hud.value.sensorOrientation) {
+                            90 -> ExifInterface.ORIENTATION_ROTATE_90
+                            180 -> ExifInterface.ORIENTATION_ROTATE_180
+                            270 -> ExifInterface.ORIENTATION_ROTATE_270
+                            else -> ExifInterface.ORIENTATION_NORMAL
+                        }
+                        dng.setOrientation(exifOrient)
+                        dng.writeImage(out, img)
+                    }
+                }
+                _hud.value = _hud.value.copy(statusToast = "saved 20 MP JPEG + RAW DNG")
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "tryFlushDng failed", e)
+            _hud.value = _hud.value.copy(statusToast = "DNG save failed")
+        } finally {
+            img.close()
         }
     }
 
@@ -746,6 +816,20 @@ class CameraEngine(private val context: Context) {
         }
     }
 
+    fun toggleRaw() {
+        handler.post {
+            if (rawSize == null) return@post
+            val next = !_hud.value.rawEnabled
+            _hud.value = _hud.value.copy(
+                rawEnabled = next,
+                statusToast = if (next) "20 MP RAW16 DNG + JPEG on" else "RAW16 DNG off",
+            )
+            if (camera != null && !_hud.value.recording) {
+                createPhotoSession()
+            }
+        }
+    }
+
     fun toggleOis() {
         handler.post {
             _hud.value = _hud.value.copy(oisEnabled = !_hud.value.oisEnabled)
@@ -790,6 +874,14 @@ class CameraEngine(private val context: Context) {
         } catch (_: Exception) {
         }
         jpegReader = null
+        try {
+            rawReader?.close()
+        } catch (_: Exception) {
+        }
+        rawReader = null
+        pendingRawImage?.close()
+        pendingRawImage = null
+        pendingRawResult = null
         previewSurface?.release()
         previewSurface = null
         _hud.value = _hud.value.copy(cameraReady = false)

@@ -167,38 +167,50 @@ fun LauncherRoot(ui: LauncherUi) {
     val bottom = WindowInsets.navigationBarsIgnoringVisibility.asPaddingValues().calculateBottomPadding()
     val pages = stagePages(ui, prefs)
     val context = LocalContext.current
-    var systemAccentHex by remember {
-        mutableStateOf(
-            runCatching {
-                Settings.Secure.getString(context.contentResolver, "metro_accent_color")
-            }.getOrNull(),
-        )
-    }
+    fun readSecure(key: String): String? = runCatching {
+        Settings.Secure.getString(context.contentResolver, key)
+    }.getOrNull()
+
+    var systemAccentHex by remember { mutableStateOf(readSecure("metro_accent_color")) }
+    var systemWallpaperMode by remember { mutableStateOf(readSecure("metro_wallpaper_mode")) }
+    var systemTileGlass by remember { mutableStateOf(readSecure("metro_tile_glass")) }
+
     DisposableEffect(context) {
         val obs = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
-                systemAccentHex = runCatching {
-                    Settings.Secure.getString(context.contentResolver, "metro_accent_color")
-                }.getOrNull()
+                systemAccentHex = readSecure("metro_accent_color")
+                systemWallpaperMode = readSecure("metro_wallpaper_mode")
+                systemTileGlass = readSecure("metro_tile_glass")
             }
         }
-        runCatching {
-            context.contentResolver.registerContentObserver(
-                Settings.Secure.getUriFor("metro_accent_color"),
-                false,
-                obs,
-            )
+        listOf("metro_accent_color", "metro_wallpaper_mode", "metro_tile_glass").forEach { key ->
+            runCatching {
+                context.contentResolver.registerContentObserver(
+                    Settings.Secure.getUriFor(key),
+                    false,
+                    obs,
+                )
+            }
         }
         onDispose {
             runCatching { context.contentResolver.unregisterContentObserver(obs) }
         }
     }
-    val accent = remember(systemAccentHex, prefs.accent) {
+    val effectivePrefs = remember(prefs, systemWallpaperMode, systemTileGlass) {
+        val wp = systemWallpaperMode?.trim()?.takeIf { it.isNotEmpty() }?.let { WallpaperMode.of(it) } ?: prefs.wallpaper
+        val gl = when (systemTileGlass?.trim()) {
+            "1", "true" -> true
+            "0", "false" -> false
+            else -> prefs.glass
+        }
+        if (wp == prefs.wallpaper && gl == prefs.glass) prefs else prefs.copy(wallpaper = wp, glass = gl)
+    }
+    val accent = remember(systemAccentHex, effectivePrefs.accent) {
         val hex = systemAccentHex?.trim()
         if (!hex.isNullOrEmpty()) {
-            runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(prefs.accent.color)
+            runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(effectivePrefs.accent.color)
         } else {
-            prefs.accent.color
+            effectivePrefs.accent.color
         }
     }
     // A tap on a tile can open its stage page: it needs to know which pages exist right now.
@@ -219,7 +231,7 @@ fun LauncherRoot(ui: LauncherUi) {
     ) {
         val screen = Size(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
         val s = swipeScale(density.density)
-        val wallpaper = rememberWallpaper(ui, prefs, screen, s)
+        val wallpaper = rememberWallpaper(ui, effectivePrefs, screen, s)
         val blur by animateFloatAsState(if (nav.searching) 1f else 0f, tween(300), label = "searchBlur")
         val appsVisible by remember { derivedStateOf { nav.appsP > 0f || nav.place == Place.Apps } }
         // Pre-warm All Apps off-screen right after first frame so swiping left never cold-composes the list mid-gesture.
@@ -249,29 +261,29 @@ fun LauncherRoot(ui: LauncherUi) {
                 )
             }
 
-            Stage(ui, prefs, pages, top, bottom)
+            Stage(ui, effectivePrefs, pages, top, bottom)
 
             // Fades in above Start as it is pulled down.
             PullPill(nav, accent, Modifier.padding(start = 16.dp, end = 16.dp, top = top + 10.dp).zIndex(1f))
 
             Box(Modifier.fillMaxSize().zIndex(1f)) {
-                Start(ui, prefs, pages, top, bottom)
+                Start(ui, effectivePrefs, pages, top, bottom)
             }
 
             if (appsWarm || appsVisible) {
-                Box(Modifier.fillMaxSize().zIndex(3f)) { AppList(ui, prefs, top, bottom) }
+                Box(Modifier.fillMaxSize().zIndex(3f)) { AppList(ui, effectivePrefs, top, bottom) }
             }
 
             AnimatedVisibility(nav.searching, Modifier.zIndex(5f), enter = fadeIn(tween(160)), exit = fadeOut(tween(160))) {
-                Search(ui, prefs, top, bottom)
+                Search(ui, effectivePrefs, top, bottom)
             }
 
             AnimatedVisibility(ui.overlay == Overlay.Settings, Modifier.zIndex(6f), enter = fadeIn(tween(160)), exit = fadeOut(tween(160))) {
-                SettingsScreen(ui, prefs, top, bottom)
+                SettingsScreen(ui, effectivePrefs, top, bottom)
             }
 
-            if (!prefs.firstRunDone) {
-                Box(Modifier.fillMaxSize().zIndex(7f)) { FirstRun(ui, prefs, top, bottom) }
+            if (!effectivePrefs.firstRunDone) {
+                Box(Modifier.fillMaxSize().zIndex(7f)) { FirstRun(ui, effectivePrefs, top, bottom) }
             }
 
             val endMenu = ui.menu is MenuTarget.EndButtons
