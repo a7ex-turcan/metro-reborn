@@ -193,11 +193,22 @@ class LauncherUi(val app: LauncherApp, val activity: LauncherActivity, val scope
     }
 
     fun openCalendar(event: Event?) {
+        if (apps.launchPackage("io.github.a7exturcan.metrocalendar")) return
         if (event != null && start(Intent(Intent.ACTION_VIEW, ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, event.id))
                 .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, event.begin)
                 .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, event.end))
         ) return
         apps.launchRole(Role.Calendar)
+    }
+
+    fun openWeather() {
+        if (apps.launchPackage("io.github.a7exturcan.metroweather")) return
+        if (feeds.weather.value != null && StagePage.Weather in pages) {
+            feeds.loadWeather(force = false)
+            openStage(pages, StagePage.Weather)
+        } else {
+            feeds.loadWeather(force = true)
+        }
     }
 
     fun openMusic() {
@@ -286,18 +297,8 @@ class LauncherUi(val app: LauncherApp, val activity: LauncherActivity, val scope
     fun tapTile(spec: TileSpec) {
         val p = feeds.perms.value
         when (val k = spec.kind) {
-            TileKind.Calendar -> if (!p.calendar) sheet = Ask.Calendar else openCalendar(feeds.calendar.value.next)
-            TileKind.Weather -> when {
-                // With a forecast to show, the tile opens the weather page on the stage.
-                feeds.weather.value != null && StagePage.Weather in pages -> {
-                    feeds.loadWeather(force = false)
-                    openStage(pages, StagePage.Weather)
-                }
-
-                feeds.weather.value != null -> feeds.loadWeather(force = true)
-                !p.location && store.prefs.value?.city.isNullOrBlank() -> sheet = Ask.Location
-                else -> feeds.loadWeather(force = true)
-            }
+            TileKind.Calendar -> openCalendar(feeds.calendar.value.next)
+            TileKind.Weather -> openWeather()
 
             TileKind.Music -> if (!p.notifications && LiveBus.media.value == null) sheet = Ask.Notifications else openMusic()
             TileKind.Photos -> if (p.photos == PhotoAccess.None) sheet = Ask.Photos else openPhotos()
