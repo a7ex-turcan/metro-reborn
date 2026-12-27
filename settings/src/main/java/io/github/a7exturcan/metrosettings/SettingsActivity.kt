@@ -122,7 +122,7 @@ class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (handleToastIntent(intent)) return
+        if (handleToastIntent(intent) || handleWallpaperIntent(intent)) return
         initialPage = parsePage(intent)
         setContent {
             MetroSettingsApp(initialPage = initialPage, onConsumeInitial = { initialPage = it })
@@ -132,8 +132,22 @@ class SettingsActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (handleToastIntent(intent)) return
+        if (handleToastIntent(intent) || handleWallpaperIntent(intent)) return
         initialPage = parsePage(intent)
+    }
+
+    private fun handleWallpaperIntent(intent: Intent?): Boolean {
+        val path = intent?.getStringExtra("apply_wallpaper_path")?.trim() ?: return false
+        if (path.isEmpty()) return false
+        runCatching {
+            Settings.Secure.putString(contentResolver, "metro_wallpaper_path", path)
+            val mode = Settings.Secure.getString(contentResolver, "metro_wallpaper_mode")?.trim()
+            if (mode.isNullOrEmpty() || mode == "none") {
+                Settings.Secure.putString(contentResolver, "metro_wallpaper_mode", "through")
+            }
+        }
+        finish()
+        return true
     }
 
     private fun handleToastIntent(intent: Intent?): Boolean {

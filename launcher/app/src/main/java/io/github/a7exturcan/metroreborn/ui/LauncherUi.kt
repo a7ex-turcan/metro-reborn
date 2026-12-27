@@ -207,11 +207,16 @@ class LauncherUi(val app: LauncherApp, val activity: LauncherActivity, val scope
     }
 
     fun openPhotos(photo: Uri? = null) {
-        if (photo != null && start(Intent(Intent.ACTION_VIEW).setDataAndType(photo, "image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))) return
+        if (photo != null) {
+            if (start(Intent(Intent.ACTION_VIEW).setClassName("io.github.a7exturcan.metrophotos", "io.github.a7exturcan.metrophotos.PhotosActivity").setDataAndType(photo, "image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))) return
+            if (start(Intent(Intent.ACTION_VIEW).setDataAndType(photo, "image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))) return
+        }
+        if (apps.launchPackage("io.github.a7exturcan.metrophotos")) return
         start(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_GALLERY))
     }
 
     fun openPeople() {
+        if (apps.launchPackage("io.github.a7exturcan.metropeople")) return
         if (!start(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CONTACTS))) {
             start(Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.CONTENT_URI))
         }

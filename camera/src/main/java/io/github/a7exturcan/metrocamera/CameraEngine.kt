@@ -335,7 +335,7 @@ class CameraEngine(private val context: Context) {
             val configs = mutableListOf(OutputConfiguration(surf), OutputConfiguration(jpegReader!!.surface))
             val rs = rawSize
             if (_hud.value.rawEnabled && rs != null) {
-                rawReader = ImageReader.newInstance(rs.width, rs.height, ImageFormat.RAW_SENSOR, 2).apply {
+                rawReader = ImageReader.newInstance(rs.width, rs.height, ImageFormat.RAW_SENSOR, 1).apply {
                     setOnImageAvailableListener({ reader ->
                         val img = reader.acquireLatestImage() ?: return@setOnImageAvailableListener
                         pendingRawImage?.close()
