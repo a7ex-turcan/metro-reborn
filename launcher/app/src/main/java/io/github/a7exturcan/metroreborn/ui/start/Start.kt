@@ -266,19 +266,20 @@ fun Start(
                     if (currentPages.isEmpty()) Rect.Zero
                     else Rect(0f, c.size.height / 2f - half, wide, c.size.height / 2f + half)
                 }
-                .pointerInput(Unit) {
+                .pointerInput(widthPx) {
                     val slop = viewConfiguration.touchSlop
                     val longPress = viewConfiguration.longPressTimeoutMillis
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                         if (nav.place != Place.Start || nav.searching || ui.editing || nav.live) return@awaitEachGesture
                         val s = swipeScale(density.density)
-                        val travel = 376f * s
+                        val travel = widthPx.coerceAtLeast(1f)
                         val flick = FlickDp * s
                         val tracker = VelocityTracker()
                         tracker.addPosition(down.uptimeMillis, down.position)
                         val top0 = scroll.value
                         var mode = 0 // 1 pull, 2 stage, 3 all apps
+                        var dragStartX = down.position.x
                         val content = Offset(down.position.x, down.position.y + top0)
                         ui.stageFrom = stagePageAt(content)
                         try {
@@ -289,12 +290,18 @@ fun Start(
                                 val dy = ch.position.y - down.position.y
                                 tracker.addPosition(ch.uptimeMillis, ch.position)
                                 if (!ch.pressed) {
-                                    // Past 120 dp, or a quick flick, on any screen.
+                                    // Past 96 dp, or a quick flick, settles smoothly preserving velocity.
                                     val vx = tracker.calculateVelocity().x
                                     when (mode) {
                                         1 -> nav.settlePull(nav.pullPx >= PullThreshold.toPx())
-                                        2 -> nav.release(open = settles(nav.stageP * travel, 120f * s, vx, flick))
-                                        3 -> nav.release(open = settles(nav.appsP * travel, 120f * s, -vx, flick))
+                                        2 -> nav.release(
+                                            open = settles(nav.stageP * travel, 96f * s, vx, flick),
+                                            velocityP = vx / travel,
+                                        )
+                                        3 -> nav.release(
+                                            open = settles(nav.appsP * travel, 96f * s, -vx, flick),
+                                            velocityP = -vx / travel,
+                                        )
                                     }
                                     if (mode != 0) ch.consume()
                                     mode = 0
@@ -310,6 +317,7 @@ fun Start(
                                         if (dy > 0 && top0 <= 0) mode = 1 else break
                                     } else if (dx < 0) {
                                         mode = 3
+                                        dragStartX = ch.position.x
                                         nav.grab(Side.Apps, closing = false)
                                     } else if (currentPages.isEmpty()) {
                                         nav.bounce(20.dp.toPx())
@@ -317,6 +325,7 @@ fun Start(
                                         break
                                     } else {
                                         mode = 2
+                                        dragStartX = ch.position.x
                                         nav.page = ui.pickPage(currentPages, ui.stageFrom)
                                         nav.cancelPageSettle()
                                         nav.pageDy = 0f
@@ -325,8 +334,8 @@ fun Start(
                                 }
                                 when (mode) {
                                     1 -> nav.pullPx = min(PullMax.toPx(), max(0f, dy) * PullFactor)
-                                    2 -> nav.drag(dx.coerceIn(0f, travel) / travel)
-                                    3 -> nav.drag((-dx).coerceIn(0f, travel) / travel)
+                                    2 -> nav.drag((ch.position.x - dragStartX).coerceIn(0f, travel) / travel)
+                                    3 -> nav.drag((dragStartX - ch.position.x).coerceIn(0f, travel) / travel)
                                 }
                                 ch.consume()
                             }

@@ -32,6 +32,7 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -314,8 +315,11 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
         var next = 1 + (if (recents.isNotEmpty()) 1 else 0)
         IntArray(groups.size) { g -> next.also { next += 1 + groups[g].apps.size } }
     }
-    val pinOffset = with(LocalDensity.current) { -PinLift.roundToPx() }
-    val headerHeight = with(LocalDensity.current) { LetterHeaderHeight.roundToPx() }
+    val density = LocalDensity.current
+    val pinOffset = with(density) { -PinLift.roundToPx() }
+    val headerHeight = with(density) { LetterHeaderHeight.roundToPx() }
+    val exclHalf = with(density) { 100.dp.toPx() }
+    val exclWide = with(density) { 40.dp.toPx() }
 
     // Back closes the letter grid before it leaves the list.
     BackHandler(jump) { jump = false }
@@ -324,6 +328,15 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
     Box(
         Modifier
             .fillMaxSize()
+            .systemGestureExclusion { c ->
+                // Claim up to Android's 200 dp per-edge allowance on the left edge while All Apps is open.
+                if (nav.place == Place.Apps) {
+                    val cy = c.size.height / 2f
+                    Rect(0f, cy - exclHalf, exclWide, cy + exclHalf)
+                } else {
+                    Rect.Zero
+                }
+            }
             .graphicsLayer {
                 val p = nav.appsP
                 translationX = size.width * (1f - p)
@@ -335,11 +348,12 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                     if (nav.place != Place.Apps || nav.live) return@awaitEachGesture
-                    val s = swipeScale(density)
-                    val travel = 376f * s
+                    val s = swipeScale(density.density)
+                    val travel = size.width.toFloat().coerceAtLeast(1f)
                     val tracker = VelocityTracker()
                     tracker.addPosition(down.uptimeMillis, down.position)
                     var closing = false
+                    var dragStartX = down.position.x
                     try {
                         while (true) {
                             val ev = awaitPointerEvent(PointerEventPass.Initial)
@@ -349,8 +363,10 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
                             tracker.addPosition(ch.uptimeMillis, ch.position)
                             if (!ch.pressed) {
                                 if (closing) {
-                                    // Past 110 dp, or a quick flick to the right, closes.
-                                    nav.release(open = !settles((1f - nav.appsP) * travel, 110f * s, tracker.calculateVelocity().x, FlickDp * s))
+                                    // Past 96 dp, or a quick flick to the right, closes smoothly with velocity.
+                                    val vx = tracker.calculateVelocity().x
+                                    val shouldClose = settles((1f - nav.appsP) * travel, 96f * s, vx, FlickDp * s)
+                                    nav.release(open = !shouldClose, velocityP = -vx / travel)
                                     ch.consume()
                                     closing = false
                                 }
@@ -361,9 +377,11 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
                                 // Up and down scrolls the list; only a drag to the right leaves.
                                 if (abs(dy) > abs(dx) || dx < 0) break
                                 closing = true
+                                dragStartX = ch.position.x
                                 nav.grab(Side.Apps, closing = true)
                             }
-                            nav.drag(1f - dx.coerceIn(0f, travel) / travel)
+                            val movedRight = (ch.position.x - dragStartX).coerceIn(0f, travel)
+                            nav.drag(1f - movedRight / travel)
                             ch.consume()
                         }
                     } finally {
@@ -388,11 +406,16 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
                         if (g >= 0 && down.position.y < pinnedTop(info, headerIndex, g, pinOffset, headerHeight) + headerHeight) down.consume()
                     }
                 }
-                // Rows fade out as they pass under the pinned letter and the status bar. It is done
-                // by erasing them, not by painting over them, so it also works over a wallpaper.
-                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                // Only allocate the full-screen Offscreen FBO for the pinned-letter erase mask
+                // while All Apps is resting at full open (appsP >= 0.999); skip during swipe-back
+                // so Adreno 430 glides at 60 fps without 14 MB FBO realloc/blits per frame.
+                .graphicsLayer {
+                    compositingStrategy =
+                        if (nav.appsP >= 0.999f) CompositingStrategy.Offscreen else CompositingStrategy.Auto
+                }
                 .drawWithContent {
                     drawContent()
+                    if (nav.appsP < 0.999f) return@drawWithContent
                     val info = listState.layoutInfo
                     val g = pinnedGroup(info, headerIndex, pinOffset)
                     val goneAbove: Float

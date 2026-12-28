@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -147,7 +148,10 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
     BoxWithConstraints(Modifier.fillMaxSize().zIndex(if (onTop) 2f else 0f)) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
-        val s = swipeScale(LocalDensity.current.density)
+        val density = LocalDensity.current
+        val s = swipeScale(density.density)
+        val exclHalf = with(density) { 100.dp.toPx() }
+        val exclWide = with(density) { 40.dp.toPx() }
         val widthRatio = maxWidth.value / 390f
 
         fun yOf(page: StagePage): Float {
@@ -166,6 +170,15 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
         Box(
             Modifier
                 .fillMaxSize()
+                .systemGestureExclusion { c ->
+                    // Claim up to Android's 200 dp per-edge allowance on the right edge while Stage is open.
+                    if (nav.place == Place.Stage) {
+                        val cy = c.size.height / 2f
+                        Rect(c.size.width - exclWide, cy - exclHalf, c.size.width.toFloat(), cy + exclHalf)
+                    } else {
+                        Rect.Zero
+                    }
+                }
                 .graphicsLayer {
                     val p = nav.stageP
                     if (p <= 0f && (!prefs.showArc || nav.side == Side.Apps && nav.appsP > 0f)) {
@@ -173,41 +186,31 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
                         return@graphicsLayer
                     }
                     if (nav.reduceMotion) {
-                        // Reduced motion: a plain cross-fade, no growing oval and no unblur.
                         alpha = p
                         return@graphicsLayer
                     }
-                    translationX = (-330f + 330f * p) * s
-                    val radius = sigmaToRadius(20f * (1f - p) * density)
-                    renderEffect = if (radius > 0.5f) BlurEffect(radius, radius, TileMode.Decal) else null
-                }
-                .drawWithContent {
-                    val p = nav.stageP
-                    if (nav.reduceMotion || p >= 1f) {
-                        drawContent()
-                        return@drawWithContent
+                    // Pure GPU slide + fade during drag/settle (zero per-frame full-screen BlurEffect
+                    // or oval clipPath on Adreno 430 -> locked 60 fps). At rest (p == 0), show a
+                    // subtle edge indicator without dynamic GPU blur churn.
+                    if (p <= 0.002f) {
+                        translationX = -size.width + 18f * s
+                        alpha = 0.55f
+                    } else {
+                        translationX = -size.width * (1f - p)
+                        alpha = (0.35f + 0.65f * p).coerceIn(0f, 1f)
                     }
-                    // An oval centred on the screen's left edge: 56 wide at rest, the whole
-                    // screen when open.
-                    val d = p * 376f * s
-                    // Wide enough at the end to cover any screen, a tablet on its side included.
-                    val rx = 56f * s + p * maxOf(376f * s * 2.6f, size.width * 1.5f)
-                    val ry = size.height / 2f + d * 2f
-                    val cx = (330f - 330f * p) * s
-                    oval.reset()
-                    oval.addOval(Rect(cx - rx, size.height / 2f - ry, cx + rx, size.height / 2f + ry))
-                    clipPath(oval) { this@drawWithContent.drawContent() }
                 }
-                .pointerInput(Unit) {
+                .pointerInput(w) {
                     val slop = viewConfiguration.touchSlop
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                         if (nav.place != Place.Stage || nav.live) return@awaitEachGesture
-                        val travel = 376f * s
+                        val travel = w.coerceAtLeast(1f)
                         val tracker = VelocityTracker()
                         tracker.addPosition(down.uptimeMillis, down.position)
                         var mode = 0 // 1 between pages, 2 closing
                         var base = 0f
+                        var dragStartX = down.position.x
                         try {
                             while (true) {
                                 val ev = awaitPointerEvent(PointerEventPass.Initial)
@@ -217,8 +220,12 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
                                 tracker.addPosition(ch.uptimeMillis, ch.position)
                                 if (!ch.pressed) {
                                     if (mode == 1) finishPaging(nav, currentPages, h, 80f * s)
-                                    // Past 110 dp, or a quick flick to the left, closes.
-                                    if (mode == 2) nav.release(open = !settles((1f - nav.stageP) * travel, 110f * s, -tracker.calculateVelocity().x, FlickDp * s))
+                                    // Past 96 dp, or a quick flick to the left, closes smoothly with velocity.
+                                    if (mode == 2) {
+                                        val vx = tracker.calculateVelocity().x
+                                        val shouldClose = settles((1f - nav.stageP) * travel, 96f * s, -vx, FlickDp * s)
+                                        nav.release(open = !shouldClose, velocityP = vx / travel)
+                                    }
                                     if (mode != 0) ch.consume()
                                     mode = 0
                                     break
@@ -232,13 +239,17 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
                                         base = nav.pageDy
                                     } else if (dx < 0) {
                                         mode = 2
+                                        dragStartX = ch.position.x
                                         nav.grab(Side.Stage, closing = true)
                                     } else {
                                         break
                                     }
                                 }
                                 if (mode == 1) nav.pageDy = (base + dy).coerceIn(-h, h)
-                                if (mode == 2) nav.drag(1f - (-dx).coerceIn(0f, travel) / travel)
+                                if (mode == 2) {
+                                    val movedLeft = (dragStartX - ch.position.x).coerceIn(0f, travel)
+                                    nav.drag(1f - movedLeft / travel)
+                                }
                                 ch.consume()
                             }
                         } finally {

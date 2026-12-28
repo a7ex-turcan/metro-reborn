@@ -1,8 +1,7 @@
 package io.github.a7exturcan.metroreborn.ui
 
 import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -43,16 +42,12 @@ const val FlickDp = 600f
 fun settles(moved: Float, threshold: Float, velocity: Float, flick: Float): Boolean =
     velocity > -flick && (moved > threshold || velocity > flick)
 
-/** The settle curve every place change uses. */
+/** The settle curve for programmatic page/pull moves. */
 val Settle = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
-const val SettleMs = 450
-const val PageMs = 550
+const val SettleMs = 340
+const val PageMs = 380
 
-/** Tile flip: 420 ms each, 45 ms later per step of order, orders run 0 to 8. */
-private const val FlipMs = 420f
-private const val FlipStagger = 45f
 private const val MaxOrder = 8f
-private const val ClockEnd = FlipMs + FlipStagger * MaxOrder
 
 /**
  * Where the launcher is (Start, the stage, all apps, search) and how far along any move between
@@ -101,10 +96,6 @@ class Nav(private val scope: CoroutineScope) {
     /** Vertical offset of the stage page being dragged, in pixels. */
     var pageDy by mutableFloatStateOf(0f)
 
-    private var clockMs by mutableFloatStateOf(ClockEnd)
-    private var relPp = 0f
-    private var relClosing = false
-    private var relTarget = 0f
     private var settleJob: Job? = null
     private var pageJob: Job? = null
     private var pullJob: Job? = null
@@ -113,21 +104,19 @@ class Nav(private val scope: CoroutineScope) {
 
     private fun kOf(pp: Float, order: Float, closing: Boolean): Float {
         val dd = if (closing) MaxOrder - order else order
-        return ((pp * 1.6f - dd * 0.09f) / 0.55f).coerceIn(0f, 1f)
+        return ((pp * 1.48f - dd * 0.06f) / 0.65f).coerceIn(0f, 1f)
     }
 
     /**
-     * How far the tile with [order] is flipped away, 0 to 1. While a finger drives it this
-     * follows the finger; after letting go each tile finishes on its own, later the lower it is.
+     * How far the tile with [order] is flipped away, 0 to 1. Always driven directly by the single
+     * smooth spring/gesture progress so releasing a swipe never stalls or reverses stagger order.
      */
     fun flip(order: Float): Float {
-        val o = order.coerceIn(0f, MaxOrder)
-        // Reduced motion: every tile fades with the move itself, no turn and no ripple.
-        if (reduceMotion) return progress()
-        if (live) return kOf(progress(), o, closing)
-        val start = kOf(relPp, o, relClosing)
-        val t = ((clockMs - o * FlipStagger) / FlipMs).coerceIn(0f, 1f)
-        return start + (relTarget - start) * FastOutSlowInEasing.transform(t)
+        val p = progress()
+        if (p <= 0.001f) return 0f
+        if (p >= 0.999f) return 1f
+        if (reduceMotion) return p
+        return kOf(p, order.coerceIn(0f, MaxOrder), closing)
     }
 
     /** A finger has started moving sideways. */
@@ -143,33 +132,31 @@ class Nav(private val scope: CoroutineScope) {
         if (side == Side.Apps) appsP = v else stageP = v
     }
 
-    /** Finger lifted: finish opening or closing. */
-    fun release(open: Boolean) = settle(side, open, fromGesture = true)
+    /** Finger lifted: finish opening or closing while preserving swipe velocity. */
+    fun release(open: Boolean, velocityP: Float = 0f) = settle(side, open, velocityP)
 
     fun openStage() {
         if (place == Place.Apps) return
-        settle(Side.Stage, open = true, fromGesture = false)
+        settle(Side.Stage, open = true, velocityP = 0f)
     }
 
     fun openApps() {
         if (place == Place.Stage) return
-        settle(Side.Apps, open = true, fromGesture = false)
+        settle(Side.Apps, open = true, velocityP = 0f)
     }
 
     fun closeToStart() {
         when {
-            place == Place.Stage || stageP > 0f -> settle(Side.Stage, open = false, fromGesture = false)
-            place == Place.Apps || appsP > 0f -> settle(Side.Apps, open = false, fromGesture = false)
+            place == Place.Stage || stageP > 0f -> settle(Side.Stage, open = false, velocityP = 0f)
+            place == Place.Apps || appsP > 0f -> settle(Side.Apps, open = false, velocityP = 0f)
         }
     }
 
-    private fun settle(side: Side, open: Boolean, fromGesture: Boolean) {
+    private fun settle(side: Side, open: Boolean, velocityP: Float) {
         settleJob?.cancel()
         this.side = side
         val from = progress()
-        relPp = from
-        relClosing = if (fromGesture) closing else !open
-        relTarget = if (open) 1f else 0f
+        val target = if (open) 1f else 0f
         live = false
         closing = !open
         place = when {
@@ -177,14 +164,20 @@ class Nav(private val scope: CoroutineScope) {
             side == Side.Stage -> Place.Stage
             else -> Place.Apps
         }
-        clockMs = 0f
         settleJob = scope.launch {
-            launch {
-                animate(0f, ClockEnd, animationSpec = tween(ClockEnd.toInt(), easing = LinearEasing)) { v, _ -> clockMs = v }
-            }
-            animate(from, relTarget, animationSpec = tween(SettleMs, easing = Settle)) { v, _ ->
+            animate(
+                initialValue = from,
+                targetValue = target,
+                initialVelocity = velocityP.coerceIn(-8f, 8f),
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = 440f,
+                    visibilityThreshold = 0.001f,
+                ),
+            ) { v, _ ->
                 if (side == Side.Apps) appsP = v else stageP = v
             }
+            if (side == Side.Apps) appsP = target else stageP = target
             closing = false
         }
     }
