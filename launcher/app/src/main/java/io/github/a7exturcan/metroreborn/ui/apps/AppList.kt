@@ -325,24 +325,16 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
     BackHandler(jump) { jump = false }
     LaunchedEffect(nav.place) { if (nav.place != Place.Apps) jump = false }
 
-    Box(
+    // Stationary gesture wrapper: MUST NOT be translated so ch.position and VelocityTracker
+    // stay in fixed screen coordinates. Attached ONLY while All Apps is open so Start below
+    // (at zIndex 1 vs AppList's zIndex 3) receives touches unimpeded when All Apps is closed.
+    val gestureMod = if (nav.place == Place.Apps) {
         Modifier
-            .fillMaxSize()
             .systemGestureExclusion { c ->
                 // Claim up to Android's 200 dp per-edge allowance on the left edge while All Apps is open.
-                if (nav.place == Place.Apps) {
-                    val cy = c.size.height / 2f
-                    Rect(0f, cy - exclHalf, exclWide, cy + exclHalf)
-                } else {
-                    Rect.Zero
-                }
+                val cy = c.size.height / 2f
+                Rect(0f, cy - exclHalf, exclWide, cy + exclHalf)
             }
-            .graphicsLayer {
-                val p = nav.appsP
-                translationX = size.width * (1f - p)
-                alpha = if (p <= 0f) 0f else if (nav.reduceMotion) p else 1f
-            }
-            .background(if (seeThrough) Color.Transparent else Mr.Bg)
             .pointerInput(Unit) {
                 val slop = viewConfiguration.touchSlop
                 awaitEachGesture {
@@ -388,7 +380,21 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
                         if (closing) nav.release(open = true)
                     }
                 }
-            },
+            }
+    } else {
+        Modifier
+    }
+
+    Box(Modifier.fillMaxSize().then(gestureMod)) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .graphicsLayer {
+                val p = nav.appsP
+                translationX = size.width * (1f - p)
+                alpha = if (p <= 0f) 0f else if (nav.reduceMotion) p else 1f
+            }
+            .background(if (seeThrough) Color.Transparent else Mr.Bg),
         contentAlignment = Alignment.TopCenter,
     ) {
         LazyColumn(
@@ -516,6 +522,7 @@ fun AppList(ui: LauncherUi, prefs: Prefs, topInset: Dp, bottomInset: Dp) {
                 },
             )
         }
+    }
     }
 }
 

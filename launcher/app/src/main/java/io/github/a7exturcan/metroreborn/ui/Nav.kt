@@ -154,11 +154,16 @@ class Nav(private val scope: CoroutineScope) {
 
     private fun settle(side: Side, open: Boolean, velocityP: Float) {
         settleJob?.cancel()
+        val sameSide = this.side == side
         this.side = side
         val from = progress()
         val target = if (open) 1f else 0f
         live = false
-        closing = !open
+        // Preserve the in-flight stagger order if a mid-gesture swipe reverses direction so tiles
+        // never teleport between forward and reverse stagger orders mid-flight.
+        if (!sameSide || from <= 0.01f || from >= 0.99f) {
+            closing = !open
+        }
         place = when {
             !open -> Place.Start
             side == Side.Stage -> Place.Stage

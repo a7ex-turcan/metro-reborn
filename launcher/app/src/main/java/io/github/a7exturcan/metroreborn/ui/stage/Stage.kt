@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -39,17 +40,13 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -117,8 +114,63 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.min
 
-/** CSS blur is a standard deviation; Android wants a radius. */
-private fun sigmaToRadius(sigma: Float): Float = ((sigma - 0.5f) / 0.57735f).coerceAtLeast(0f)
+/** Fast 3-pass separable box blur on a tiny pre-scaled backdrop bitmap (~0.3 ms on CPU once per
+ *  track change), completely avoiding a 140 px full-screen GPU BlurEffect stall on Adreno 430. */
+private fun blurSmallBitmap(src: Bitmap, size: Int = 48, radius: Int = 4, passes: Int = 3): ImageBitmap {
+    val scaled = Bitmap.createScaledBitmap(src, size, size, true)
+    val work = if (scaled.config == Bitmap.Config.ARGB_8888 && scaled.isMutable) {
+        scaled
+    } else {
+        scaled.copy(Bitmap.Config.ARGB_8888, true).also { if (scaled !== src) scaled.recycle() }
+    }
+    val w = work.width
+    val h = work.height
+    val pix = IntArray(w * h)
+    val tmp = IntArray(w * h)
+    work.getPixels(pix, 0, w, 0, 0, w, h)
+    val div = radius * 2 + 1
+    repeat(passes) {
+        // Horizontal pass
+        for (y in 0 until h) {
+            val row = y * w
+            var rSum = 0; var gSum = 0; var bSum = 0
+            for (k in -radius..radius) {
+                val c = pix[row + k.coerceIn(0, w - 1)]
+                rSum += (c ushr 16) and 0xFF
+                gSum += (c ushr 8) and 0xFF
+                bSum += c and 0xFF
+            }
+            for (x in 0 until w) {
+                tmp[row + x] = (0xFF shl 24) or ((rSum / div) shl 16) or ((gSum / div) shl 8) or (bSum / div)
+                val add = pix[row + (x + radius + 1).coerceIn(0, w - 1)]
+                val rem = pix[row + (x - radius).coerceIn(0, w - 1)]
+                rSum += ((add ushr 16) and 0xFF) - ((rem ushr 16) and 0xFF)
+                gSum += ((add ushr 8) and 0xFF) - ((rem ushr 8) and 0xFF)
+                bSum += (add and 0xFF) - (rem and 0xFF)
+            }
+        }
+        // Vertical pass
+        for (x in 0 until w) {
+            var rSum = 0; var gSum = 0; var bSum = 0
+            for (k in -radius..radius) {
+                val c = tmp[k.coerceIn(0, h - 1) * w + x]
+                rSum += (c ushr 16) and 0xFF
+                gSum += (c ushr 8) and 0xFF
+                bSum += c and 0xFF
+            }
+            for (y in 0 until h) {
+                pix[y * w + x] = (0xFF shl 24) or ((rSum / div) shl 16) or ((gSum / div) shl 8) or (bSum / div)
+                val add = tmp[(y + radius + 1).coerceIn(0, h - 1) * w + x]
+                val rem = tmp[(y - radius).coerceIn(0, h - 1) * w + x]
+                rSum += ((add ushr 16) and 0xFF) - ((rem ushr 16) and 0xFF)
+                gSum += ((add ushr 8) and 0xFF) - ((rem ushr 8) and 0xFF)
+                bSum += (add and 0xFF) - (rem and 0xFF)
+            }
+        }
+    }
+    work.setPixels(pix, 0, w, 0, 0, w, h)
+    return work.asImageBitmap()
+}
 
 /**
  * The stage: full-screen pages for what is happening now. At rest it shows as a blurred arc on
@@ -134,8 +186,12 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
     val calendar by ui.feeds.calendar.collectAsStateWithLifecycle()
     val weather by ui.feeds.weather.collectAsStateWithLifecycle()
     val onTop = nav.place == Place.Stage && !nav.closing
+    // Keep Stage above Start for the entire open/drag/close flight without recomposing Stage on
+    // every frame of nav.stageP (derivedStateOf only invalidates when crossing 0.002f).
+    val aboveStart by remember {
+        derivedStateOf { nav.place == Place.Stage || (nav.side == Side.Stage && nav.stageP > 0.002f) }
+    }
     val markers by animateFloatAsState(if (onTop && pages.size > 1) 1f else 0f, tween(300), label = "markers")
-    val oval = remember { Path() }
 
     // A page that went away (the song stopped) can't stay the current one.
     LaunchedEffect(pages) {
@@ -145,7 +201,7 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
         if (nav.place == Place.Stage) ui.rememberPage(nav.page)
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().zIndex(if (onTop) 2f else 0f)) {
+    BoxWithConstraints(Modifier.fillMaxSize().zIndex(if (aboveStart) 2f else 0f)) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
         val density = LocalDensity.current
@@ -167,38 +223,15 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
             }
         }
 
-        Box(
+        // Stationary gesture wrapper: MUST NOT be translated so ch.position and VelocityTracker
+        // stay in fixed screen coordinates. Attached ONLY while Stage is open so Start below
+        // receives touches unimpeded when Stage is closed.
+        val gestureMod = if (nav.place == Place.Stage) {
             Modifier
-                .fillMaxSize()
                 .systemGestureExclusion { c ->
                     // Claim up to Android's 200 dp per-edge allowance on the right edge while Stage is open.
-                    if (nav.place == Place.Stage) {
-                        val cy = c.size.height / 2f
-                        Rect(c.size.width - exclWide, cy - exclHalf, c.size.width.toFloat(), cy + exclHalf)
-                    } else {
-                        Rect.Zero
-                    }
-                }
-                .graphicsLayer {
-                    val p = nav.stageP
-                    if (p <= 0f && (!prefs.showArc || nav.side == Side.Apps && nav.appsP > 0f)) {
-                        alpha = 0f
-                        return@graphicsLayer
-                    }
-                    if (nav.reduceMotion) {
-                        alpha = p
-                        return@graphicsLayer
-                    }
-                    // Pure GPU slide + fade during drag/settle (zero per-frame full-screen BlurEffect
-                    // or oval clipPath on Adreno 430 -> locked 60 fps). At rest (p == 0), show a
-                    // subtle edge indicator without dynamic GPU blur churn.
-                    if (p <= 0.002f) {
-                        translationX = -size.width + 18f * s
-                        alpha = 0.55f
-                    } else {
-                        translationX = -size.width * (1f - p)
-                        alpha = (0.35f + 0.65f * p).coerceIn(0f, 1f)
-                    }
+                    val cy = c.size.height / 2f
+                    Rect(c.size.width - exclWide, cy - exclHalf, c.size.width.toFloat(), cy + exclHalf)
                 }
                 .pointerInput(w) {
                     val slop = viewConfiguration.touchSlop
@@ -257,8 +290,35 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
                             if (mode == 2) nav.release(open = true)
                         }
                     }
-                },
-        ) {
+                }
+        } else {
+            Modifier
+        }
+
+        Box(Modifier.fillMaxSize().then(gestureMod)) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        val p = nav.stageP
+                        val showRestArc = prefs.showArc && !(nav.side == Side.Apps && nav.appsP > 0f)
+                        if (p <= 0f && !showRestArc) {
+                            alpha = 0f
+                            translationX = -size.width
+                            return@graphicsLayer
+                        }
+                        if (nav.reduceMotion) {
+                            translationX = 0f
+                            alpha = p
+                            return@graphicsLayer
+                        }
+                        // Continuous pure-GPU slide: subtle 0.55 alpha at rest peek (p=0), ramping
+                        // to fully opaque 1.0 by p=0.08 so the sliding page never ghosts over Start.
+                        val restPeek = if (showRestArc) 14f * s else 0f
+                        translationX = (-size.width + restPeek) * (1f - p)
+                        alpha = (0.55f + 0.45f * (p / 0.08f).coerceAtMost(1f)).coerceIn(0f, 1f)
+                    },
+            ) {
             pages.forEach { page ->
                 Box(
                     Modifier.fillMaxSize().graphicsLayer {
@@ -324,6 +384,7 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
                     )
                 }
             }
+            }
         }
     }
 }
@@ -367,9 +428,10 @@ fun stageColour(prefs: Prefs, media: MediaState?): Color {
 private fun NowPlayingPage(ui: LauncherUi, prefs: Prefs, media: MediaState?, text: Modifier, topInset: Dp, active: Boolean) {
     val colour = stageColour(prefs, media)
     val onColour = if (colour.luminance() > 0.4f) Color(0xFF06100A) else Color.White
-    // The cover, blurred into a backdrop. A small copy is enough: the blur hides the pixels.
+    // Pre-blur a 48x48 copy of the cover once on CPU (~0.3 ms) so NowPlaying never runs a
+    // full-screen 140 px GPU BlurEffect per frame during slide animations on Adreno 430.
     val backdrop = remember(media?.art) {
-        media?.art?.let { Bitmap.createScaledBitmap(it.asAndroidBitmap(), 64, 64, true).asImageBitmap() }
+        media?.art?.let { blurSmallBitmap(it.asAndroidBitmap(), size = 48, radius = 4, passes = 3) }
     }
     val filter = remember {
         ColorFilter.colorMatrix(
@@ -384,21 +446,14 @@ private fun NowPlayingPage(ui: LauncherUi, prefs: Prefs, media: MediaState?, tex
             Box(
                 Modifier
                     .fillMaxSize()
-                    .graphicsLayer {
-                        val r = 40.dp.toPx()
-                        renderEffect = BlurEffect(r, r, TileMode.Clamp)
-                        // Larger than the screen, so the blur has no soft dark rim.
-                        scaleX = 1.25f
-                        scaleY = 1.25f
-                    }
                     .drawBehind {
-                        // Fill the screen with the middle of the cover.
+                        // Fill the screen with the pre-blurred middle of the cover (bilinear upscale = 0 ms GPU blur).
                         val side = (backdrop.width * size.width / size.height).toInt().coerceIn(1, backdrop.width)
                         drawImage(
                             backdrop,
                             srcOffset = IntOffset((backdrop.width - side) / 2, 0), srcSize = IntSize(side, backdrop.height),
                             dstSize = IntSize(size.width.toInt(), size.height.toInt()),
-                            colorFilter = filter, filterQuality = FilterQuality.Low,
+                            colorFilter = filter, filterQuality = FilterQuality.Medium,
                         )
                     },
             )
