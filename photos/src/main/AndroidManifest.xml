@@ -12,6 +12,7 @@
         android:theme="@style/Theme.MetroPhotos">
         <activity
             android:name=".PhotosActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:exported="true"
             android:launchMode="singleTop">
             <intent-filter>

@@ -40,13 +40,16 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -192,6 +195,29 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
         derivedStateOf { nav.place == Place.Stage || (nav.side == Side.Stage && nav.stageP > 0.002f) }
     }
     val markers by animateFloatAsState(if (onTop && pages.size > 1) 1f else 0f, tween(300), label = "markers")
+    val arcPath = remember { Path() }
+    val activeAccent = stageColour(prefs, media)
+    val arcColor = when (nav.page) {
+        StagePage.NowPlaying -> activeAccent
+        StagePage.Photos -> photos.firstOrNull()?.let { activeAccent } ?: Mr.Cobalt
+        StagePage.NextUp -> Mr.Cobalt
+        StagePage.Weather -> weather?.let { skyColour(it.sky) } ?: activeAccent
+    }
+    val arcPhoto = remember(nav.page, media?.art, photos.firstOrNull()?.uri) {
+        if (nav.page == StagePage.NowPlaying) {
+            media?.art?.let { blurSmallBitmap(it.asAndroidBitmap(), size = 36, radius = 5, passes = 3) }
+        } else {
+            null
+        }
+    }
+    val photoThumb = if (nav.page == StagePage.Photos && photos.isNotEmpty()) {
+        rememberPicture(ui.feeds, photos.first().uri, 96.dp)
+    } else {
+        null
+    }
+    val blurredPhotoArc = remember(photoThumb) {
+        photoThumb?.let { blurSmallBitmap(it.asAndroidBitmap(), size = 36, radius = 5, passes = 3) }
+    }
 
     // A page that went away (the song stopped) can't stay the current one.
     LaunchedEffect(pages) {
@@ -296,13 +322,62 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
         }
 
         Box(Modifier.fillMaxSize().then(gestureMod)) {
+            // Iconic curved blurry Spotlight edge arc on the left edge of Start at rest (p == 0).
+            // Uses a pre-blurred 36x36 bitmap + curved oval clip + soft edge fade -> 0 ms GPU blur
+            // cost during drags and fades out cleanly over p = 0..0.08 as the opaque Stage slides in.
+            if (prefs.showArc) {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            val p = nav.stageP
+                            val hideForApps = nav.side == Side.Apps && nav.appsP > 0f
+                            alpha = if (hideForApps || p >= 0.08f) 0f else (1f - p / 0.08f).coerceIn(0f, 1f)
+                        }
+                        .drawBehind {
+                            val rx = 56f * s
+                            val ry = size.height * 0.56f
+                            arcPath.reset()
+                            arcPath.addOval(Rect(-rx, size.height / 2f - ry, rx, size.height / 2f + ry))
+                            clipPath(arcPath) {
+                                val bmp = arcPhoto ?: blurredPhotoArc
+                                if (bmp != null) {
+                                    drawImage(
+                                        bmp,
+                                        dstSize = IntSize((rx * 1.4f).toInt().coerceAtLeast(1), size.height.toInt().coerceAtLeast(1)),
+                                        filterQuality = FilterQuality.Medium,
+                                        alpha = 0.85f,
+                                    )
+                                } else {
+                                    drawRect(
+                                        Brush.horizontalGradient(
+                                            listOf(arcColor.copy(alpha = 0.80f), arcColor.copy(alpha = 0.35f), Color.Transparent),
+                                            startX = 0f,
+                                            endX = rx,
+                                        ),
+                                        size = androidx.compose.ui.geometry.Size(rx, size.height),
+                                    )
+                                }
+                                // Soft blurry feathered falloff into the Start background
+                                drawRect(
+                                    Brush.horizontalGradient(
+                                        listOf(Color.Transparent, Mr.Bg.copy(alpha = 0.45f), Mr.Bg),
+                                        startX = rx * 0.35f,
+                                        endX = rx,
+                                    ),
+                                    size = androidx.compose.ui.geometry.Size(rx, size.height),
+                                )
+                            }
+                        },
+                )
+            }
+
             Box(
                 Modifier
                     .fillMaxSize()
                     .graphicsLayer {
                         val p = nav.stageP
-                        val showRestArc = prefs.showArc && !(nav.side == Side.Apps && nav.appsP > 0f)
-                        if (p <= 0f && !showRestArc) {
+                        if (p <= 0.002f) {
                             alpha = 0f
                             translationX = -size.width
                             return@graphicsLayer
@@ -312,11 +387,8 @@ fun Stage(ui: LauncherUi, prefs: Prefs, pages: List<StagePage>, topInset: Dp, bo
                             alpha = p
                             return@graphicsLayer
                         }
-                        // Continuous pure-GPU slide: subtle 0.55 alpha at rest peek (p=0), ramping
-                        // to fully opaque 1.0 by p=0.08 so the sliding page never ghosts over Start.
-                        val restPeek = if (showRestArc) 14f * s else 0f
-                        translationX = (-size.width + restPeek) * (1f - p)
-                        alpha = (0.55f + 0.45f * (p / 0.08f).coerceAtMost(1f)).coerceIn(0f, 1f)
+                        translationX = -size.width * (1f - p)
+                        alpha = (p / 0.06f).coerceIn(0f, 1f)
                     },
             ) {
             pages.forEach { page ->
